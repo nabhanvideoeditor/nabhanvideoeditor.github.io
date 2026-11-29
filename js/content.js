@@ -153,30 +153,6 @@ const SITE = {
        ---------------------------------------------------------------- */
     projects: [
       {
-        id: "work-reels",
-        category: "reels",
-        aspectRatio: "9:16",
-        views: "18 sec",
-        tools: ["Premiere Pro", "After Effects"],
-        thumb: "assets/img/work-reels.jpg",
-        videoUrl: "assets/videos/montage-reels.mp4",
-        isEmbed: false,
-        title: { ar: "ريلز تعليمي — «في عالم كل ثانية فيه محسوبة»", en: "Educational Reel — “Every Second Counts”" },
-        tag: { ar: "ريلز / محتوى تعليمي", en: "Short-Form / Educational" },
-        challenge: {
-          ar: "تحويل شرح تحليلي إلى ريلز عمودي من ١٨ ثانية يشدّ المشاهد من أول إطار من غير ما يحس إنه محتوى طويل.",
-          en: "Turn an analytical explainer into an 18-second vertical reel that hooks viewers from the first frame without ever feeling rushed."
-        },
-        technique: {
-          ar: "نصوص حركية متدرجة الألوان، وخريطة متحركة خلف المتحدث، وقصّ إيقاعي سريع، ومؤثرات صوتية مدروسة على اللحظات المفتاحية.",
-          en: "Kinetic colour-graded captions, a live map layer behind the speaker, tight rhythm cutting, and sound hits placed exactly on the key beats."
-        },
-        result: {
-          ar: "نسخة نهائية بدقة 1080×1920 مهيأة للنشر على إنستجرام وتيك توك ويوتيوب شورتس.",
-          en: "A final 1080×1920 cut, ready to publish across Instagram Reels, TikTok and YouTube Shorts."
-        }
-      },
-      {
         id: "work-medical",
         category: "reels",
         aspectRatio: "9:16",
@@ -198,6 +174,30 @@ const SITE = {
         result: {
           ar: "فيديو عمودي 9:16 جاهز للنشر كإعلان على منصات التواصل.",
           en: "A 9:16 vertical spot, ready to run as a paid social campaign."
+        }
+      },
+      {
+        id: "work-reels",
+        category: "reels",
+        aspectRatio: "9:16",
+        views: "18 sec",
+        tools: ["Premiere Pro", "After Effects"],
+        thumb: "assets/img/work-reels.jpg",
+        videoUrl: "assets/videos/montage-reels.mp4",
+        isEmbed: false,
+        title: { ar: "ريلز تعليمي — «في عالم كل ثانية فيه محسوبة»", en: "Educational Reel — “Every Second Counts”" },
+        tag: { ar: "ريلز / محتوى تعليمي", en: "Short-Form / Educational" },
+        challenge: {
+          ar: "تحويل شرح تحليلي إلى ريلز عمودي من ١٨ ثانية يشدّ المشاهد من أول إطار من غير ما يحس إنه محتوى طويل.",
+          en: "Turn an analytical explainer into an 18-second vertical reel that hooks viewers from the first frame without ever feeling rushed."
+        },
+        technique: {
+          ar: "نصوص حركية متدرجة الألوان، وخريطة متحركة خلف المتحدث، وقصّ إيقاعي سريع، ومؤثرات صوتية مدروسة على اللحظات المفتاحية.",
+          en: "Kinetic colour-graded captions, a live map layer behind the speaker, tight rhythm cutting, and sound hits placed exactly on the key beats."
+        },
+        result: {
+          ar: "نسخة نهائية بدقة 1080×1920 مهيأة للنشر على إنستجرام وتيك توك ويوتيوب شورتس.",
+          en: "A final 1080×1920 cut, ready to publish across Instagram Reels, TikTok and YouTube Shorts."
         }
       },
       {
