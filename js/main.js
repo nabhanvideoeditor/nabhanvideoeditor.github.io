@@ -577,6 +577,7 @@
 
   /* ------------------------- المودال ------------------------- */
   function renderModal() {
+    stopModalMedia();
     $('#modalRoot').innerHTML = ''
       + '<div class="modal" id="videoModal" role="dialog" aria-modal="true">'
       +   '<div class="modal-box">'
@@ -632,6 +633,8 @@
     v.setAttribute('crossorigin', 'anonymous');
     v.poster = poster || '';
     v.dataset.src = src;
+    v._disposed = false;
+    v._objectUrl = '';
 
     fetch(src)
       .then(function (r) {
@@ -639,11 +642,35 @@
         return r.blob();
       })
       .then(function (b) {
-        v.src = URL.createObjectURL(b);
+        if (v._disposed) return;
+        v._objectUrl = URL.createObjectURL(b);
+        v.src = v._objectUrl;
         v.play().catch(function () {});
       })
-      .catch(function () { v.src = src; });
+      .catch(function () {
+        if (!v._disposed) v.src = src;
+      });
     return v;
+  }
+
+  function stopModalMedia() {
+    var stage = $('#modalStage');
+    if (!stage) return;
+
+    $$('video', stage).forEach(function (v) {
+      v._disposed = true;
+      v.pause();
+      if (v._objectUrl) {
+        URL.revokeObjectURL(v._objectUrl);
+        v._objectUrl = '';
+      }
+      v.removeAttribute('src');
+      v.load();
+    });
+
+    $$('iframe', stage).forEach(function (frame) {
+      frame.src = 'about:blank';
+    });
   }
 
   var currentProjectId = null;
@@ -717,6 +744,7 @@
 
       $('#modalTcVal').textContent = '00:00:00:00';
       stage.classList.toggle('modal-stage--vertical', c.ratio === '9:16');
+      stopModalMedia();
 
       if (c.src && p.isEmbed) {
         stage.innerHTML = '<iframe src="' + esc(c.src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
@@ -754,6 +782,7 @@
     $('#modalTcVal').textContent = '00:00:00:00';
 
     var stage = $('#modalStage');
+    stopModalMedia();
     stage.classList.remove('modal-stage--vertical');
 
     if (S.showreel.isEmbed && S.showreel.videoUrl) {
@@ -780,6 +809,7 @@
   }
 
   function closeModal() {
+    stopModalMedia();
     var stage = $('#modalStage');
     if (stage) stage.innerHTML = '';
     var modal = $('#videoModal');
