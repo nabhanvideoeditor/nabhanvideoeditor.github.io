@@ -134,6 +134,10 @@ const SITE = {
       ar: "أعمال مختارة من مشاريع المونتاج — عدّل المشاريع من صفحة التحكم admin.html أو من ملف content.js",
       en: "A selection of editing projects — edit them from admin.html or content.js"
     },
+    emptyNote: {
+      ar: "مفيش أعمال مضافة للتصنيف ده لسه.",
+      en: "No projects in this category yet."
+    },
     showNote: false,
 
     /* ----------------------------------------------------------------
@@ -398,9 +402,9 @@ const SITE = {
     socials_label: { ar: "تابع أرشيف الأعمال", en: "FOLLOW THE ARCHIVE" },
     socials: [
       { icon: "instagram", label: "Instagram", url: "https://instagram.com/nabhan.editing" },
-      { icon: "tiktok",    label: "TikTok",    url: "https://tiktok.com/" },
-      { icon: "youtube",   label: "YouTube",   url: "https://youtube.com/" },
-      { icon: "facebook",  label: "Facebook",  url: "https://facebook.com/" }
+      { icon: "tiktok",    label: "TikTok",    url: "" },
+      { icon: "youtube",   label: "YouTube",   url: "" },
+      { icon: "facebook",  label: "Facebook",  url: "" }
     ],
 
     form: {

@@ -186,7 +186,7 @@
       +     '<button class="palette-btn" id="paletteBtn" type="button" aria-label="Site style / ستايل الموقع">' + icon('palette') + '</button>'
       +     '<div class="palette-pop" id="palettePop"></div>'
       +     '<a href="#contact" class="btn btn-primary btn-sm header-cta">' + esc(L(S.nav.cta)) + '</a>'
-      +     '<button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">' + icon('menu') + '</button>'
+      +     '<button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">' + icon('menu') + '</button>'
       +   '</div>'
       + '</div>'
       + '<div class="mobile-menu" id="mobileMenu">'
@@ -197,9 +197,18 @@
     $('#siteHeader').innerHTML = html;
     $('#langToggle').addEventListener('click', toggleLang);
     $('#soundToggle').addEventListener('click', toggleSound);
-    $('#menuBtn').addEventListener('click', function () { $('#mobileMenu').classList.toggle('is-open'); sfx.click(); });
+    var menuBtn = $('#menuBtn');
+    var mobileMenu = $('#mobileMenu');
+    menuBtn.addEventListener('click', function () {
+      var isOpen = mobileMenu.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      sfx.click();
+    });
     $$('#mobileMenu a').forEach(function (a) {
-      a.addEventListener('click', function () { $('#mobileMenu').classList.remove('is-open'); });
+      a.addEventListener('click', function () {
+        mobileMenu.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
@@ -348,7 +357,7 @@
     var list = currentFilter === 'all' ? S.work.projects : S.work.projects.filter(function (p) { return p.category === currentFilter; });
 
     if (!list.length) {
-      grid.innerHTML = '<div class="work-note">' + icon('info') + '<span>' + esc(L(S.work.note)) + '</span></div>';
+      grid.innerHTML = '<div class="work-note">' + icon('info') + '<span>' + esc(L(S.work.emptyNote || S.work.note)) + '</span></div>';
       observeReveals();
       return;
     }
@@ -495,7 +504,9 @@
       return '<option value="' + esc(L(t)) + '">' + esc(L(t)) + '</option>';
     }).join('');
 
-    var socials = S.contact.socials.map(function (s) {
+    var socials = (S.contact.socials || []).filter(function (s) {
+      return s && s.url;
+    }).map(function (s) {
       return '<a class="social-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">' + icon(s.icon) + '</a>';
     }).join('');
 
@@ -645,6 +656,7 @@
         if (v._disposed) return;
         v._objectUrl = URL.createObjectURL(b);
         v.src = v._objectUrl;
+        v.load();
         v.play().catch(function () {});
       })
       .catch(function () {
@@ -671,6 +683,16 @@
     $$('iframe', stage).forEach(function (frame) {
       frame.src = 'about:blank';
     });
+  }
+
+  function showModalMediaError(stage, isShowreel) {
+    if (!stage) return;
+    stopModalMedia();
+    stage.innerHTML = '<div class="modal-empty">' + icon('info') + '<span>'
+      + (currentLang === 'ar'
+        ? (isShowreel ? 'الشوريل غير متاح حاليًا — ابعتلي لو عايز تضيف فيديو جديد.' : 'الفيديو غير متاح حاليًا — جرّب مرة تانية بعد شوية.')
+        : (isShowreel ? 'The showreel is not available right now.' : 'This video is not available right now.'))
+      + '</span></div>';
   }
 
   var currentProjectId = null;
@@ -752,10 +774,13 @@
         stage.innerHTML = '<div class="modal-loading"><span class="spinner"></span>'
           + '<span>' + (currentLang === 'ar' ? 'بيتم تحميل الفيديو…' : 'Loading video…') + '</span></div>';
         var v = makeVideo(c.src, c.poster);
-        v.addEventListener('loadeddata', function () {
+        var hideLoading = function () {
           var l = stage.querySelector('.modal-loading');
           if (l) l.remove();
-        });
+        };
+        v.addEventListener('loadedmetadata', hideLoading);
+        v.addEventListener('loadeddata', hideLoading);
+        v.addEventListener('error', function () { showModalMediaError(stage, false); }, { once: true });
         stage.appendChild(v);
       } else {
         stage.innerHTML = '<div class="modal-empty">' + icon('video') + '<span>'
@@ -791,10 +816,13 @@
       stage.innerHTML = '<div class="modal-loading"><span class="spinner"></span>'
         + '<span>' + (currentLang === 'ar' ? 'بيتم تحميل الفيديو…' : 'Loading video…') + '</span></div>';
       var sv = makeVideo(S.showreel.videoUrl, S.showreel.poster || '');
-      sv.addEventListener('loadeddata', function () {
+      var hideShowreelLoading = function () {
         var l = stage.querySelector('.modal-loading');
         if (l) l.remove();
-      });
+      };
+      sv.addEventListener('loadedmetadata', hideShowreelLoading);
+      sv.addEventListener('loadeddata', hideShowreelLoading);
+      sv.addEventListener('error', function () { showModalMediaError(stage, true); }, { once: true });
       stage.appendChild(sv);
     } else {
       stage.innerHTML = '<div class="modal-empty">' + icon('video') + '<span>' + (currentLang === 'ar' ? 'حط رابط الشوريل في ملف content.js' : 'Set your showreel URL in content.js') + '</span></div>';
