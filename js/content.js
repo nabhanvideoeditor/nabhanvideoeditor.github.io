@@ -27,8 +27,8 @@ const SITE = {
     real_name: "Mohamad Mostafa",      // الاسم الحقيقي — بيظهر كسطر صغير جنب اسم البراند
     title: { ar: "نبهان | فيديو إيديتور", en: "Nabhan | Video Editor" },
     description: {
-      ar: "نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، أفلام وثائقية، جرافيك HUD، وهندسة صوتية احترافية.",
-      en: "Nabhan — Video Editor & Motion Designer crafting fast-paced short-form reels, documentary storytelling, custom HUD overlays, and precision sound design."
+      ar: "نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، جرافيك HUD، وهندسة صوتية احترافية.",
+      en: "Nabhan — Video Editor & Motion Designer crafting fast-paced short-form reels, custom HUD overlays, and precision sound design."
     },
     defaultLang: "ar",                 // اللغة الافتراضية عند أول زيارة: "ar" أو "en"
     accent: "#DC2626",                 // لون التمييز الأساسي في الموقع
@@ -87,8 +87,8 @@ const SITE = {
       en: "High-Retention Visual Stories."
     },
     subtitle: {
-      ar: "أنا نبهان — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، الأفلام الوثائقية، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects و Premiere Pro.",
-      en: "I’m Nabhan — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, documentary storytelling, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
+      ar: "أنا نبهان — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects و Premiere Pro.",
+      en: "I’m Nabhan — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
     },
     btn_reel: { ar: "شاهد الشوريل", en: "Watch Showreel" },
     btn_work: { ar: "استكشف الأعمال المختارة", en: "Explore Selected Cuts" },
@@ -110,7 +110,7 @@ const SITE = {
        ولو رابط يوتيوب/فايمو: خلي isEmbed = true
      ------------------------------------------------------------------ */
   showreel: {
-    videoUrl: "assets/videos/showreel.mp4",
+    videoUrl: "assets/videos/nabhan-showreel.mp4",
     poster: "assets/img/showreel-poster.jpg",
     isEmbed: false,
     ratio: "9:16 • 1080p",
@@ -127,7 +127,6 @@ const SITE = {
     filters: {
       all:         { ar: "جميع الأعمال",            en: "All Projects" },
       reels:       { ar: "فيديوهات قصيرة / ريلز",   en: "Short-Form / Reels" },
-      documentary: { ar: "وثائقي / يوتيوب",          en: "Documentary / YouTube" },
       motion:      { ar: "موشن جرافيك و HUD",       en: "Motion Graphics & HUD" }
     },
     card_watch: { ar: "معاينة المشروع", en: "Watch Breakdown" },
@@ -147,7 +146,7 @@ const SITE = {
 
        الحقول:
        - id: أي اسم فريد (مهم بس للتمييز الداخلي)
-       - category: "reels" أو "documentary" أو "motion"
+       - category: "reels" أو "motion"
        - aspectRatio: "9:16" للفيديو العمودي أو "16:9" للأفقي
        - thumb: رابط صورة الغلاف (حط الصورة في assets/img واكتب اسمها)
        - videoUrl: رابط الفيديو (assets/videos/....mp4) أو رابط يوتيوب embed
@@ -276,10 +275,10 @@ const SITE = {
         ratio: "WIDESCREEN 16:9",
         icon: "film",
         popular: true,
-        title: { ar: "فيديوهات اليوتيوب والوثائقيات", en: "YouTube & Documentaries" },
+        title: { ar: "فيديوهات اليوتيوب الطويلة", en: "YouTube Long-Form" },
         desc: {
-          ar: "مونتاج قصصي طويل يجمع بين تحريك الخرائط الوثائقية، حركة الكاميرا ثلاثية الأبعاد، السرد الأرشيفي، والمكساج الصوتي السينمائي.",
-          en: "Narrative-driven long-form edits combining documentary map animations, 3D camera moves, archival storytelling, and theatrical sound mixing."
+          ar: "مونتاج قصصي طويل يجمع بين تحريك الخرائط، حركة الكاميرا ثلاثية الأبعاد، السرد الأرشيفي، والمكساج الصوتي السينمائي.",
+          en: "Narrative-driven long-form edits combining map animations, 3D camera moves, archival storytelling, and theatrical sound mixing."
         },
         features: [
           { ar: "بناء إيقاع سردي يحافظ على المشاهد للنهاية", en: "Retention-Focused Story Pacing" },
@@ -422,7 +421,7 @@ const SITE = {
       // الاختيارات اللي هتظهر في قائمة "نوع المشروع"
       types: [
         { ar: "فيديو قصير / ريلز", en: "Short-Form Reels" },
-        { ar: "يوتيوب / وثائقي",   en: "YouTube / Documentary" },
+        { ar: "يوتيوب / فيديو طويل", en: "YouTube / Long-Form" },
         { ar: "موشن جرافيك / إعلان", en: "Motion Graphics / Commercial" },
         { ar: "مشروع آخر",         en: "Other" }
       ]
