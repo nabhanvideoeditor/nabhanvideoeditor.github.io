@@ -87,7 +87,7 @@ const SITE = {
       en: "High-Retention Visual Stories."
     },
     subtitle: {
-      ar: "أنا نبهان — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects و Premiere Pro.",
+      ar: "أنا نبهان — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
       en: "I’m Nabhan — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
     },
     btn_reel: { ar: "شاهد الشوريل", en: "Watch Showreel" },
@@ -129,7 +129,7 @@ const SITE = {
     filters: {
       all:         { ar: "جميع الأعمال",            en: "All Projects" },
       reels:       { ar: "فيديوهات قصيرة / ريلز",   en: "Short-Form / Reels" },
-      motion:      { ar: "موشن جرافيك و HUD",       en: "Motion Graphics & HUD" }
+      motion:      { ar: "موشن جرافيك · HUD",       en: "Motion Graphics & HUD" }
     },
     card_watch: { ar: "معاينة المشروع", en: "Watch Breakdown" },
     note: {
