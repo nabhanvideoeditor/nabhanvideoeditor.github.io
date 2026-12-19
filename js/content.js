@@ -24,10 +24,11 @@ const SITE = {
     brand: { ar: "نبهان", en: "NABHAN" },
     owner_ar: "نبهان",
     owner_en: "Nabhan",
+    real_name: "Mohamad Mostafa",      // الاسم الحقيقي — بيظهر كسطر صغير جنب اسم البراند
     title: { ar: "نبهان | فيديو إيديتور", en: "Nabhan | Video Editor" },
     description: {
-      ar: "نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز عالية الانتشار، أفلام وثائقية، جرافيك HUD، وهندسة صوتية احترافية.",
-      en: "Nabhan — Video Editor & Motion Designer crafting viral short-form reels, documentary storytelling, custom HUD overlays, and precision sound design."
+      ar: "نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، أفلام وثائقية، جرافيك HUD، وهندسة صوتية احترافية.",
+      en: "Nabhan — Video Editor & Motion Designer crafting fast-paced short-form reels, documentary storytelling, custom HUD overlays, and precision sound design."
     },
     defaultLang: "ar",                 // اللغة الافتراضية عند أول زيارة: "ar" أو "en"
     accent: "#DC2626",                 // لون التمييز الأساسي في الموقع
@@ -86,18 +87,17 @@ const SITE = {
       en: "High-Retention Visual Stories."
     },
     subtitle: {
-      ar: "أنا نبهان — مونتير ومصمم موشن جرافيك متخصص في صناعة فيديوهات الريلز عالية الانتشار، الأفلام الوثائقية، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects و Premiere Pro.",
-      en: "I’m Nabhan — a Video Editor & Motion Graphics Designer crafting viral short-form Reels, documentary storytelling, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
+      ar: "أنا نبهان — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، الأفلام الوثائقية، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects و Premiere Pro.",
+      en: "I’m Nabhan — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, documentary storytelling, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
     },
     btn_reel: { ar: "شاهد الشوريل", en: "Watch Showreel" },
     btn_work: { ar: "استكشف الأعمال المختارة", en: "Explore Selected Cuts" },
 
-    // أرقام وإحصائيات — عدّلها بأرقامك الحقيقية
+    // حقائق بسيطة عن الشغل — أرقام حقيقية بس، من غير مبالغة
     stats: [
-      { value: "5",  suffix: "M+", en: "Organic Views Generated",        ar: "مشاهدة عضوية محققة" },
-      { value: "120", suffix: "+",  en: "High-Retention Edits Delivered", ar: "فيديو احترافي تم تسليمه" },
-      { value: "99", suffix: "%",   en: "Client Retention Rate",          ar: "نسبة رضا واستمرار العملاء" },
-      { value: "48", suffix: "h",   en: "Average First-Cut Turnaround",   ar: "متوسط تسليم النسخة الأولى" }
+      { value: "3",       suffix: "", en: "Selected projects in the archive", ar: "مشاريع مختارة في الأرشيف" },
+      { value: "9:16",    suffix: "", en: "Vertical-first reels & shorts",     ar: "فيديوهات عمودية للريلز والشورتس" },
+      { value: "AE · PR", suffix: "", en: "After Effects & Premiere Pro",      ar: "أدوات الشغل: After Effects و Premiere" }
     ]
   },
 
@@ -110,9 +110,10 @@ const SITE = {
        ولو رابط يوتيوب/فايمو: خلي isEmbed = true
      ------------------------------------------------------------------ */
   showreel: {
-    videoUrl: "assets/videos/placeholder-showreel.mp4",
-    poster: "assets/img/hero-poster.svg",
+    videoUrl: "assets/videos/showreel.mp4",
+    poster: "assets/img/showreel-poster.jpg",
     isEmbed: false,
+    ratio: "9:16 • 1080p",
     title_ar: "نبهان — الشوريل الرسمي",
     title_en: "Nabhan — Official Showreel"
   },
@@ -232,9 +233,9 @@ const SITE = {
           {
             videoUrl: "assets/videos/montage-nike.mp4",
             thumb: "assets/img/work-nike.jpg",
-            short: { ar: "عرض منتج — نايكي", en: "Nike Product Cut" },
-            title: { ar: "نايكي — عرض منتج لطقم رياضي", en: "Nike — Tracksuit Product Showcase" },
-            tag: { ar: "إعلان منتج / متجر رياضية", en: "Product Ad / Sportswear Store" }
+            short: { ar: "عرض منتج — Phoenix Sport", en: "Phoenix Sport Product Cut" },
+            title: { ar: "Phoenix Sport — عرض منتج لطقم رياضي", en: "Phoenix Sport — Tracksuit Product Showcase" },
+            tag: { ar: "إعلان منتج / ملابس رياضية", en: "Product Ad / Sportswear" }
           }
         ]
       }
@@ -369,13 +370,13 @@ const SITE = {
         en: "I’m Nabhan — a video editor & motion graphics designer. My work starts from raw footage and ends with a publish-ready video, where every cut is driven by rhythm and sound rather than looks alone."
       },
       {
-        ar: "تعاملت مع براندات ملابس، عيادات، وصناع محتوى — وكل مشروع بيبدأ بفهم الجمهور قبل فتح خط الزمن.",
-        en: "I’ve worked with fashion brands, clinics, and content creators — and every project starts with understanding the audience before opening the timeline."
+        ar: "الأعمال اللي هنا: إعلان عيادة أسنان، براند ملابس رياضي، ومحتوى تعليمي — وكل مشروع بيبدأ بفهم الجمهور قبل فتح خط الزمن.",
+        en: "The work here: a dental clinic ad, a sportswear brand, and educational content — and every project starts with understanding the audience before opening the timeline."
       }
     ],
     points: [
       { ar: "متخصص في الريلز عالية الاحتفاظ بالمشاهد", en: "Short-form built for retention" },
-      { ar: "إعلانات براند: أزياء، قطاع طبي، ومتاجر رياضية", en: "Brand campaigns across fashion, healthcare & sportswear" },
+      { ar: "نماذج شغل في: قطاع طبي، ملابس رياضية، ومحتوى تعليمي", en: "Sample work across healthcare, sportswear & educational content" },
       { ar: "نسخة أولى سريعة وتسليم منضبط بالمواعيد", en: "Fast first cut, reliable deadlines" },
       { ar: "تواصل مباشر على واتساب طوال مدة التنفيذ", en: "Direct WhatsApp line throughout the project" }
     ],

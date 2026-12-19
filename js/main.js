@@ -245,7 +245,7 @@
   }
 
   function renderHero() {
-    var stats = S.hero.stats.map(function (st, i) {
+    var stats = (S.hero.stats || []).map(function (st, i) {
       return ''
         + '<div class="stat reveal" style="transition-delay:' + (i * 90) + 'ms">'
         +   '<div class="stat-value" data-value="' + esc(st.value) + '">' + esc(st.value) + '<span class="sfx">' + esc(st.suffix) + '</span></div>'
@@ -274,7 +274,7 @@
       +       '<div class="waveform">' + waveformBars(26) + '</div>'
       +       '<span class="wave-label">' + (currentLang === 'ar' ? 'هندسة صوتية · SFX' : 'SOUND DESIGN · SFX') + '</span>'
       +     '</div>'
-      +     '<div class="stats">' + stats + '</div>'
+      +     (stats ? '<div class="stats">' + stats + '</div>' : '')
       +     '<div class="timeline-ruler" aria-hidden="true"><span class="track"><span class="playhead"></span></span></div>'
       +   '</div>'
       + '</section>';
@@ -472,6 +472,13 @@
       + '</section>';
   }
 
+  /* سطر صغير: اسم البراند + الاسم الحقيقي */
+  function nameLine() {
+    var real = S.meta.real_name;
+    if (!real) return '';
+    return '<p class="name-line"><strong>' + esc(L(S.meta.brand)) + '</strong><span>' + esc(real) + '</span></p>';
+  }
+
   /* ------------------------- نبذة ------------------------- */
   function renderAbout() {
     var a = S.about;
@@ -485,6 +492,7 @@
       +   '<div class="container about-grid">'
       +     '<div class="reveal">'
       +       '<p class="eyebrow">' + esc(L(a.eyebrow)) + '</p>'
+      +       nameLine()
       +       '<h2 class="section-title">' + esc(L(a.title)) + '</h2>'
       +       '<p class="section-sub">' + esc(L(a.subtitle)) + '</p>'
       +       '<a href="#contact" class="btn btn-primary">' + esc(L(a.cta)) + '</a>'
@@ -580,7 +588,9 @@
       : '';
     $('#siteFooter').innerHTML = ''
       + '<div class="container footer-inner">'
-      +   '<div class="footer-brand">' + esc(brand) + '<span style="color:rgba(255,255,255,.2)">|</span>'
+      +   '<div class="footer-brand">' + esc(brand)
+      +     (S.meta.real_name ? '<span class="footer-name">' + esc(S.meta.real_name) + '</span>' : '')
+      +     '<span class="footer-sep">|</span>'
       +     '<span class="footer-copy">' + esc(L(S.footer.copy)) + '</span>' + legal + '</div>'
       +   '<div class="footer-tag">' + esc(L(S.footer.tag)) + '</div>'
       + '</div>';
@@ -802,13 +812,13 @@
 
   function openShowreel() {
     $('#modalTitle').textContent = currentLang === 'ar' ? S.showreel.title_ar : S.showreel.title_en;
-    $('#modalRatio').textContent = '16:9 • 4K';
+    $('#modalRatio').textContent = S.showreel.ratio || '9:16 • 1080p';
     $('#modalBreakdown').style.display = 'none';
     $('#modalTcVal').textContent = '00:00:00:00';
 
     var stage = $('#modalStage');
     stopModalMedia();
-    stage.classList.remove('modal-stage--vertical');
+    stage.classList.toggle('modal-stage--vertical', /9\s*:\s*16/.test(S.showreel.ratio || ''));
 
     if (S.showreel.isEmbed && S.showreel.videoUrl) {
       stage.innerHTML = '<iframe src="' + esc(S.showreel.videoUrl) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
@@ -1029,7 +1039,9 @@
   function animateStats() {
     if (reduceMotion) return;
     $$('.stat-value').forEach(function (valEl) {
-      var target = parseFloat(valEl.getAttribute('data-value')) || 0;
+      var raw = valEl.getAttribute('data-value') || '';
+      if (!/^[0-9]+$/.test(raw)) return;            // القيم النصية (9:16 مثلاً) تظهر زي ما هي
+      var target = parseInt(raw, 10);
       var start = null;
       function step(ts) {
         if (!start) start = ts;
