@@ -110,7 +110,9 @@ const SITE = {
        ولو رابط يوتيوب/فايمو: خلي isEmbed = true
      ------------------------------------------------------------------ */
   showreel: {
-    videoUrl: "assets/videos/nabhan-showreel.mp4",
+    // الشوريل متوقف دلوقتي — سيبه فاضي عشان الزرار ميظهرش خالص.
+    // لما يبقى فيه شوريل حقيقي بمزيكا وفكرة، حط المسار هنا: "assets/videos/showreel.mp4"
+    videoUrl: "",
     poster: "assets/img/showreel-poster.jpg",
     isEmbed: false,
     ratio: "9:16 • 1080p",
