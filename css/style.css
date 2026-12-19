@@ -57,18 +57,26 @@ body {
 
 /* اللغة الإنجليزية: مونت لاتيني أوضح */
 html[lang="en"] body { font-family: var(--font-en); }
-/* العربي: تباعد الحروف بيقطع اتصال الحروف، فبنشيله في العناصر اللي فيه تباعد */
+/* العربي: أي نص عربي كان واقع على خط مونو/لاتيني بيرجع لخط الموقع، واللاتيني بيفضل زي ما هو */
 html[lang="ar"] .eyebrow,
-html[lang="ar"] .name-line,
-html[lang="ar"] .name-line strong,
-html[lang="ar"] .footer-brand,
-html[lang="ar"] .form-label,
-html[lang="ar"] .socials-label,
-html[lang="ar"] .work-tag,
-html[lang="ar"] .svc-flag,
-html[lang="ar"] .modal-breakdown h4,
-html[lang="ar"] .marquee-item,
 html[lang="ar"] .wave-label,
+html[lang="ar"] .marquee-item,
+html[lang="ar"] .work-tag,
+html[lang="ar"] .tool-chip,
+html[lang="ar"] .svc-flag,
+html[lang="ar"] .copy-btn,
+html[lang="ar"] .socials-label,
+html[lang="ar"] .form-label,
+html[lang="ar"] .footer-tag,
+html[lang="ar"] .style-pop-head,
+html[lang="ar"] .modal-breakdown h4,
+html[lang="ar"] .name-line strong {
+  font-family: "Panorama Naskh", var(--font-mono);
+  letter-spacing: normal;
+}
+/* تباعد الحروف بيقطع اتصال الحروف العربي */
+html[lang="ar"] .name-line,
+html[lang="ar"] .footer-brand,
 html[lang="ar"] .filter-btn,
 html[lang="ar"] .btn { letter-spacing: normal; }
 html[lang="en"] h1,
