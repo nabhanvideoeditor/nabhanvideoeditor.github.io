@@ -365,7 +365,7 @@ html[lang="ar"] .hero-title { letter-spacing: 0; line-height: 1.35; }
 }
 
 .stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px;
   padding-top: 34px; border-top: 1px solid var(--line);
 }
 .stat {
@@ -379,6 +379,17 @@ html[lang="ar"] .hero-title { letter-spacing: 0; line-height: 1.35; }
 }
 .stat-value .sfx { color: var(--accent); }
 .stat-label { color: var(--muted); font-size: 0.86rem; }
+
+/* سطر الاسم الحقيقي جنب اسم البراند */
+.name-line {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  margin: 10px 0 0;
+  font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2);
+}
+.name-line strong { color: var(--text); font-weight: 700; letter-spacing: .1em; }
+.name-line span { color: var(--muted); }
+.name-line span::before { content: "·"; margin-inline-end: 8px; color: var(--muted-2); }
 
 /* -------------------- 5. الأعمال -------------------- */
 .filter-tabs {
@@ -661,7 +672,9 @@ html[lang="ar"] .hero-title { letter-spacing: 0; line-height: 1.35; }
 .footer-inner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
 }
-.footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .04em; }
+.footer-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-weight: 800; letter-spacing: .04em; }
+.footer-name { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.footer-sep { color: rgba(255,255,255,.2); }
 .footer-copy { color: var(--muted); font-size: 0.85rem; }
 .footer-tag { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2); }
 
