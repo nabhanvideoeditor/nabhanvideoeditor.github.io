@@ -97,7 +97,7 @@ const SITE = {
     stats: [
       { value: "3",       suffix: "", en: "Selected projects in the archive", ar: "مشاريع مختارة في الأرشيف" },
       { value: "9:16",    suffix: "", en: "Vertical-first reels & shorts",     ar: "فيديوهات عمودية للريلز والشورتس" },
-      { value: "AE · PR", suffix: "", en: "After Effects & Premiere Pro",      ar: "أدوات الشغل: After Effects و Premiere" }
+      { value: "AE · PR", suffix: "", en: "Premiere, After Effects, CapCut & DaVinci", ar: "أدوات الشغل: Premiere و After Effects و CapCut و DaVinci" }
     ]
   },
 
