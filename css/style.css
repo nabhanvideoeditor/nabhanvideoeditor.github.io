@@ -32,7 +32,7 @@
 
   --font-body: "Panorama Naskh", "Plus Jakarta Sans", "Tajawal", "Segoe UI", sans-serif;
   --font-en: "Plus Jakarta Sans", "Panorama Naskh", "Segoe UI", sans-serif;
-  --font-display: "Syne", "Cairo", "Tajawal", "Panorama Naskh", "Plus Jakarta Sans", sans-serif;
+  --font-display: "Syne", "Panorama Naskh", "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --radius: 18px;
@@ -56,9 +56,10 @@ body {
 
 /* اللغة الإنجليزية: مونت لاتيني أوضح */
 html[lang="en"] body { font-family: var(--font-en); }
-/* العربي: من غير تباعد حروف عشان الحروف تفضل متصلة */
-html[lang="ar"] .brand-name,
+/* العربي: تباعد الحروف بيقطع اتصال الحروف، فبنشيله في العناصر اللي فيه تباعد */
+html[lang="ar"] .eyebrow,
 html[lang="ar"] .name-line,
+html[lang="ar"] .name-line strong,
 html[lang="ar"] .footer-brand { letter-spacing: normal; }
 html[lang="en"] h1,
 html[lang="en"] h2,
@@ -173,6 +174,12 @@ input, textarea, select { font: inherit; }
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--muted);
+}
+/* البادج بالعربي: خط عربي واضح، وزن عادي، من غير تباعد حروف */
+html[lang="ar"] .pill {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-weight: 400;
+  letter-spacing: normal;
 }
 .pill-dot {
   width: 8px; height: 8px; border-radius: 50%;
