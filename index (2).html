@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090B">
+  <script>
+    /* تطبيق الستايل المختار قبل أول رسم للصفحة عشان مفيش وميض */
+    (function () {
+      try {
+        var t = localStorage.getItem('nabhan-theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <title>نبهان | فيديو إيديتور</title>
+  <meta name="description" content="نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، جرافيك HUD، وهندسة صوتية احترافية.">
+
+  <!-- معاينة اللينك لما يتشارك -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="نبهان | فيديو إيديتور">
+  <meta property="og:description" content="نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، جرافيك HUD، وهندسة صوتية احترافية.">
+  <meta property="og:image" content="https://nabhanvideoeditor.github.io/assets/img/og-image.png?v=14">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://nabhanvideoeditor.github.io/">
+
+  <!-- بيانات منظمة (تساعد جوجل وتحسن الظهور) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "نبهان | فيديو إيديتور",
+    "alternateName": "Nabhan | Video Editor",
+    "url": "https://nabhanvideoeditor.github.io/",
+    "email": "nabhanlvideoeditor@gmail.com",
+    "telephone": "+201212439985",
+    "image": "https://nabhanvideoeditor.github.io/assets/img/hero-poster.svg",
+    "description": "نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، جرافيك HUD، وهندسة صوتية احترافية.",
+    "founder": {
+      "@type": "Person",
+      "name": "نبهان",
+      "jobTitle": "Video Editor & Motion Graphics Designer"
+    },
+    "areaServed": "EG",
+    "knowsAbout": ["Video Editing", "Motion Graphics", "Short-Form Reels", "Color Grading", "Sound Design"]
+  }
+  </script>
+
+  <!-- Fonts: Syne / Plus Jakarta Sans / JetBrains Mono (EN) + Cairo / Tajawal (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/img/logo-badge-dark.png?v=14">
+  <link rel="apple-touch-icon" href="assets/img/logo-badge-dark-256.png?v=14">
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <noscript><style>.loader{display:none}</style></noscript>
+</head>
+<body>
+
+  <!-- شاشة البداية -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <span class="loader-logo" aria-hidden="true">
+      <span class="logo-layer logo-base"></span>
+      <span class="logo-layer logo-letters"></span>
+    </span>
+    <div class="loader-title">NABHAN &bull; VIDEO EDITOR</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <!-- شريط تقدم القراءة -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- طبقات خلفية المونتاج -->
+  <div class="film-edges" aria-hidden="true"><span class="film-edge"></span><span class="film-edge"></span></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="vf-corners" aria-hidden="true"><i class="vc vc-tl"></i><i class="vc vc-tr"></i><i class="vc vc-bl"></i><i class="vc vc-br"></i></div>
+
+  <!-- طبقة حبيبات سينمائية خفيفة -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- الهيدر -->
+  <header id="siteHeader" class="site-header"></header>
+
+  <!-- المحتوى -->
+  <main id="app"></main>
+
+  <!-- الفوتر -->
+  <footer id="siteFooter" class="site-footer"></footer>
+
+  <!-- المودال (.Lightbox ) -->
+  <div id="modalRoot"></div>
+
+  <noscript>
+    <div style="padding:40px;text-align:center;font-family:sans-serif;color:#FAFAFA;background:#09090B">
+      الموقع ده محتاج JavaScript عشان يشتغل. فعّله في المتصفح من فضلك.
+    </div>
+  </noscript>
+
+  <script src="js/content.js?v=14"></script>
+  <script src="js/main.js?v=14"></script>
+</body>
+</html>
