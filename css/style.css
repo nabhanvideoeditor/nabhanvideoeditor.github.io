@@ -57,11 +57,24 @@ body {
 
 /* اللغة الإنجليزية: مونت لاتيني أوضح */
 html[lang="en"] body { font-family: var(--font-en); }
-/* العربي: أي نص عربي كان واقع على خط مونو/لاتيني بيرجع لخط الموقع، واللاتيني بيفضل زي ما هو */
+/* خط الليبلات الصغيرة: Cairo للعربي بس، عشان أي ليبل لاتيني يفضل على خطه */
+@font-face {
+  font-family: "Cairo Label";
+  src: url("../assets/fonts/cairo-arabic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  /* عربي فقط — اللاتيني بيسقط على الخط اللي بعده زي ما هو */
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41;
+}
+
 html[lang="ar"] .eyebrow,
+html[lang="ar"] .pill,
+html[lang="ar"] .stat-label,
+html[lang="ar"] .filter-btn,
+html[lang="ar"] .work-tag,
 html[lang="ar"] .wave-label,
 html[lang="ar"] .marquee-item,
-html[lang="ar"] .work-tag,
 html[lang="ar"] .tool-chip,
 html[lang="ar"] .svc-flag,
 html[lang="ar"] .copy-btn,
@@ -69,10 +82,12 @@ html[lang="ar"] .socials-label,
 html[lang="ar"] .form-label,
 html[lang="ar"] .footer-tag,
 html[lang="ar"] .style-pop-head,
+html[lang="ar"] .modal-tag,
 html[lang="ar"] .modal-breakdown h4,
 html[lang="ar"] .name-line strong {
-  font-family: "Panorama Naskh", var(--font-mono);
+  font-family: "Cairo Label", var(--font-mono);
   letter-spacing: normal;
+  text-transform: none;
 }
 /* تباعد الحروف بيقطع اتصال الحروف العربي */
 html[lang="ar"] .name-line,
