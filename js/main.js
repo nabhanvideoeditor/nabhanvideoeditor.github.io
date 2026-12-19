@@ -320,7 +320,6 @@
     var filters = [
       { key: 'all', label: L(S.work.filters.all) },
       { key: 'reels', label: L(S.work.filters.reels) },
-      { key: 'documentary', label: L(S.work.filters.documentary) },
       { key: 'motion', label: L(S.work.filters.motion) }
     ];
 
