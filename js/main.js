@@ -245,6 +245,8 @@
   }
 
   function renderHero() {
+    /* زرار الشوريل بيظهر بس لو فيه فيديو شوريل فعلاً */
+    var hasReel = !!(S.showreel && S.showreel.videoUrl);
     var stats = (S.hero.stats || []).map(function (st, i) {
       return ''
         + '<div class="stat reveal" style="transition-delay:' + (i * 90) + 'ms">'
@@ -265,10 +267,12 @@
       +     '<h1 class="hero-title">' + title + '</h1>'
       +     '<p class="hero-sub reveal is-active">' + esc(L(S.hero.subtitle)) + '</p>'
       +     '<div class="hero-cta reveal is-active">'
-      +       '<button class="btn btn-primary" id="showreelBtn" type="button">'
-      +         '<span class="play-badge">' + icon('play') + '</span>' + esc(L(S.hero.btn_reel))
-      +       '</button>'
-      +       '<a class="btn btn-ghost" href="#work">' + esc(L(S.hero.btn_work)) + ' ' + icon('arrowDown') + '</a>'
+      +       (hasReel
+                ? '<button class="btn btn-primary" id="showreelBtn" type="button">'
+                    + '<span class="play-badge">' + icon('play') + '</span>' + esc(L(S.hero.btn_reel))
+                  + '</button>'
+                : '')
+      +       '<a class="btn ' + (hasReel ? 'btn-ghost' : 'btn-primary') + '" href="#work">' + esc(L(S.hero.btn_work)) + ' ' + icon('arrowDown') + '</a>'
       +     '</div>'
       +     '<div class="hero-audio reveal is-active">'
       +       '<div class="waveform">' + waveformBars(26) + '</div>'
