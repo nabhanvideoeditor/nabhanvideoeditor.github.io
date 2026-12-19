@@ -591,7 +591,7 @@ html[lang="ar"] .hero-title { letter-spacing: 0; line-height: 1.35; }
 .svc-card .btn { margin-top: auto; width: 100%; }
 
 /* -------------------- 7. الأدوات وخطوات العمل -------------------- */
-.arsenal-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 70px; }
+.arsenal-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 70px; }
 .tool-card {
   padding: 22px; border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--line);
