@@ -737,6 +737,23 @@
     var types = f.types.map(function (t) {
       return '<option value="' + esc(L(t)) + '">' + esc(L(t)) + '</option>';
     }).join('');
+    /* موعد التسليم: اختيارات سريعة + تاريخ محدد اختياري (حد أدنى: النهارده بتوقيت الزائر) */
+    var deadlineOptions = (f.deadline_options && f.deadline_options.length) ? f.deadline_options : [
+      { value: '48h', ar: 'خلال 48 ساعة', en: 'Within 48 hours' },
+      { value: 'week', ar: 'خلال أسبوع', en: 'Within a week' },
+      { value: 'flexible', ar: 'مرن — مش مستعجل', en: 'Flexible — no rush' }
+    ];
+    var deadlineChips = deadlineOptions.map(function (o) {
+      return '<button class="deadline-chip" type="button" data-deadline="' + esc(o.value) + '" aria-pressed="false">' + esc(L(o)) + '</button>';
+    }).join('');
+    var nowD = new Date();
+    var todayIso = nowD.getFullYear() + '-' + String(nowD.getMonth() + 1).padStart(2, '0') + '-' + String(nowD.getDate()).padStart(2, '0');
+    var deadlineHint = f.deadline_hint ? L(f.deadline_hint)
+      : (currentLang === 'ar' ? 'اختار الأقرب لاحتياجك، أو حدّد تاريخًا معينًا لو عندك موعد ثابت.' : "Pick what's closest, or choose a specific date if you have one.");
+    var deadlineDateLabel = f.deadline_date_label ? L(f.deadline_date_label)
+      : (currentLang === 'ar' ? 'أو تاريخ محدد (اختياري)' : 'Or a specific date (optional)');
+    var deadlineClear = f.deadline_clear ? L(f.deadline_clear)
+      : (currentLang === 'ar' ? 'مسح الاختيار' : 'Clear');
 
     var socials = (S.contact.socials || []).filter(function (s) {
       return s && s.url;
@@ -789,10 +806,18 @@
       +               '<select class="form-select" id="fType">' + types + '</select></div>'
       +             '<div class="form-field"><label class="form-label" for="fRef">' + esc(L(f.ref_label)) + '</label>'
       +               '<input class="form-input" id="fRef" type="url" placeholder="https://"></div>'
-      +             '<div class="form-field"><label class="form-label" for="fBudget">' + esc(L(f.budget_label)) + '</label>'
+      +             '<div class="form-field form-field--full"><label class="form-label" for="fBudget">' + esc(L(f.budget_label)) + '</label>'
       +               '<input class="form-input" id="fBudget" type="text" inputmode="decimal" placeholder="' + esc(L(f.budget_placeholder)) + '"></div>'
-      +             '<div class="form-field"><label class="form-label" for="fDeadline">' + esc(L(f.deadline_label)) + '</label>'
-      +               '<input class="form-input" id="fDeadline" type="date"></div>'
+      +             '<div class="form-field form-field--full deadline-field">'
+      +               '<span class="form-label" id="fDeadlineLabel">' + esc(L(f.deadline_label)) + '</span>'
+      +               '<p class="deadline-hint" id="fDeadlineHint">' + esc(deadlineHint) + '</p>'
+      +               '<div class="deadline-chips" role="group" aria-labelledby="fDeadlineLabel" aria-describedby="fDeadlineHint">' + deadlineChips + '</div>'
+      +               '<div class="deadline-date-row">'
+      +                 '<label class="deadline-date-label" for="fDeadline">' + esc(deadlineDateLabel) + '</label>'
+      +                 '<input class="form-input deadline-date" id="fDeadline" type="date" min="' + todayIso + '" aria-describedby="fDeadlineHint">'
+      +                 '<button class="deadline-clear" id="fDeadlineClear" type="button" hidden>' + esc(deadlineClear) + '</button>'
+      +               '</div>'
+      +             '</div>'
       +             '<div class="form-field form-field--full"><label class="form-label" for="fMsg">' + esc(L(f.msg_label)) + '</label>'
       +               '<textarea class="form-textarea" id="fMsg" required></textarea></div>'
       +           '</div>'
@@ -1220,11 +1245,51 @@
 
     var form = $('#inquiryForm');
     if (form) {
+      /* موعد التسليم: اختيار سريع أو تاريخ محدد — واحد بس في كل مرة، والاتنين اختياري */
+      var deadlineInput = $('#fDeadline');
+      var deadlineClearBtn = $('#fDeadlineClear');
+      var deadlineChipsEls = $$('.deadline-chip', form);
+      function todayIsoLocal() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      if (deadlineInput) deadlineInput.min = todayIsoLocal();
+      function syncDeadlineClear() {
+        var has = (deadlineInput && deadlineInput.value) ||
+          deadlineChipsEls.some(function (c) { return c.classList.contains('is-active'); });
+        if (deadlineClearBtn) deadlineClearBtn.hidden = !has;
+      }
+      function clearDeadline() {
+        deadlineChipsEls.forEach(function (c) { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
+        if (deadlineInput) { deadlineInput.value = ''; deadlineInput.setCustomValidity(''); }
+        syncDeadlineClear();
+      }
+      deadlineChipsEls.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var wasActive = chip.classList.contains('is-active');
+          deadlineChipsEls.forEach(function (c) { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
+          if (!wasActive) { chip.classList.add('is-active'); chip.setAttribute('aria-pressed', 'true'); }
+          if (deadlineInput) { deadlineInput.value = ''; deadlineInput.setCustomValidity(''); }
+          syncDeadlineClear();
+        });
+      });
+      if (deadlineInput) {
+        deadlineInput.addEventListener('change', function () {
+          if (deadlineInput.value) {
+            deadlineChipsEls.forEach(function (c) { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
+          }
+          syncDeadlineClear();
+        });
+      }
+      if (deadlineClearBtn) deadlineClearBtn.addEventListener('click', clearDeadline);
+      syncDeadlineClear();
+
       /* رسائل تحقق واضحة بلغة الموقع بدل رسائل المتصفح الافتراضية */
       var fieldMsgs = {
         fName:    { ar: 'من فضلك اكتب الاسم أو اسم العلامة التجارية.', en: 'Please enter your name or brand.' },
         fContact: { ar: 'من فضلك اكتب البريد الإلكتروني أو رقم الواتساب.', en: 'Please enter your email or WhatsApp number.' },
         fRef:     { ar: 'من فضلك اكتب رابطًا صحيحًا يبدأ بـ https:// أو سيب الخانة فاضية.', en: 'Please enter a valid link starting with https:// or leave it empty.' },
+        fDeadline:{ ar: 'من فضلك اختار تاريخ تسليم من النهارده أو بعده، أو سيب الخانة فاضية.', en: 'Please choose a deadline from today onward, or leave it empty.' },
         fMsg:     { ar: 'من فضلك اكتب تفاصيل المشروع.', en: 'Please describe your project.' }
       };
       $$('input, textarea, select', form).forEach(function (el) {
@@ -1237,6 +1302,11 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         $$('input, textarea, select', form).forEach(function (el) { el.setCustomValidity(''); });
+        if (deadlineInput && deadlineInput.value && deadlineInput.value < todayIsoLocal()) {
+          deadlineInput.setCustomValidity(currentLang === 'ar'
+            ? 'من فضلك اختار تاريخ تسليم من النهارده أو بعده، أو سيب الخانة فاضية.'
+            : 'Please choose a deadline from today onward, or leave it empty.');
+        }
         if (!form.checkValidity()) { form.reportValidity(); return; }
 
         var name = $('#fName').value.trim();
@@ -1244,7 +1314,23 @@
         var type = $('#fType').value;
         var ref = $('#fRef').value.trim();
         var budget = $('#fBudget') ? $('#fBudget').value.trim() : '';
-        var deadline = $('#fDeadline') ? $('#fDeadline').value : '';
+        var deadline = '';
+        var activeChip = $('.deadline-chip.is-active', form);
+        if (deadlineInput && deadlineInput.value) {
+          var parts = deadlineInput.value.split('-');
+          var dObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          var formatted = deadlineInput.value;
+          try {
+            formatted = new Intl.DateTimeFormat(currentLang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
+              { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(dObj);
+          } catch (err) {}
+          deadline = formatted + ' (' + deadlineInput.value + ')';
+        } else if (activeChip) {
+          var opts = (S.contact.form.deadline_options && S.contact.form.deadline_options.length)
+            ? S.contact.form.deadline_options : [];
+          var match = opts.filter(function (o) { return o.value === activeChip.getAttribute('data-deadline'); })[0];
+          deadline = match ? L(match) : activeChip.textContent.trim();
+        }
         var msg = $('#fMsg').value.trim();
 
         var text = (currentLang === 'ar' ? 'مشروع جديد من الموقع\n' : 'New project from the website\n')
@@ -1268,6 +1354,8 @@
     if (reset) {
       reset.addEventListener('click', function () {
         $('#inquiryForm').reset();
+        $$('.deadline-chip').forEach(function (c) { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
+        var dc = $('#fDeadlineClear'); if (dc) dc.hidden = true;
         $('#formSuccess').hidden = true;
         $('#inquiryForm').hidden = false;
       });

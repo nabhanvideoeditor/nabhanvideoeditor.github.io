@@ -564,6 +564,14 @@ const SITE = {
       budget_label:{ ar: "الميزانية التقريبية (اختياري)", en: "Approximate Budget (Optional)" },
       budget_placeholder: { ar: "اكتب الميزانية التقريبية (اختياري)", en: "Your approximate budget (optional)" },
       deadline_label:{ ar: "موعد التسليم المطلوب (اختياري)", en: "Requested Deadline (Optional)" },
+      deadline_hint: { ar: "اختار الأقرب لاحتياجك، أو حدّد تاريخًا معينًا لو عندك موعد ثابت.", en: "Pick what's closest, or choose a specific date if you have one." },
+      deadline_options: [
+        { value: "48h",      ar: "خلال 48 ساعة",       en: "Within 48 hours" },
+        { value: "week",     ar: "خلال أسبوع",         en: "Within a week" },
+        { value: "flexible", ar: "مرن — مش مستعجل",   en: "Flexible — no rush" }
+      ],
+      deadline_date_label: { ar: "أو تاريخ محدد (اختياري)", en: "Or a specific date (optional)" },
+      deadline_clear: { ar: "مسح الاختيار", en: "Clear" },
       msg_label:   { ar: "تفاصيل المشروع *", en: "Project Brief *" },
       submit:      { ar: "إرسال عبر واتساب", en: "Send via WhatsApp" },
       submit_note: { ar: "بالضغط على إرسال هيفتح واتساب برسالة جاهزة — راجعها واضغط إرسال هناك.", en: "Submitting opens WhatsApp with a ready-made message — review it and press send there." },
