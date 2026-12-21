@@ -41,16 +41,12 @@ const SITE = {
      ------------------------------------------------------------------ */
   montage: {
     marquee: [
-      { ar: "قص",            en: "CUT" },
-      { ar: "انتقال",        en: "TRANSITION" },
-      { ar: "تلوين",         en: "COLOR GRADE" },
-      { ar: "تصميم صوتي",   en: "SOUND DESIGN" },
-      { ar: "موشن جرافيك",  en: "MOTION GRAPHICS" },
-      { ar: "تسريع لقطات",  en: "SPEED RAMP" },
-      { ar: "إطارات مفتاحية", en: "KEYFRAMES" },
-      { ar: "لقطات إضافية", en: "B-ROLL" },
-      { ar: "خط زمني",      en: "TIMELINE" },
-      { ar: "تصدير نهائي",  en: "FINAL EXPORT" }
+      { ar: "ريلز", en: "REELS" },
+      { ar: "إعلانات", en: "ADS" },
+      { ar: "موشن", en: "MOTION" },
+      { ar: "HUD", en: "HUD" },
+      { ar: "تلوين", en: "COLOR GRADE" },
+      { ar: "صوت", en: "SOUND" }
     ],
     rec: { ar: "REC", en: "REC" },
     scene: { ar: "مشهد", en: "SCENE" },

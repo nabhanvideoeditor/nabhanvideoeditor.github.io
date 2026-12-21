@@ -359,7 +359,7 @@
     ];
 
     var head = ''
-      + '<div class="section-head section-head--split">'
+      + '<div class="section-head section-head--split reveal">'
       +   '<div>'
       +     '<p class="eyebrow">' + esc(L(S.work.eyebrow)) + '</p>'
       +     '<h2 class="section-title">' + esc(L(S.work.title)) + '</h2>'
@@ -1262,6 +1262,7 @@
     bindScroll();
     observeReveals();
     initTilt();
+    initMotionExtras();
 
     var reel = $('#showreelBtn');
     if (reel) reel.addEventListener('click', openShowreel);
@@ -1348,6 +1349,40 @@
         card.style.setProperty('--my', '50%');
       });
     });
+  }
+
+
+  /* ------------------------- حركات إضافية: مغناطيسي + بارالاكس ------------------------- */
+  function initMotionExtras() {
+    if (reduceMotion) return;
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    $$('.btn-primary, .btn-whatsapp').forEach(function (btn) {
+      if (btn.dataset.magneticBound) return;
+      btn.dataset.magneticBound = '1';
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        btn.style.transform = 'translate(' + (x * 8).toFixed(1) + 'px,' + (y * 6).toFixed(1) + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () { btn.style.transform = ''; });
+    });
+    var visual = $('.hero-visual');
+    var hero = $('.hero');
+    if (visual && hero && !hero.dataset.parallaxBound) {
+      hero.dataset.parallaxBound = '1';
+      hero.addEventListener('mousemove', function (e) {
+        var r = hero.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        visual.style.setProperty('--px', x.toFixed(3));
+        visual.style.setProperty('--py', y.toFixed(3));
+      });
+      hero.addEventListener('mouseleave', function () {
+        visual.style.setProperty('--px', '0');
+        visual.style.setProperty('--py', '0');
+      });
+    }
   }
 
   /* ------------------------- ومضة القطع ------------------------- */
