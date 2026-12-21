@@ -1514,3 +1514,5 @@ html[lang="ar"] .footer-brand {
   .tool-logo, .work-card::before, .svc-card::before, .tool-card::before { transition: none !important; }
   .tool-card:hover .tool-logo { transform: none; }
 }
+
+.section-sub { overflow: visible; padding-inline: .14em; margin-inline: -.14em; }
