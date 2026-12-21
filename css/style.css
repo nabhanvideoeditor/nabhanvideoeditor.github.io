@@ -1793,3 +1793,22 @@ html[lang="ar"] .faq-item summary, html[lang="ar"] .faq-item p { font-family: "C
 .footer-contact svg { width: 17px; height: 17px; }
 .footer-socials { display: inline-flex; gap: 12px; }
 @media (prefers-reduced-motion: reduce) { .faq-plus { transition: none; } }
+
+/* ===== v54: إصلاحات بصرية ===== */
+/* روابط الفوتر وملحوظة الفورم: Cairo بدل بانوراما عشان خط الأساس الطويل
+   في بانوراما كان بيبان كخط بيعدي في نص الكلام في الأحجام الصغيرة */
+html[lang="ar"] .footer-nav a, html[lang="ar"] .footer-contact a,
+html[lang="ar"] .form-note {
+  font-family: "Cairo", "Panorama Naskh", sans-serif;
+  letter-spacing: 0; word-spacing: normal;
+}
+.footer-nav a, .footer-contact a, .form-note {
+  text-decoration: none; border-bottom: 0; background-image: none;
+}
+.footer-nav a::after, .footer-contact a::after, .form-note::after { content: none; }
+.footer-nav a { line-height: 1.9; padding-block: 2px; }
+.form-note { line-height: 1.9; }
+/* التايم كود دايمًا LTR حتى في الوضع العربي */
+.timecode, .timecode .tc-val, #modalTcVal {
+  direction: ltr; unicode-bidi: isolate;
+}
