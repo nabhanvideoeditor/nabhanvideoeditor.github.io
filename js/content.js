@@ -428,6 +428,7 @@ const SITE = {
     socials_label: { ar: "تابع أرشيف الأعمال", en: "FOLLOW THE ARCHIVE" },
     socials: [
       { icon: "instagram", label: "Instagram", url: "https://instagram.com/nabhan.editing" },
+      { icon: "linkedin",  label: "LinkedIn",  url: "https://www.linkedin.com/in/mohamad-mostafa-editor/" },
       { icon: "tiktok",    label: "TikTok",    url: "" },
       { icon: "youtube",   label: "YouTube",   url: "" },
       { icon: "facebook",  label: "Facebook",  url: "" }
