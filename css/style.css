@@ -1650,3 +1650,28 @@ html[lang="ar"] .eyebrow { color: #F87171; font-size: .86rem; }
 html { scroll-padding-top: calc(var(--header-h) + 44px); }
 section[id], #siteFooter { scroll-margin-top: calc(var(--header-h) + 44px); }
 bdi[dir="ltr"] { unicode-bidi: isolate; white-space: nowrap; }
+
+/* ===== حركات وتأثيرات إضافية v49 ===== */
+.marquee { background: linear-gradient(90deg, rgba(230,51,41,.07), rgba(255,255,255,.015), rgba(230,51,41,.07)); }
+.marquee-item { font-size: .92rem; font-weight: 700; color: var(--text); opacity: .85; }
+.btn { position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.btn::after { content:""; position:absolute; top:0; bottom:0; width:45%; inset-inline-start:-60%; background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent); transform:skewX(-18deg); transition:inset-inline-start .55s ease; pointer-events:none; }
+.btn:hover::after { inset-inline-start:120%; }
+.hero-visual { --px:0; --py:0; }
+.hero-shot--1 { transform: translate(calc(var(--px) * -14px), calc(var(--py) * -10px)) rotate(-2deg); }
+.hero-shot--2 { transform: translate(calc(var(--px) * 10px), calc(var(--py) * 8px)) rotate(-8deg); }
+.hero-shot--3 { transform: translate(calc(var(--px) * 16px), calc(var(--py) * -6px)) rotate(8deg); }
+.work-thumb { overflow:hidden; }
+.work-thumb img { transition: transform .7s cubic-bezier(.16,1,.3,1), opacity .3s ease; }
+.work-card:hover .work-thumb img { transform: scale(1.09); }
+.work-thumb::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%); transform:translateX(-120%); transition:transform .8s ease; pointer-events:none; }
+.work-card:hover .work-thumb::before { transform:translateX(120%); }
+.section-title { position:relative; display:inline-block; padding-bottom:10px; }
+.section-title::after { content:""; position:absolute; bottom:0; inset-inline-start:0; height:3px; width:0; border-radius:99px; background:linear-gradient(90deg,var(--accent),transparent); transition:width 1s cubic-bezier(.16,1,.3,1) .15s; }
+.section-head.is-active .section-title::after { width:min(180px,60%); }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation:none !important; }
+  .btn::after, .work-thumb::before { display:none; }
+  .hero-shot--1,.hero-shot--2,.hero-shot--3 { transform:none; }
+  .section-title::after { transition:none; width:min(180px,60%); }
+}
