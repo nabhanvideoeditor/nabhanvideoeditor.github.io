@@ -338,9 +338,9 @@
   function renderWork() {
     var filters = [
       { key: 'all', label: L(S.work.filters.all) },
+      { key: 'commercial', label: L(S.work.filters.commercial) },
       { key: 'reels', label: L(S.work.filters.reels) },
-      { key: 'motion', label: L(S.work.filters.motion) },
-      { key: 'commercial', label: L(S.work.filters.commercial) }
+      { key: 'motion', label: L(S.work.filters.motion) }
     ];
 
     var head = ''
@@ -449,13 +449,45 @@
       + '</section>';
   }
 
+
+  /* أيقونات تطبيقات مرسومة SVG/CSS بشكل قريب من الأيقونات الحقيقية */
+  function toolIcon(t) {
+    var key = (t.name || t.abbr || '').toLowerCase();
+    if (key.indexOf('after effects') > -1) {
+      return '<div class="tool-logo tool-logo--ae" aria-hidden="true"><span>Ae</span></div>';
+    }
+    if (key.indexOf('premiere') > -1) {
+      return '<div class="tool-logo tool-logo--pr" aria-hidden="true"><span>Pr</span></div>';
+    }
+    if (key.indexOf('capcut') > -1) {
+      return '<div class="tool-logo tool-logo--capcut" aria-hidden="true">'
+        + '<svg viewBox="0 0 48 48" focusable="false">'
+        + '<path d="M14 10c7 3 13 9 16 17M34 10c-7 3-13 9-16 17" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>'
+        + '<path d="M17 38c4-5 9-8 15-9M31 38c-4-5-9-8-15-9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>'
+        + '<path d="M24 18l10 6-10 6z" fill="#fff"/></svg></div>';
+    }
+    if (key.indexOf('davinci') > -1) {
+      return '<div class="tool-logo tool-logo--davinci" aria-hidden="true">'
+        + '<svg viewBox="0 0 48 48" focusable="false">'
+        + '<circle cx="24" cy="24" r="15" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="18 76" transform="rotate(-90 24 24)"/>'
+        + '<circle cx="24" cy="24" r="15" fill="none" stroke="#4ade80" stroke-width="6" stroke-dasharray="18 76" transform="rotate(0 24 24)"/>'
+        + '<circle cx="24" cy="24" r="15" fill="none" stroke="#facc15" stroke-width="6" stroke-dasharray="18 76" transform="rotate(90 24 24)"/>'
+        + '<circle cx="24" cy="24" r="15" fill="none" stroke="#f87171" stroke-width="6" stroke-dasharray="18 76" transform="rotate(180 24 24)"/>'
+        + '<circle cx="24" cy="24" r="6.5" fill="#e5e7eb"/></svg></div>';
+    }
+    return '<div class="tool-logo tool-logo--sfx" aria-hidden="true">'
+      + '<svg viewBox="0 0 48 48" focusable="false">'
+      + '<path d="M8 24h3M15 17v14M21 11v26M27 16v16M33 20v8M39 24h2" fill="none" stroke="#fbbf24" stroke-width="4.4" stroke-linecap="round"/>'
+      + '</svg></div>';
+  }
+
   /* ------------------------- الأدوات وخطوات العمل ------------------------- */
   function renderArsenal() {
     var tools = S.tools.items.map(function (t) {
       return ''
         + '<div class="tool-card reveal-left">'
         +   '<div class="tool-top">'
-        +     '<div class="tool-logo" style="color:' + esc(t.color) + '">' + esc(t.abbr) + '</div>'
+        +     toolIcon(t)
         +     (t.badge ? '<span class="tool-badge">' + esc(t.badge) + '</span>' : '')
         +   '</div>'
         +   '<h3 class="tool-name">' + esc(t.name) + '</h3>'
@@ -1055,7 +1087,16 @@
         });
       }, { threshold: 0.12 });
     }
-    els.forEach(function (el) { revealIO.observe(el); });
+    els.forEach(function (el) {
+      if (!el.style.transitionDelay && el.parentElement) {
+        var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) {
+          return c.classList && (c.classList.contains('reveal') || c.classList.contains('reveal-left') || c.classList.contains('reveal-zoom'));
+        });
+        var idx = sibs.indexOf(el);
+        if (idx > 0) el.style.transitionDelay = Math.min(idx * 80, 320) + 'ms';
+      }
+      revealIO.observe(el);
+    });
   }
 
   /* ------------------------- التمرير والتقدم والبارالاكس ------------------------- */
@@ -1163,6 +1204,7 @@
     bindContact();
     bindScroll();
     observeReveals();
+    initTilt();
 
     var reel = $('#showreelBtn');
     if (reel) reel.addEventListener('click', openShowreel);
@@ -1230,12 +1272,16 @@
   /* ------------------------- إمالة الكروت وتوهج الماوس ------------------------- */
   function initTilt() {
     if (reduceMotion) return;
-    $$('.work-card').forEach(function (card) {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    $$('.work-card, .svc-card, .tool-card').forEach(function (card) {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = '1';
+      var strength = card.classList.contains('work-card') ? 1 : 0.45;
       card.addEventListener('mousemove', function (e) {
         var r = card.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = 'perspective(900px) rotateX(' + (-py * 6).toFixed(2) + 'deg) rotateY(' + (px * 8).toFixed(2) + 'deg) translateY(-5px)';
+        card.style.transform = 'perspective(900px) rotateX(' + (-py * 6 * strength).toFixed(2) + 'deg) rotateY(' + (px * 8 * strength).toFixed(2) + 'deg) translateY(-5px)';
         card.style.setProperty('--mx', ((px + 0.5) * 100).toFixed(1) + '%');
         card.style.setProperty('--my', ((py + 0.5) * 100).toFixed(1) + '%');
       });
