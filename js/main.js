@@ -278,7 +278,7 @@
       +     '<div class="hero-top">'
       +       '<div class="pill reveal is-active"><span class="pill-dot"></span>' + esc(L(S.hero.badge)) + '</div>'
       +     '</div>'
-      +     '<h1 class="hero-title">' + title + '</h1>'
+      +      '<h1 class="hero-title">' + title + ' <img class="hero-wink" src="assets/img/mohamed-wink.gif" alt="" aria-hidden="true" loading="eager"></h1>'
       +     '<p class="hero-sub reveal is-active">' + esc(L(S.hero.subtitle)) + '</p>'
       +     '<div class="hero-cta reveal is-active">'
       +       (hasReel
