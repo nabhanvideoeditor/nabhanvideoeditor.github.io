@@ -1568,3 +1568,71 @@ html[lang="ar"] .modal-title {
 html[lang="ar"] .tool-name, html[lang="ar"] .brand-name, html[lang="ar"] .footer-brand,
 html[lang="ar"] .modal-title { text-shadow: none; }
 .hero-title .hl-w { filter: none; }
+
+/* -------------------- v45: إصلاحات التدقيق -------------------- */
+:root, html[data-theme] { --muted-2: #A8A8B3; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 28px); }
+
+/* تخطي للمحتوى */
+.skip-link {
+  position: fixed; top: -80px; inset-inline-start: 16px; z-index: 200;
+  padding: 12px 20px; border-radius: 12px; background: var(--accent); color: #fff;
+  font-family: "Cairo", sans-serif; font-weight: 800; transition: top .2s ease;
+}
+.skip-link:focus { top: 14px; outline: 3px solid #fff; outline-offset: 2px; }
+#app:focus { outline: none; }
+
+/* بانوراما للعناوين الكبيرة بس — Cairo لكل النصوص الصغيرة والواجهة */
+html[lang="ar"] .main-nav a, html[lang="ar"] .mobile-menu a,
+html[lang="ar"] .btn, html[lang="ar"] .filter-btn,
+html[lang="ar"] .work-title, html[lang="ar"] .svc-title, html[lang="ar"] .tool-name,
+html[lang="ar"] .svc-feats li, html[lang="ar"] .about-points li,
+html[lang="ar"] .modal-title, html[lang="ar"] .modal-breakdown p,
+html[lang="ar"] .form-label, html[lang="ar"] .form-input,
+html[lang="ar"] .form-select, html[lang="ar"] .form-textarea,
+html[lang="ar"] .footer-copy, html[lang="ar"] .footer-legal, html[lang="ar"] .footer-tag,
+html[lang="ar"] .work-watch, html[lang="ar"] .channel-label, html[lang="ar"] .channel-value {
+  font-family: "Cairo", "Panorama Naskh", sans-serif;
+}
+html[lang="ar"] .work-title, html[lang="ar"] .svc-title, html[lang="ar"] .tool-name,
+html[lang="ar"] .modal-title { font-weight: 800; line-height: 1.55; }
+html[lang="ar"] .btn { font-weight: 800; }
+
+/* أحجام وتباين أوضح للنصوص الصغيرة */
+.main-nav a { font-size: 1rem; color: #C9C9D1; }
+.mobile-menu a { font-size: 1.05rem; color: #D4D4D8; }
+.filter-btn { font-size: .98rem; color: #C9C9D1; }
+.svc-feats li, .about-points li { font-size: .98rem; color: #C9C9D1; line-height: 1.9; }
+.work-desc, .svc-desc, .tool-desc { font-size: .96rem; color: #BDBDC7; }
+.form-label { font-size: .84rem; color: #C9C9D1; }
+.form-input, .form-select, .form-textarea { font-size: 1rem; }
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(212,212,216,.68); }
+.footer-copy, .footer-legal { font-size: .94rem; color: #C9C9D1; }
+.footer-tag { font-size: .8rem; }
+.modal-breakdown p { font-size: .98rem; color: #C9C9D1; line-height: 1.9; }
+.eyebrow, .pill, .wave-label, .stat-label { color: #D4D4D8; }
+html[lang="ar"] .eyebrow { color: #F87171; font-size: .86rem; }
+
+/* زر واتساب */
+.btn-whatsapp {
+  background: rgba(37, 211, 102, .14); color: #4ADE80;
+  border: 1px solid rgba(37, 211, 102, .45);
+}
+.btn-whatsapp:hover { background: rgba(37, 211, 102, .24); border-color: rgba(37, 211, 102, .7); color: #86EFAC; }
+.btn-whatsapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+.hero-cta { flex-wrap: wrap; }
+.modal-actions { padding: 0 22px 24px; display: flex; justify-content: center; }
+.modal-actions .btn { width: min(100%, 460px); }
+
+/* كارت وحيد في الفلتر يتوسط بدل ما يسيب فراغ */
+.work-grid:has(> .work-card:only-child) {
+  grid-template-columns: minmax(0, 560px); justify-content: center;
+}
+
+/* لودر أخف وتهدئة الزخارف */
+.loader-skip .loader { display: none; }
+.scanline { opacity: .32; animation-duration: 30s; }
+@media (prefers-reduced-motion: reduce) {
+  .scanline { display: none; }
+  .loader, .loader-logo, .loader-bar span, .loader-clap::after { animation: none !important; transition: none !important; }
+}
