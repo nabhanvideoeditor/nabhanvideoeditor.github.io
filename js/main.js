@@ -393,6 +393,7 @@
         + '<article class="work-card reveal-zoom" data-id="' + esc(p.id) + '" role="button" tabindex="0" aria-label="' + esc(L(p.title)) + '">'
         +   '<div class="work-thumb">'
         +     '<img src="' + esc(p.thumb) + '" alt="' + esc(L(p.title)) + '" loading="lazy" decoding="async">'
+        +     (p.videoUrl ? '<video class="work-preview" src="' + esc(p.videoUrl) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' : '')
         +     '<div class="thumb-badges">'
         +       '<span class="badge">' + esc(p.aspectRatio) + '</span>'
         +       '<span class="badge badge--accent">' + esc(p.views) + '</span>'
@@ -416,6 +417,13 @@
       card.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjectModal(card.dataset.id); }
       });
+      var preview = card.querySelector('.work-preview');
+      if (preview && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        card.addEventListener('mouseenter', function () { preview.play().catch(function () {}); card.classList.add('is-previewing'); });
+        card.addEventListener('mouseleave', function () { preview.pause(); card.classList.remove('is-previewing'); });
+        card.addEventListener('focus', function () { preview.play().catch(function () {}); card.classList.add('is-previewing'); });
+        card.addEventListener('blur', function () { preview.pause(); card.classList.remove('is-previewing'); });
+      }
     });
     observeReveals();
     initTilt();
