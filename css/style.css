@@ -1675,3 +1675,81 @@ bdi[dir="ltr"] { unicode-bidi: isolate; white-space: nowrap; }
   .hero-shot--1,.hero-shot--2,.hero-shot--3 { transform:none; }
   .section-title::after { transition:none; width:min(180px,60%); }
 }
+
+/* ===== v50: قسم الأسعار حسب بلد الزائر ===== */
+.currency-switch {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-bottom: 28px;
+}
+.currency-switch-label { color: var(--muted); font-size: .92rem; font-weight: 700; margin-inline-end: 4px; }
+.cur-btn {
+  padding: 8px 16px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); color: #C9C9D1;
+  font-size: .9rem; font-weight: 700; line-height: 1.4;
+  transition: border-color .25s ease, background .25s ease, color .25s ease;
+}
+.cur-btn:hover { border-color: var(--line-strong); color: var(--text); }
+.cur-btn.is-active {
+  background: var(--accent-soft); color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.cur-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; }
+.price-card {
+  position: relative; display: flex; flex-direction: column;
+  padding: 28px 24px; border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+  transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.price-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); transform: translateY(-4px); }
+.price-card--featured {
+  background: linear-gradient(to bottom, var(--surface-2), var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.price-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 4px; }
+.price-unit { color: var(--muted); font-size: .88rem; margin: 0 0 18px; }
+.price-line {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  margin: 0 0 4px; line-height: 1.2;
+}
+.price-from { color: var(--muted); font-size: .88rem; font-weight: 700; }
+.price-amount {
+  font-family: var(--font-en); font-size: 2.1rem; font-weight: 800;
+  letter-spacing: -0.01em; color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.price-card--featured .price-amount { color: var(--accent); }
+.price-currency { color: var(--muted); font-size: .95rem; font-weight: 700; }
+.price-feats { margin-top: 18px; }
+.price-card .price-cta { margin-top: auto; width: 100%; }
+.price-cta svg { width: 19px; height: 19px; flex-shrink: 0; }
+.price-terms {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin: 26px 0 0; color: var(--muted); font-size: .94rem; line-height: 1.9;
+}
+.price-terms svg { color: var(--accent); flex-shrink: 0; width: 17px; height: 17px; margin-top: 6px; }
+
+/* نصوص الأسعار الصغيرة بـCairo زي باقي الواجهة، والعنوان الكبير بانوراما */
+html[lang="ar"] .price-title, html[lang="ar"] .price-unit,
+html[lang="ar"] .price-from, html[lang="ar"] .price-currency,
+html[lang="ar"] .price-feats li, html[lang="ar"] .price-terms,
+html[lang="ar"] .currency-switch-label, html[lang="ar"] .cur-btn {
+  font-family: "Cairo", "Panorama Naskh", sans-serif;
+}
+html[lang="ar"] .price-title { font-weight: 800; line-height: 1.55; }
+html[lang="ar"] .price-feats li { font-size: .98rem; color: #C9C9D1; line-height: 1.9; }
+
+@media (max-width: 1024px) {
+  .price-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .price-grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .price-amount { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .price-card, .cur-btn { transition: none; }
+  .price-card:hover { transform: none; }
+}
