@@ -422,6 +422,34 @@
     );
   }
 
+  function secPricing() {
+    if (!draft.pricing) return '';
+    var REGION_LABELS = {
+      EG: 'مصر (جنيه)', SA: 'السعودية (ريال)', AE: 'الإمارات (درهم)',
+      KWQA: 'الكويت وقطر (دولار)', EU: 'أوروبا (يورو)',
+      ARAB: 'باقي الدول العربية (دولار)', INTL: 'أمريكا وبريطانيا والافتراضي (دولار)'
+    };
+    var pkgNames = draft.pricing.packages.map(function (p) { return p.title.ar; });
+    var regions = Object.keys(draft.pricing.regions).map(function (key) {
+      var r = draft.pricing.regions[key];
+      var fields = r.prices.map(function (price, i) {
+        return '<label class="fld"><span>' + esc(pkgNames[i] || ('باقة ' + (i + 1))) + '</span>'
+          + '<input type="number" min="0" step="any" data-parse="number" data-path="pricing.regions.' + key + '.prices.' + i + '" value="' + esc(price) + '"></label>';
+      }).join('');
+      return '<div class="item"><div class="item-head"><b>' + esc(REGION_LABELS[key] || key) + '</b></div>'
+        + '<div class="grid2">' + fields + '</div></div>';
+    }).join('');
+
+    return card('08', 'الأسعار والباقات', 'كل زائر بيشوف أسعار بلده بس حسب موقعه. عدّل الأرقام هنا وهتتحدث في الموقع بعد تنزيل content.js.', ''
+      + bi('العنوان الصغير (عربي)', 'Eyebrow (English)', 'pricing.eyebrow')
+      + bi('عنوان القسم (عربي)', 'Section title (English)', 'pricing.title')
+      + biArea('وصف القسم (عربي)', 'Section subtitle (English)', 'pricing.subtitle')
+      + regions
+      + biArea('الشروط (عربي)', 'Terms (English)', 'pricing.terms')
+      + biArea('الإضافات الاختيارية (عربي)', 'Optional add-ons (English)', 'pricing.addons')
+    );
+  }
+
   function secTools() {
     var items = draft.tools.items.map(function (t, i) {
       return '<div class="item"><div class="item-head"><b>أداة ' + (i + 1) + '</b>'
@@ -440,7 +468,7 @@
         + '</div>';
     }).join('');
 
-    return card('08', 'الأدوات', 'ترسانة البرامج.', ''
+    return card('09', 'الأدوات', 'ترسانة البرامج.', ''
       + bi('العنوان الصغير (عربي)', 'Eyebrow (English)', 'tools.eyebrow')
       + bi('عنوان القسم (عربي)', 'Section title (English)', 'tools.title')
       + biArea('وصف القسم (عربي)', 'Section subtitle (English)', 'tools.subtitle')
@@ -463,7 +491,7 @@
         + '</div>';
     }).join('');
 
-    return card('09', 'خطوات العمل', 'المراحل الأربعة.', ''
+    return card('10', 'خطوات العمل', 'المراحل الأربعة.', ''
       + bi('العنوان الصغير (عربي)', 'Eyebrow (English)', 'workflow.eyebrow')
       + bi('عنوان القسم (عربي)', 'Section title (English)', 'workflow.title')
       + items
@@ -488,7 +516,7 @@
 
     var types = c.form.types.map(function (t) { return t.ar + ' | ' + t.en; }).join('\n');
 
-    return card('10', 'التواصل والفورم', 'واتساب وبريد وروابط اجتماعية ونماذج الفورم.', ''
+    return card('11', 'التواصل والفورم', 'واتساب وبريد وروابط اجتماعية ونماذج الفورم.', ''
       + bi('العنوان الصغير (عربي)', 'Eyebrow (English)', 'contact.eyebrow')
       + bi('عنوان القسم (عربي)', 'Section title (English)', 'contact.title')
       + biArea('وصف القسم (عربي)', 'Section subtitle (English)', 'contact.subtitle')
@@ -525,7 +553,7 @@
   function render() {
     $('#adminForm').innerHTML = [
       secGeneral(), secHero(), secStats(), secShowreel(), secWork(),
-      secProjects(), secServices(), secTools(), secWorkflow(), secContact()
+      secProjects(), secServices(), secPricing(), secTools(), secWorkflow(), secContact()
     ].join('');
   }
 
@@ -535,7 +563,9 @@
       var p = el.getAttribute('data-path');
       var v = el.value;
       if (el.type === 'checkbox') v = el.checked;
-      if (el.getAttribute('data-parse') === 'tags') {
+      if (el.getAttribute('data-parse') === 'number') {
+        v = Number(v) || 0;
+      } else if (el.getAttribute('data-parse') === 'tags') {
         v = v.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
       } else if (el.getAttribute('data-parse') === 'lines') {
         v = v.split('\n').map(function (line) {
