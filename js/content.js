@@ -127,10 +127,10 @@ const SITE = {
     eyebrow: { ar: "// أرشيف الأعمال المختارة", en: "// SELECTED ARCHIVE" },
     title:   { ar: "أحدث أعمال المونتاج والموشن", en: "Featured Edits & Motion" },
     filters: {
-      all:         { ar: "جميع الأعمال",            en: "All Projects" },
-      reels:       { ar: "فيديوهات قصيرة / ريلز",   en: "Short-Form / Reels" },
-      motion:      { ar: "موشن جرافيك · HUD",       en: "Motion Graphics & HUD" },
-      commercial:  { ar: "إعلانات تجارية ومنتجات",   en: "Commercial / Product Ads" }
+      all:        { ar: "جميع الأعمال", en: "All Projects" },
+      commercial: { ar: "إعلانات تجارية ومنتجات", en: "Commercial / Product Ads" },
+      reels:      { ar: "فيديوهات قصيرة / ريلز", en: "Short-Form / Reels" },
+      motion:     { ar: "موشن جرافيك · HUD", en: "Motion Graphics & HUD" }
     },
     card_watch: { ar: "معاينة المشروع", en: "Watch Breakdown" },
     note: {
@@ -162,7 +162,7 @@ const SITE = {
       {
         id: "work-medical",
         category: "commercial",
-        categories: ["reels", "commercial"],
+        categories: ["commercial"],
         aspectRatio: "9:16",
         views: "32 sec",
         tools: ["Premiere Pro", "DaVinci Resolve"],
@@ -182,6 +182,32 @@ const SITE = {
         result: {
           ar: "فيديو عمودي 9:16 جاهز للنشر كإعلان على منصات التواصل.",
           en: "A 9:16 vertical spot, ready to run as a paid social campaign."
+        }
+      },
+      {
+        id: "work-phoenix-sport",
+        category: "commercial",
+        categories: ["commercial"],
+        aspectRatio: "9:16",
+        views: "19 sec",
+        tools: ["Premiere Pro", "After Effects"],
+        thumb: "assets/img/work-nike.jpg",
+        videoUrl: "assets/videos/montage-nike.mp4",
+        isEmbed: false,
+        title: { ar: "Phoenix Sport — عرض منتج لطقم رياضي", en: "Phoenix Sport — Tracksuit Product Showcase" },
+        tag: { ar: "إعلان منتج / ملابس رياضية", en: "Product Ad / Sportswear" },
+        short: { ar: "عرض منتج — Phoenix Sport", en: "Phoenix Sport Product Cut" },
+        challenge: {
+          ar: "تقديم الطقم الرياضي في فيديو عمودي قصير يبرز المنتج بسرعة ويناسب النشر على منصات التواصل.",
+          en: "Present the tracksuit in a short vertical cut that puts the product front and centre for social platforms."
+        },
+        technique: {
+          ar: "قصّ إيقاعي سريع ولقطات مركزة على تفاصيل المنتج، مع الحفاظ على هوية رياضية واضحة طوال الفيديو.",
+          en: "Fast, rhythm-led cutting and product-focused shots that keep the sportswear identity clear throughout."
+        },
+        result: {
+          ar: "فيديو منتج عمودي 9:16 جاهز للنشر كمحتوى ترويجي للبراند.",
+          en: "A 9:16 product video ready to publish as promotional brand content."
         }
       },
       {
@@ -212,7 +238,7 @@ const SITE = {
       {
         id: "work-fashion",
         category: "motion",
-        categories: ["motion", "commercial"],
+        categories: ["motion"],
         aspectRatio: "9:16",
         views: "31 sec",
         tools: ["Premiere Pro", "After Effects"],
@@ -235,32 +261,6 @@ const SITE = {
           en: "Vertical content ready for the brand’s channels, capturing the energy of the shoot."
         }
       },
-      {
-        id: "work-phoenix-sport",
-        category: "commercial",
-        categories: ["commercial", "motion"],
-        aspectRatio: "9:16",
-        views: "19 sec",
-        tools: ["Premiere Pro", "After Effects"],
-        thumb: "assets/img/work-nike.jpg",
-        videoUrl: "assets/videos/montage-nike.mp4",
-        isEmbed: false,
-        title: { ar: "Phoenix Sport — عرض منتج لطقم رياضي", en: "Phoenix Sport — Tracksuit Product Showcase" },
-        tag: { ar: "إعلان منتج / ملابس رياضية", en: "Product Ad / Sportswear" },
-        short: { ar: "عرض منتج — Phoenix Sport", en: "Phoenix Sport Product Cut" },
-        challenge: {
-          ar: "تقديم الطقم الرياضي في فيديو عمودي قصير يبرز المنتج بسرعة ويناسب النشر على منصات التواصل.",
-          en: "Present the tracksuit in a short vertical cut that puts the product front and centre for social platforms."
-        },
-        technique: {
-          ar: "قصّ إيقاعي سريع ولقطات مركزة على تفاصيل المنتج، مع الحفاظ على هوية رياضية واضحة طوال الفيديو.",
-          en: "Fast, rhythm-led cutting and product-focused shots that keep the sportswear identity clear throughout."
-        },
-        result: {
-          ar: "فيديو منتج عمودي 9:16 جاهز للنشر كمحتوى ترويجي للبراند.",
-          en: "A 9:16 product video ready to publish as promotional brand content."
-        }
-      }
     ]
   },
 
