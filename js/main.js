@@ -261,7 +261,7 @@
       + ' <span class="hero-last"><span class="w hl-w">' + esc(hlLast) + '</span><img class="hero-wink" src="assets/img/mohamed-wink.webp" alt="" aria-hidden="true" loading="eager"></span>';
     var heroShots = (S.work.projects || []).slice(0, 3).map(function (proj, i) {
       return '<a class="hero-shot hero-shot--' + (i + 1) + '" href="#work" aria-label="' + esc(L(proj.title)) + '">'
-        + '<img src="' + esc(proj.thumb) + '" alt="" loading="eager" decoding="async">'
+        + '<img src="' + esc(proj.thumb) + '" alt="" width="540" height="960" loading="eager" decoding="async">'
         + '<span class="hero-shot-tag">' + esc(proj.aspectRatio) + ' · ' + esc(proj.views) + '</span>'
         + '</a>';
     }).join('');
@@ -290,6 +290,7 @@
                   + '</button>'
                 : '')
       +       '<a class="btn ' + (hasReel ? 'btn-ghost' : 'btn-primary') + '" href="#work">' + esc(L(S.hero.btn_work)) + ' ' + icon('arrowDown') + '</a>'
+      +       '<a class="btn btn-whatsapp" href="https://wa.me/' + esc(S.contact.whatsapp_number) + '?text=' + encodeURIComponent(currentLang === 'ar' ? 'أهلًا محمد، عايز أبدأ مشروع مونتاج. دي تفاصيله:' : 'Hi Mohamed, I would like to start a video editing project. Here are the details:') + '" target="_blank" rel="noopener noreferrer">' + icon('whatsapp') + '<span>' + (currentLang === 'ar' ? 'كلمني واتساب' : 'Chat on WhatsApp') + '</span></a>'
       +     '</div>'
       +     '<div class="hero-audio reveal is-active">'
       +       '<div class="waveform">' + waveformBars(26) + '</div>'
@@ -392,7 +393,7 @@
       return ''
         + '<article class="work-card reveal-zoom" data-id="' + esc(p.id) + '" role="button" tabindex="0" aria-label="' + esc(L(p.title)) + '">'
         +   '<div class="work-thumb">'
-        +     '<img src="' + esc(p.thumb) + '" alt="' + esc(L(p.title)) + '" loading="lazy" decoding="async">'
+        +     '<img src="' + esc(p.thumb) + '" alt="' + esc(L(p.title)) + '" width="1280" height="720" loading="lazy" decoding="async">'
         +     (p.videoUrl ? '<video class="work-preview" src="' + esc(p.videoUrl) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' : '')
         +     '<div class="thumb-badges">'
         +       '<span class="badge">' + esc(p.aspectRatio) + '</span>'
@@ -677,11 +678,22 @@
       +       '<div><h4 id="mbH"></h4><p id="mbTech"></p></div>'
       +       '<div class="is-result"><h4 id="mbResultH"></h4><p id="mbResult"></p></div>'
       +     '</div>'
+      +     '<div class="modal-actions"><a class="btn btn-whatsapp" id="modalWa" href="#" target="_blank" rel="noopener noreferrer">' + icon('whatsapp') + '<span id="modalWaText"></span></a></div>'
       +   '</div>'
       + '</div>';
 
     $('#modalClose').addEventListener('click', closeModal);
     $('#videoModal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+    $('#videoModal').addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var focusables = $$('a[href], button:not([disabled]), video[controls], iframe, [tabindex]:not([tabindex="-1"])', this)
+        .filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
 
     $('#modalStage').addEventListener('timeupdate', function () {
       var v = $('#modalStage video');
@@ -766,6 +778,18 @@
   }
 
   var currentProjectId = null;
+  var lastFocusedEl = null;
+
+  function setModalWhatsApp(title) {
+    var a = $('#modalWa');
+    var t = $('#modalWaText');
+    if (!a || !t) return;
+    var msg = currentLang === 'ar'
+      ? 'أهلًا محمد، شفت مشروع «' + title + '» وعايز أعمل مشروع شبهه. دي التفاصيل:'
+      : 'Hi Mohamed, I saw the "' + title + '" project and would like something similar. Here are the details:';
+    a.href = 'https://wa.me/' + S.contact.whatsapp_number + '?text=' + encodeURIComponent(msg);
+    t.textContent = currentLang === 'ar' ? 'عايز مشروع شبه ده؟ كلمني واتساب' : 'Want a similar project? Chat on WhatsApp';
+  }
 
   /* كل مشروع ممكن يكون فيه أكتر من فيديو (الفيديو الأساسي + extra) */
   function buildClips(p) {
@@ -820,6 +844,7 @@
       clipIndex = i;
 
       $('#modalTitle').textContent = c.title;
+      setModalWhatsApp(c.title);
       $('#modalRatio').textContent = c.ratio;
       var tagEl = $('#modalTag');
       if (tagEl) tagEl.textContent = c.tag || '';
@@ -872,6 +897,7 @@
 
   function openShowreel() {
     $('#modalTitle').textContent = currentLang === 'ar' ? S.showreel.title_ar : S.showreel.title_en;
+    setModalWhatsApp($('#modalTitle').textContent);
     $('#modalRatio').textContent = S.showreel.ratio || '9:16 • 1080p';
     $('#modalBreakdown').style.display = 'none';
     $('#modalTcVal').textContent = '00:00:00:00';
@@ -902,8 +928,12 @@
   }
 
   function openModal() {
-    $('#videoModal').classList.add('is-open');
+    var modal = $('#videoModal');
+    if (!modal.classList.contains('is-open')) lastFocusedEl = document.activeElement;
+    modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    var closeBtn = $('#modalClose');
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeModal() {
@@ -911,8 +941,10 @@
     var stage = $('#modalStage');
     if (stage) stage.innerHTML = '';
     var modal = $('#videoModal');
+    var wasOpen = modal && modal.classList.contains('is-open');
     if (modal) modal.classList.remove('is-open');
     document.body.style.overflow = '';
+    if (wasOpen && lastFocusedEl && lastFocusedEl.isConnected && lastFocusedEl.focus) lastFocusedEl.focus();
     sfx.cut();
   }
 
@@ -1446,6 +1478,7 @@
   function hideLoader() {
     var l = $('#loader');
     if (l) l.classList.add('is-done');
+    try { sessionStorage.setItem('nabhan-loader-seen', '1'); } catch (e) {}
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -1468,7 +1501,12 @@
       if (!e.target.closest('#palettePop') && !e.target.closest('#paletteBtn')) pop.classList.remove('is-open');
     });
 
-    requestAnimationFrame(function () { setTimeout(hideLoader, 320); });
-    setTimeout(hideLoader, 900);
+    var loaderSeen = false;
+    try { loaderSeen = !!sessionStorage.getItem('nabhan-loader-seen'); } catch (e) {}
+    if (loaderSeen || reduceMotion) hideLoader();
+    else {
+      requestAnimationFrame(function () { setTimeout(hideLoader, 220); });
+      setTimeout(hideLoader, 650);
+    }
   });
 })();
