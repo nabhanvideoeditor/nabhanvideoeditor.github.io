@@ -853,7 +853,7 @@
       +         '<h3 class="modal-title" id="modalTitle"></h3>'
       +         '<span class="modal-tag" id="modalTag"></span>'
       +       '</div>'
-      +       '<span class="timecode" id="modalTimecode"><span class="rec"></span><span id="modalTcVal">00:00:00:00</span></span>'
+      +       '<span class="timecode" id="modalTimecode" dir="ltr"><span class="rec"></span><bdi dir="ltr" id="modalTcVal">00:00:00:00</bdi></span>'
       +       '<button class="modal-close" id="modalClose" type="button" aria-label="Close">' + icon('close') + '</button>'
       +     '</div>'
       +     '<div class="modal-stage" id="modalStage"></div>'
