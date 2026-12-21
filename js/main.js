@@ -460,20 +460,10 @@
       return '<div class="tool-logo tool-logo--pr" aria-hidden="true"><span>Pr</span></div>';
     }
     if (key.indexOf('capcut') > -1) {
-      return '<div class="tool-logo tool-logo--capcut" aria-hidden="true">'
-        + '<svg viewBox="0 0 48 48" focusable="false">'
-        + '<path d="M14 10c7 3 13 9 16 17M34 10c-7 3-13 9-16 17" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>'
-        + '<path d="M17 38c4-5 9-8 15-9M31 38c-4-5-9-8-15-9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>'
-        + '<path d="M24 18l10 6-10 6z" fill="#fff"/></svg></div>';
+      return '<div class="tool-logo tool-logo--img" aria-hidden="true"><img src="assets/img/tool-capcut.png" alt="" loading="lazy"></div>';
     }
     if (key.indexOf('davinci') > -1) {
-      return '<div class="tool-logo tool-logo--davinci" aria-hidden="true">'
-        + '<svg viewBox="0 0 48 48" focusable="false">'
-        + '<circle cx="24" cy="24" r="15" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="18 76" transform="rotate(-90 24 24)"/>'
-        + '<circle cx="24" cy="24" r="15" fill="none" stroke="#4ade80" stroke-width="6" stroke-dasharray="18 76" transform="rotate(0 24 24)"/>'
-        + '<circle cx="24" cy="24" r="15" fill="none" stroke="#facc15" stroke-width="6" stroke-dasharray="18 76" transform="rotate(90 24 24)"/>'
-        + '<circle cx="24" cy="24" r="15" fill="none" stroke="#f87171" stroke-width="6" stroke-dasharray="18 76" transform="rotate(180 24 24)"/>'
-        + '<circle cx="24" cy="24" r="6.5" fill="#e5e7eb"/></svg></div>';
+      return '<div class="tool-logo tool-logo--img" aria-hidden="true"><img src="assets/img/tool-davinci.png" alt="" loading="lazy"></div>';
     }
     return '<div class="tool-logo tool-logo--sfx" aria-hidden="true">'
       + '<svg viewBox="0 0 48 48" focusable="false">'
