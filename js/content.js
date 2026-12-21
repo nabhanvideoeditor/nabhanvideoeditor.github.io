@@ -334,16 +334,19 @@ const SITE = {
     eyebrow:  { ar: "// الأسعار والباقات", en: "// PRICING" },
     title:    { ar: "أسعار واضحة من أول رسالة", en: "Clear Pricing, No Surprises" },
     subtitle: {
-      ar: "الأسعار بتظهر بعملة بلدك تلقائيًا، وتقدر تبدّلها بنفسك. كل باقة سعرها «يبدأ من» حسب صعوبة الشغل ومدة الخامات.",
-      en: "Prices show in your local currency automatically — or switch it yourself. Every package is a starting price, based on scope and raw footage."
+      ar: "الأسعار بتظهر بعملة بلدك تلقائيًا. كل باقة سعرها «يبدأ من» حسب صعوبة الشغل ومدة الخامات.",
+      en: "Prices show in your local currency automatically. Every package is a starting price, based on scope and raw footage."
     },
     from:     { ar: "يبدأ من", en: "Starting from" },
     popular:  { ar: "الأكثر طلبًا", en: "MOST POPULAR" },
     cta:      { ar: "اطلب عبر واتساب", en: "Order on WhatsApp" },
-    switcher: { ar: "العملة:", en: "Currency:" },
     terms: {
-      ar: "جولتين تعديل مجانًا · 50% مقدم قبل بدء الشغل · السعر النهائي بيتأكد بعد مراجعة الخامات",
-      en: "Two free revision rounds · 50% deposit to start · Final price confirmed after reviewing your footage"
+      ar: "50% مقدم قبل بدء الشغل · مدة التسليم تبدأ بعد استلام الخامات كاملة والاتفاق على الفكرة · السعر النهائي بيتأكد بعد مراجعة الخامات ومدتها",
+      en: "50% deposit to start · Turnaround starts once complete footage and brief are received · Final price confirmed after reviewing footage and scope"
+    },
+    addons: {
+      ar: "إضافات اختيارية: تسليم مستعجل +50% · جولة تعديل إضافية بسعر يُتفق عليه قبل التنفيذ · ملفات المشروع المفتوحة +50% · مقاس إضافي أو لغة ترجمة إضافية بسعر منفصل",
+      en: "Optional add-ons: rush delivery +50% · extra revision round quoted before work · open project/source files +50% · extra format or caption language quoted separately"
     },
     currencies: {
       EGP: { ar: "جنيه", en: "EGP" },
@@ -367,24 +370,40 @@ const SITE = {
         id: "basic",
         featured: false,
         title: { ar: "ريلز أساسي", en: "Basic Reel" },
-        unit:  { ar: "للفيديو حتى 60 ثانية", en: "per video, up to 60s" },
+        unit:  { ar: "للفيديو حتى 60 ثانية · خامات حتى 15 دقيقة", en: "per video, up to 60s · up to 15 min raw" },
+        audience: { ar: "لصناع المحتوى اللي عايزين نشر منتظم بجودة نظيفة من غير تعقيد.", en: "For creators who want consistent, clean posting without overcomplicating it." },
         features: [
-          { ar: "قص سريع وإيقاع مضبوط", en: "Fast cuts & tight pacing" },
-          { ar: "ترجمة على الشاشة", en: "On-screen captions" },
-          { ar: "موسيقى وتلوين بسيط", en: "Music & clean color grade" },
-          { ar: "تسليم خلال 48 ساعة", en: "48-hour delivery" }
+          { ar: "هوك واضح من أول 3 ثواني وحذف الفراغات والتكرار", en: "Clear first-3-seconds hook, dead air & repeats removed" },
+          { ar: "قص إيقاعي وزوم خفيف يخدم الكلام", en: "Tight pacing cuts with purposeful punch-ins" },
+          { ar: "كابشن واضح داخل المنطقة الآمنة بلغة واحدة", en: "Readable captions inside safe zones, one language" },
+          { ar: "تنقية صوت وموسيقى متوازنة مع صوتك", en: "Audio cleanup & music balanced under your voice" },
+          { ar: "تلوين نظيف يوحد شكل اللقطات", en: "Clean color correction for consistent footage" },
+          { ar: "صورة غلاف من الفيديو جاهزة للنشر", en: "Publish-ready cover frame from the video" }
+        ],
+        meta: [
+          { ar: "التسليم: 48 ساعة", en: "48h delivery" },
+          { ar: "جولتا تعديل", en: "2 revision rounds" },
+          { ar: "9:16 · 1080p", en: "9:16 · 1080p" }
         ]
       },
       {
         id: "pro",
         featured: true,
         title: { ar: "ريلز احترافي", en: "Pro Reel" },
-        unit:  { ar: "للفيديو حتى 60 ثانية", en: "per video, up to 60s" },
+        unit:  { ar: "للفيديو حتى 60 ثانية · خامات حتى 20 دقيقة", en: "per video, up to 60s · up to 20 min raw" },
+        audience: { ar: "لصناع المحتوى والبراندات اللي هدفهم المشاهد يكمل ويتفاعل، مش يتفرج ويمشي.", en: "For creators and brands who need viewers to stay, finish, and engage." },
         features: [
-          { ar: "كل الأساسي + موشن وHUD", en: "Everything in Basic + motion & HUD" },
-          { ar: "تتبع حركة وتصميم صوت", en: "Motion tracking & sound design" },
-          { ar: "هوك قوي أول 3 ثواني", en: "Strong first-3-seconds hook" },
-          { ar: "تسليم خلال 48 ساعة", en: "48-hour delivery" }
+          { ar: "كل الأساسي + بناء احتفاظ بالمشاهد لحد آخر ثانية", en: "Everything in Basic + retention-first structure" },
+          { ar: "كابشن حركي بهوية بصرية ثابتة لبراندك", en: "Kinetic captions in your brand style" },
+          { ar: "موشن جرافيك وHUD يشرح الفكرة بصريًا", en: "Motion graphics & HUD that visualize the idea" },
+          { ar: "تتبع حركة ودمج عناصر ولقطات داعمة B-Roll", en: "Motion tracking, overlays & supporting B-roll" },
+          { ar: "تصميم صوت ومؤثرات على كل قصّة مهمة", en: "Sound design & SFX on every key cut" },
+          { ar: "تلوين سينمائي وصورة غلاف مصممة للضغط عليها", en: "Cinematic grade & click-worthy cover frame" }
+        ],
+        meta: [
+          { ar: "التسليم: 48 ساعة", en: "48h delivery" },
+          { ar: "جولتا تعديل", en: "2 revision rounds" },
+          { ar: "9:16 · 1080p", en: "9:16 · 1080p" }
         ]
       },
       {
@@ -392,11 +411,19 @@ const SITE = {
         featured: false,
         title: { ar: "إعلان منتج", en: "Product Ad" },
         unit:  { ar: "للفيديو حتى 45 ثانية", en: "per video, up to 45s" },
+        audience: { ar: "للبراندات والعيادات والمحلات اللي عايزة إعلان يبيع، مش فيديو حلو وخلاص.", en: "For brands, clinics & stores that need an ad built to sell." },
         features: [
-          { ar: "للبراندات والعيادات والمحلات", en: "For brands, clinics & stores" },
-          { ar: "موشن وتلوين سينمائي", en: "Motion graphics & cinematic grade" },
-          { ar: "تصميم صوت كامل", en: "Full sound design" },
-          { ar: "تسليم خلال 3-4 أيام", en: "3–4 day delivery" }
+          { ar: "بدايتان مختلفتان للهوك لاختبار الأقوى", en: "Two alternate opening hooks to test" },
+          { ar: "تركيز بصري على المنتج والفائدة الأساسية", en: "Product-first visuals focused on the core benefit" },
+          { ar: "موشن نصوص وشعار ونهاية بدعوة واضحة للشراء", en: "Motion text, logo & clear call-to-action ending" },
+          { ar: "تلوين سينمائي يليق بهوية البراند", en: "Cinematic grade matched to your brand" },
+          { ar: "تصميم صوت كامل وموسيقى على إيقاع الإعلان", en: "Full sound design & music cut to the ad rhythm" },
+          { ar: "نسخة من غير كابشن للإعلانات الممولة عند الطلب", en: "Clean no-caption version for paid ads on request" }
+        ],
+        meta: [
+          { ar: "التسليم: 3-4 أيام", en: "3–4 day delivery" },
+          { ar: "جولتا تعديل", en: "2 revision rounds" },
+          { ar: "9:16 + 1:1 · 1080p", en: "9:16 + 1:1 · 1080p" }
         ]
       },
       {
@@ -404,11 +431,19 @@ const SITE = {
         featured: false,
         title: { ar: "باقة شهرية", en: "Monthly Pack" },
         unit:  { ar: "12 ريلز احترافي شهريًا", en: "12 pro reels / month" },
+        audience: { ar: "للي بينشر باستمرار وعايز مونتير ثابت فاهم صوته وشكله من غير شرح كل مرة.", en: "For consistent publishers who want one editor who knows their voice and look." },
         features: [
-          { ar: "12 ريلز احترافي كل شهر", en: "12 pro reels every month" },
-          { ar: "أولوية في التسليم", en: "Priority delivery" },
-          { ar: "أسلوب بصري ثابت لبراندك", en: "Consistent visual style for your brand" },
-          { ar: "تواصل مباشر على واتساب", en: "Direct WhatsApp line" }
+          { ar: "12 ريلز احترافي بكل مميزات باقة Pro", en: "12 pro reels with everything in the Pro package" },
+          { ar: "أسلوب بصري وكابشن ثابت يميز حسابك", en: "Locked visual & caption style for your account" },
+          { ar: "صور غلاف لكل فيديو جاهزة للنشر", en: "Cover frame for every video" },
+          { ar: "أولوية في قائمة الشغل وتسليم منظم", en: "Priority queue & organized delivery" },
+          { ar: "مراجعة شهرية: إيه اشتغل وإيه يتظبط", en: "Monthly review: what worked, what to improve" },
+          { ar: "تواصل مباشر على واتساب طول الشهر", en: "Direct WhatsApp line all month" }
+        ],
+        meta: [
+          { ar: "كل فيديو: 48 ساعة", en: "48h per video" },
+          { ar: "جولتا تعديل لكل فيديو", en: "2 revisions / video" },
+          { ar: "9:16 · 1080p", en: "9:16 · 1080p" }
         ]
       }
     ]

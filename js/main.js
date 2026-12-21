@@ -79,18 +79,12 @@
   /* ------------------------- الحالة ------------------------- */
   var currentLang = S.meta.defaultLang || 'ar';
   var currentFilter = 'all';
-  /* منطقة التسعير الحالية — بتتحدد من اختيار يدوي محفوظ أو بلد الزائر (geo) */
+  /* منطقة التسعير الحالية — بتتحدد من بلد الزائر (geo) بس، من غير أي تبديل يدوي */
   var pricingRegion = 'INTL';
-  var pricingManual = false;
   try {
-    var savedRegion = sessionStorage.getItem('nabhan-pricing-region');
-    if (savedRegion && S.pricing && S.pricing.regions[savedRegion]) {
-      pricingRegion = savedRegion;
-      pricingManual = true;
-    } else {
-      var cachedCountry = sessionStorage.getItem('nabhan-geo-country');
-      if (cachedCountry) pricingRegion = regionForCountry(cachedCountry);
-    }
+    sessionStorage.removeItem('nabhan-pricing-region'); /* تجاهل أي اختيار يدوي قديم */
+    var cachedCountry = sessionStorage.getItem('nabhan-geo-country');
+    if (cachedCountry) pricingRegion = regionForCountry(cachedCountry);
   } catch (e) {}
   var soundOn = S.meta.sound === true;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -502,9 +496,6 @@
     return 'INTL'; /* أمريكا وبريطانيا وأي بلد تاني */
   }
 
-  /* العملة اليدوية -> منطقة التسعير بتاعتها */
-  var CURRENCY_REGION = { EGP: 'EG', SAR: 'SA', AED: 'AE', EUR: 'EU', USD: 'INTL' };
-
   function pricingData() {
     var regions = (S.pricing && S.pricing.regions) || {};
     return regions[pricingRegion] || regions.INTL || { currency: 'USD', prices: [] };
@@ -528,12 +519,6 @@
     var data = pricingData();
     var curLabel = L(P.currencies[data.currency]) || data.currency;
 
-    var switcher = Object.keys(CURRENCY_REGION).map(function (cur) {
-      var active = data.currency === cur && CURRENCY_REGION[cur] === pricingRegion;
-      return '<button type="button" class="cur-btn' + (active ? ' is-active' : '') + '" data-currency="' + cur + '" aria-pressed="' + (active ? 'true' : 'false') + '">'
-        + esc(L(P.currencies[cur]) || cur) + '</button>';
-    }).join('');
-
     var cards = P.packages.map(function (pkg, i) {
       var price = data.prices[i];
       var feats = pkg.features.map(function (f) {
@@ -544,10 +529,12 @@
         +   (pkg.featured ? '<span class="svc-flag">' + esc(L(P.popular)) + '</span>' : '')
         +   '<h3 class="price-title">' + esc(L(pkg.title)) + '</h3>'
         +   '<p class="price-unit">' + esc(L(pkg.unit)) + '</p>'
+        +   (pkg.audience ? '<p class="price-audience">' + bidi(L(pkg.audience)) + '</p>' : '')
         +   '<p class="price-line"><span class="price-from">' + esc(L(P.from)) + '</span>'
         +     '<span class="price-amount" data-price-idx="' + i + '">' + fmtPrice(price) + '</span>'
         +     '<span class="price-currency" data-price-currency>' + esc(curLabel) + '</span></p>'
         +   '<ul class="svc-feats price-feats">' + feats + '</ul>'
+        +   (pkg.meta ? '<p class="price-meta">' + pkg.meta.map(function(m){return '<span>'+bidi(L(m))+'</span>';}).join('') + '</p>' : '')
         +   '<a class="btn ' + (pkg.featured ? 'btn-primary' : 'btn-whatsapp') + ' price-cta" data-price-cta="' + i + '" href="'
         +     esc(pricingWaLink(pkg, price, curLabel)) + '" target="_blank" rel="noopener noreferrer">'
         +     icon('whatsapp') + '<span>' + esc(L(P.cta)) + '</span></a>'
@@ -562,11 +549,9 @@
       +       '<h2 class="section-title">' + esc(L(P.title)) + '</h2>'
       +       '<p class="section-sub">' + esc(L(P.subtitle)) + '</p>'
       +     '</div>'
-      +     '<div class="currency-switch reveal" role="group" aria-label="' + esc(L(P.switcher)) + '">'
-      +       '<span class="currency-switch-label">' + esc(L(P.switcher)) + '</span>' + switcher
-      +     '</div>'
       +     '<div class="price-grid">' + cards + '</div>'
       +     '<p class="price-terms reveal">' + icon('info') + '<span>' + bidi(L(P.terms)) + '</span></p>'
+      +     (P.addons ? '<p class="price-terms price-addons reveal">' + icon('info') + '<span>' + bidi(L(P.addons)) + '</span></p>' : '')
       +   '</div>'
       + '</section>';
   }
@@ -584,29 +569,20 @@
       var i = Number(el.dataset.priceCta);
       el.href = pricingWaLink(S.pricing.packages[i], data.prices[i], curLabel);
     });
-    $$('.cur-btn').forEach(function (btn) {
-      var active = CURRENCY_REGION[btn.dataset.currency] === pricingRegion;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
   }
 
-  function setPricingRegion(region, manual) {
+  function setPricingRegion(region) {
     if (!S.pricing || !S.pricing.regions[region]) return;
     pricingRegion = region;
-    if (manual) {
-      pricingManual = true;
-      try { sessionStorage.setItem('nabhan-pricing-region', region); } catch (e) {}
-    }
     updatePricingUI();
   }
 
   /* كشف بلد الزائر من الـIP — مهلة قصيرة وفولباك للدولار الافتراضي */
   function detectGeoPricing() {
-    if (pricingManual || !S.pricing) return;
+    if (!S.pricing) return;
     var cached = null;
     try { cached = sessionStorage.getItem('nabhan-geo-country'); } catch (e) {}
-    if (cached) { setPricingRegion(regionForCountry(cached), false); return; }
+    if (cached) { setPricingRegion(regionForCountry(cached)); return; }
     if (!window.fetch) return;
 
     var sources = [
@@ -625,7 +601,7 @@
           var cc = sources[i].pick(d);
           if (!cc) throw new Error('geo');
           try { sessionStorage.setItem('nabhan-geo-country', String(cc).toUpperCase()); } catch (e) {}
-          if (!pricingManual) setPricingRegion(regionForCountry(cc), false);
+          setPricingRegion(regionForCountry(cc));
         })
         .catch(function () {
           if (timer) clearTimeout(timer);
@@ -635,12 +611,6 @@
   }
 
   function initPricing() {
-    $$('.cur-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setPricingRegion(CURRENCY_REGION[btn.dataset.currency], true);
-        sfx.click();
-      });
-    });
     detectGeoPricing();
   }
 
