@@ -1636,3 +1636,12 @@ html[lang="ar"] .eyebrow { color: #F87171; font-size: .86rem; }
   .scanline { display: none; }
   .loader, .loader-logo, .loader-bar span, .loader-clap::after { animation: none !important; transition: none !important; }
 }
+
+/* خلفية: توهج أحمر هادي بدل المربعات */
+.bg-grid {
+  background-image:
+    radial-gradient(900px 480px at 82% -6%, rgba(230,51,41,.16), transparent 65%),
+    radial-gradient(700px 420px at 8% 30%, rgba(230,51,41,.06), transparent 65%);
+  background-size: auto;
+  background-repeat: no-repeat;
+}
