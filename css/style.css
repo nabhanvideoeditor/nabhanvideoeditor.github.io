@@ -1236,3 +1236,17 @@ html[data-theme="editorial"] {
   --accent-soft: rgba(180, 83, 9, 0.14);
   --radius: 10px;
 }
+
+
+/* Portfolio usability update: readable Arabic body text + calmer default UI */
+html[lang="ar"] p,
+html[lang="ar"] li,
+html[lang="ar"] .form-input,
+html[lang="ar"] .form-select,
+html[lang="ar"] .form-textarea {
+  font-family: "Tajawal", "Cairo", sans-serif;
+  letter-spacing: normal;
+  text-align: start;
+}
+.palette-btn,
+.palette-pop { display: none !important; }
