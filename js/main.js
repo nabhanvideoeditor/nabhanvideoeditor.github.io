@@ -256,11 +256,25 @@
     }).join('');
 
     var title = words(L(S.hero.title1)) + ' ' + words(L(S.hero.highlight), 'hl-w');
+    var heroShots = (S.work.projects || []).slice(0, 3).map(function (proj, i) {
+      return '<a class="hero-shot hero-shot--' + (i + 1) + '" href="#work" aria-label="' + esc(L(proj.title)) + '">'
+        + '<img src="' + esc(proj.thumb) + '" alt="" loading="eager" decoding="async">'
+        + '<span class="hero-shot-tag">' + esc(proj.aspectRatio) + ' · ' + esc(proj.views) + '</span>'
+        + '</a>';
+    }).join('');
+    var heroVisual = '<div class="hero-visual reveal is-active" aria-label="' + (currentLang === 'ar' ? 'نماذج من الأعمال' : 'Selected work preview') + '">'
+      + '<div class="hero-visual-glow" aria-hidden="true"></div>'
+      + heroShots
+      + '<div class="hero-hud hero-hud--rec" aria-hidden="true"><span></span>REC</div>'
+      + '<div class="hero-hud hero-hud--hud" aria-hidden="true">HUD · SFX</div>'
+      + '<div class="hero-hud hero-hud--ratio" aria-hidden="true">9:16</div>'
+      + '</div>';
 
     return ''
       + '<section class="hero bg-grid" id="top">'
       +   '<div class="hero-frame" aria-hidden="true"><i class="f-tl"></i><i class="f-tr"></i><i class="f-bl"></i><i class="f-br"></i></div>'
       +   '<div class="container">'
+      +     '<div class="hero-layout"><div class="hero-copy">'
       +     '<div class="hero-top">'
       +       '<div class="pill reveal is-active"><span class="pill-dot"></span>' + esc(L(S.hero.badge)) + '</div>'
       +     '</div>'
@@ -278,6 +292,7 @@
       +       '<div class="waveform">' + waveformBars(26) + '</div>'
       +       '<span class="wave-label">' + (currentLang === 'ar' ? 'هندسة صوتية · SFX' : 'SOUND DESIGN · SFX') + '</span>'
       +     '</div>'
+      +     '</div>' + heroVisual + '</div>'
       +     (stats ? '<div class="stats">' + stats + '</div>' : '')
       +     '<div class="timeline-ruler" aria-hidden="true"><span class="track"><span class="playhead"></span></span></div>'
       +   '</div>'
@@ -336,7 +351,8 @@
       +   '</div>'
       +   '<div class="filter-tabs" id="filterTabs" role="tablist">'
       +     filters.map(function (f) {
-              return '<button class="filter-btn' + (f.key === currentFilter ? ' is-active' : '') + '" data-filter="' + f.key + '" type="button">' + esc(f.label) + '</button>';
+              var count = f.key === 'all' ? S.work.projects.length : S.work.projects.filter(function (proj) { return (proj.categories || [proj.category]).indexOf(f.key) !== -1; }).length;
+              return '<button class="filter-btn' + (f.key === currentFilter ? ' is-active' : '') + '" data-filter="' + f.key + '" type="button" aria-pressed="' + (f.key === currentFilter) + '"><span>' + esc(f.label) + '</span><span class="filter-count" aria-hidden="true">' + count + '</span></button>';
             }).join('')
       +   '</div>'
       + '</div>';
@@ -1004,7 +1020,7 @@
     $$('.filter-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         currentFilter = btn.dataset.filter;
-        $$('.filter-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        $$('.filter-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-pressed', b === btn); });
         renderPortfolio();
         cutFlash();
       });
@@ -1405,8 +1421,7 @@
       if (!e.target.closest('#palettePop') && !e.target.closest('#paletteBtn')) pop.classList.remove('is-open');
     });
 
-    if (document.readyState === 'complete') setTimeout(hideLoader, 150);
-    else window.addEventListener('load', function () { setTimeout(hideLoader, 150); });
-    setTimeout(hideLoader, 1400);
+    requestAnimationFrame(function () { setTimeout(hideLoader, 320); });
+    setTimeout(hideLoader, 900);
   });
 })();
