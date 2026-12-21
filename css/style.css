@@ -1536,3 +1536,14 @@ html[lang="ar"] .hero-title { line-height: 1.5; }
 .hero-wink { display: inline-block; width: .88em; }
 
 .hero-wink { width: 1.35em; vertical-align: -0.38em; }
+
+/* تطوير الحالي: قراءة أريح + معاينة فيديو عند الهوفر */
+html[lang="ar"] .hero-sub, html[lang="ar"] .section-sub, html[lang="ar"] .work-desc,
+html[lang="ar"] .svc-desc, html[lang="ar"] .tool-desc, html[lang="ar"] .about-p {
+  font-family: "Cairo", "Panorama Naskh", sans-serif; line-height: 1.95;
+}
+.work-thumb { position: relative; }
+.work-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.work-card.is-previewing .work-preview { opacity: 1; }
+.work-card.is-previewing .thumb-play { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .work-preview { display: none; } }
