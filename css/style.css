@@ -1645,3 +1645,8 @@ html[lang="ar"] .eyebrow { color: #F87171; font-size: .86rem; }
   background-size: auto;
   background-repeat: no-repeat;
 }
+
+/* إصلاحات تدقيق: إزاحة عناوين الأقسام + عزل اتجاه */
+html { scroll-padding-top: calc(var(--header-h) + 44px); }
+section[id], #siteFooter { scroll-margin-top: calc(var(--header-h) + 44px); }
+bdi[dir="ltr"] { unicode-bidi: isolate; white-space: nowrap; }
