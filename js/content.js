@@ -33,7 +33,7 @@ const SITE = {
     defaultLang: "ar",                 // اللغة الافتراضية عند أول زيارة: "ar" أو "en"
     accent: "#DC2626",                 // لون التمييز الأساسي في الموقع
     accentDark: "#991B1B",
-    sound: true                        // المؤثرات الصوتية: true تشتغل، false تتطفي
+    sound: false                        // المؤثرات الصوتية: true تشتغل، false تتطفي
   },
 
   /* ------------------------------------------------------------------
@@ -87,15 +87,15 @@ const SITE = {
       en: "High-Retention Visual Stories."
     },
     subtitle: {
-      ar: "أنا نبهان — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
-      en: "I’m Nabhan — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
+      ar: "أنا محمد مصطفى، المعروف بنبهان — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
+      en: "I’m Mohamad Mostafa, known as Nabhan — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
     },
     btn_reel: { ar: "شاهد الشوريل", en: "Watch Showreel" },
     btn_work: { ar: "استكشف الأعمال المختارة", en: "Explore Selected Cuts" },
 
     // حقائق بسيطة عن الشغل — أرقام حقيقية بس، من غير مبالغة
     stats: [
-      { value: "3",       suffix: "", en: "Selected projects in the archive", ar: "مشاريع مختارة في الأرشيف" },
+      { value: "4",       suffix: "", en: "Selected projects in the archive", ar: "مشاريع مختارة في الأرشيف" },
       { value: "9:16",    suffix: "", en: "Vertical-first reels & shorts",     ar: "فيديوهات عمودية للريلز والشورتس" },
       { value: "AE · PR", suffix: "", en: "Premiere · After Effects · CapCut · DaVinci", ar: "أدوات الشغل: Premiere · After Effects · CapCut · DaVinci" }
     ]
@@ -129,7 +129,8 @@ const SITE = {
     filters: {
       all:         { ar: "جميع الأعمال",            en: "All Projects" },
       reels:       { ar: "فيديوهات قصيرة / ريلز",   en: "Short-Form / Reels" },
-      motion:      { ar: "موشن جرافيك · HUD",       en: "Motion Graphics & HUD" }
+      motion:      { ar: "موشن جرافيك · HUD",       en: "Motion Graphics & HUD" },
+      commercial:  { ar: "إعلانات تجارية ومنتجات",   en: "Commercial / Product Ads" }
     },
     card_watch: { ar: "معاينة المشروع", en: "Watch Breakdown" },
     note: {
@@ -148,7 +149,7 @@ const SITE = {
 
        الحقول:
        - id: أي اسم فريد (مهم بس للتمييز الداخلي)
-       - category: "reels" أو "motion"
+       - category: التصنيف الأساسي، وcategories: كل الفلاتر اللي يظهر فيها المشروع
        - aspectRatio: "9:16" للفيديو العمودي أو "16:9" للأفقي
        - thumb: رابط صورة الغلاف (حط الصورة في assets/img واكتب اسمها)
        - videoUrl: رابط الفيديو (assets/videos/....mp4) أو رابط يوتيوب embed
@@ -160,7 +161,8 @@ const SITE = {
     projects: [
       {
         id: "work-medical",
-        category: "reels",
+        category: "commercial",
+        categories: ["reels", "commercial"],
         aspectRatio: "9:16",
         views: "32 sec",
         tools: ["Premiere Pro", "DaVinci Resolve"],
@@ -185,6 +187,7 @@ const SITE = {
       {
         id: "work-reels",
         category: "reels",
+        categories: ["reels"],
         aspectRatio: "9:16",
         views: "18 sec",
         tools: ["Premiere Pro", "After Effects"],
@@ -209,6 +212,7 @@ const SITE = {
       {
         id: "work-fashion",
         category: "motion",
+        categories: ["motion", "commercial"],
         aspectRatio: "9:16",
         views: "31 sec",
         tools: ["Premiere Pro", "After Effects"],
@@ -229,16 +233,33 @@ const SITE = {
         result: {
           ar: "محتوى عمودي جاهز للنشر على حسابات البراند ويعكس أجواء جلسة التصوير.",
           en: "Vertical content ready for the brand’s channels, capturing the energy of the shoot."
+        }
+      },
+      {
+        id: "work-phoenix-sport",
+        category: "commercial",
+        categories: ["commercial", "motion"],
+        aspectRatio: "9:16",
+        views: "19 sec",
+        tools: ["Premiere Pro", "After Effects"],
+        thumb: "assets/img/work-nike.jpg",
+        videoUrl: "assets/videos/montage-nike.mp4",
+        isEmbed: false,
+        title: { ar: "Phoenix Sport — عرض منتج لطقم رياضي", en: "Phoenix Sport — Tracksuit Product Showcase" },
+        tag: { ar: "إعلان منتج / ملابس رياضية", en: "Product Ad / Sportswear" },
+        short: { ar: "عرض منتج — Phoenix Sport", en: "Phoenix Sport Product Cut" },
+        challenge: {
+          ar: "تقديم الطقم الرياضي في فيديو عمودي قصير يبرز المنتج بسرعة ويناسب النشر على منصات التواصل.",
+          en: "Present the tracksuit in a short vertical cut that puts the product front and centre for social platforms."
         },
-        extra: [
-          {
-            videoUrl: "assets/videos/montage-nike.mp4",
-            thumb: "assets/img/work-nike.jpg",
-            short: { ar: "عرض منتج — Phoenix Sport", en: "Phoenix Sport Product Cut" },
-            title: { ar: "Phoenix Sport — عرض منتج لطقم رياضي", en: "Phoenix Sport — Tracksuit Product Showcase" },
-            tag: { ar: "إعلان منتج / ملابس رياضية", en: "Product Ad / Sportswear" }
-          }
-        ]
+        technique: {
+          ar: "قصّ إيقاعي سريع ولقطات مركزة على تفاصيل المنتج، مع الحفاظ على هوية رياضية واضحة طوال الفيديو.",
+          en: "Fast, rhythm-led cutting and product-focused shots that keep the sportswear identity clear throughout."
+        },
+        result: {
+          ar: "فيديو منتج عمودي 9:16 جاهز للنشر كمحتوى ترويجي للبراند.",
+          en: "A 9:16 product video ready to publish as promotional brand content."
+        }
       }
     ]
   },
@@ -250,18 +271,18 @@ const SITE = {
     eyebrow:  { ar: "// الخدمات الاحترافية", en: "// CAPABILITIES" },
     title:    { ar: "حلول ما بعد الإنتاج المتكاملة", en: "Tailored Post-Production" },
     subtitle: {
-      ar: "مصممة خصيصاً لرفع معدل الاحتفاظ بالمشاهدين، وخطف الانتباه في أول ثانيتين، وتعزيز هوية علامتك التجارية.",
-      en: "Engineered to maximize watch time, hook viewers within the first 2 seconds, and elevate brand authority."
+      ar: "مصممة للمساعدة على الاحتفاظ بالمشاهد، وجذب الانتباه من البداية، وتقديم هوية علامتك التجارية بوضوح.",
+      en: "Designed to support viewer retention, earn attention from the opening seconds, and present your brand clearly."
     },
-    popular: { ar: "الأكثر طلباً", en: "MOST REQUESTED" },
-    cta:     { ar: "اطلب الباقة الآن", en: "Request Package" },
+    popular: { ar: "خدمة مميزة", en: "FEATURED SERVICE" },
+    cta:     { ar: "ابدأ مشروعك", en: "Start a Project" },
     items: [
       {
         num: "01",
         ratio: "VERTICAL 9:16",
         icon: "bolt",
         popular: false,
-        title: { ar: "مونتاج الريلز والفيديوهات القصيرة", en: "Short-Form Viral Reels" },
+        title: { ar: "مونتاج الريلز والفيديوهات القصيرة", en: "Short-Form Retention Reels" },
         desc: {
           ar: "فيديوهات إنستغرام ريلز وتيك توك ويوتيوب شورتس بإيقاع سريع، نصوص حركية، تسريع لقطات (Speed Ramps)، ومؤثرات صوتية متقنة.",
           en: "High-pacing Instagram Reels, TikToks, and YouTube Shorts built with kinetic typography, pattern interrupts, speed-ramps, and layered SFX."
@@ -276,7 +297,7 @@ const SITE = {
         num: "02",
         ratio: "WIDESCREEN 16:9",
         icon: "film",
-        popular: true,
+        popular: false,
         title: { ar: "فيديوهات اليوتيوب الطويلة", en: "YouTube Long-Form" },
         desc: {
           ar: "مونتاج قصصي طويل يجمع بين تحريك الخرائط، حركة الكاميرا ثلاثية الأبعاد، السرد الأرشيفي، والمكساج الصوتي السينمائي.",
@@ -300,7 +321,7 @@ const SITE = {
         },
         features: [
           { ar: "تتبع حركة ثلاثي الأبعاد ودمج العناصر البصرية", en: "3D Camera & Planar Tracking Overlays" },
-          { ar: "تحريك انسيابي فائق الدقة عبر Graph Editor",   en: "Silky Graph-Editor Keyframe Curves" },
+          { ar: "تحريك انسيابي فائق الدقة عبر Graph Editor",   en: "Smooth Graph-Editor Keyframe Curves" },
           { ar: "تسليم ملفات شفافة قابلة لإعادة الاستخدام",    en: "Alpha-Channel Reusable Asset Delivery" }
         ]
       }
@@ -341,7 +362,7 @@ const SITE = {
      ------------------------------------------------------------------ */
   workflow: {
     eyebrow: { ar: "// خطوات العمل", en: "// SEAMLESS EXECUTION" },
-    title:   { ar: "من رابط الملفات الخام إلى فيديو جاهز للانتشار", en: "From Raw Drive Link to Viral Cut" },
+    title:   { ar: "من رابط الملفات الخام إلى فيديو جاهز للنشر", en: "From Raw Drive Link to a Publish-Ready Cut" },
     steps: [
       { num: "01", title: { ar: "استلام الملفات والتصور", en: "Brief & Raw Footage" },
         desc: { ar: "مشاركة رابط Google Drive للقطات الخام، والأمثلة المرجعية، والهدف من الفيديو.",
@@ -370,8 +391,8 @@ const SITE = {
     },
     bio: [
       {
-        ar: "أنا نبهان — مونتير فيديو ومصمم موشن جرافيك. شغلي بيبدأ من اللقطات الخام وبيوصل لفيديو جاهز للنشر، قرارات القص فيه مبنية على الإيقاع والمؤثر الصوتي مش على «الشكل» بس.",
-        en: "I’m Nabhan — a video editor & motion graphics designer. My work starts from raw footage and ends with a publish-ready video, where every cut is driven by rhythm and sound rather than looks alone."
+        ar: "أنا محمد مصطفى، المعروف بنبهان — مونتير فيديو ومصمم موشن جرافيك. شغلي بيبدأ من اللقطات الخام وبيوصل لفيديو جاهز للنشر، قرارات القص فيه مبنية على الإيقاع والمؤثر الصوتي مش على «الشكل» بس.",
+        en: "I’m Mohamad Mostafa, known as Nabhan — a video editor & motion graphics designer. My work starts from raw footage and ends with a publish-ready video, where every cut is driven by rhythm and sound rather than looks alone."
       },
       {
         ar: "الأعمال اللي هنا: إعلان عيادة أسنان، براند ملابس رياضي، ومحتوى تعليمي — وكل مشروع بيبدأ بفهم الجمهور قبل فتح خط الزمن.",
@@ -417,7 +438,10 @@ const SITE = {
       email_label: { ar: "البريد الإلكتروني أو رقم الواتساب *", en: "Email or WhatsApp *" },
       type_label:  { ar: "نوع المشروع المطلوب", en: "Project Format" },
       ref_label:   { ar: "رابط الملفات الخام أو فيديو مرجعي", en: "Footage or Reference Link" },
-      msg_label:   { ar: "تفاصيل المشروع وموعد التسليم المتوقع *", en: "Project Brief & Deadline *" },
+      budget_label:{ ar: "الميزانية التقريبية (اختياري)", en: "Approximate Budget (Optional)" },
+      budget_placeholder: { ar: "مثال: 1000 جنيه", en: "e.g. EGP 1,000" },
+      deadline_label:{ ar: "موعد التسليم المطلوب (اختياري)", en: "Requested Deadline (Optional)" },
+      msg_label:   { ar: "تفاصيل المشروع *", en: "Project Brief *" },
       submit:      { ar: "إرسال تفاصيل المشروع", en: "Send Project Brief" },
       ok_title:    { ar: "تم استلام طلبك بنجاح!", en: "Brief Received!" },
       ok_desc:     { ar: "شكراً لتواصلك مع نبهان. سيقوم نبهان بمراجعة تفاصيل مشروعك والرد عليك خلال 24 ساعة.",

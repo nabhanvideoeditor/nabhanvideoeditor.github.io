@@ -68,13 +68,13 @@
   /* ------------------------- الحالة ------------------------- */
   var currentLang = S.meta.defaultLang || 'ar';
   var currentFilter = 'all';
-  var soundOn = S.meta.sound !== false;
+  var soundOn = S.meta.sound === true;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   try {
     var savedLang = localStorage.getItem('nabhan-lang');
     if (savedLang === 'ar' || savedLang === 'en') currentLang = savedLang;
-    var savedSound = localStorage.getItem('nabhan-sound');
+    var savedSound = localStorage.getItem('nabhan-sound-v2');
     if (savedSound === '0' || savedSound === '1') soundOn = savedSound === '1';
   } catch (e) {}
 
@@ -214,7 +214,7 @@
 
   function toggleSound() {
     soundOn = !soundOn;
-    try { localStorage.setItem('nabhan-sound', soundOn ? '1' : '0'); } catch (e) {}
+    try { localStorage.setItem('nabhan-sound-v2', soundOn ? '1' : '0'); } catch (e) {}
     var btn = $('#soundToggle');
     if (btn) {
       btn.innerHTML = icon(soundOn ? 'volume' : 'volumeOff');
@@ -324,7 +324,8 @@
     var filters = [
       { key: 'all', label: L(S.work.filters.all) },
       { key: 'reels', label: L(S.work.filters.reels) },
-      { key: 'motion', label: L(S.work.filters.motion) }
+      { key: 'motion', label: L(S.work.filters.motion) },
+      { key: 'commercial', label: L(S.work.filters.commercial) }
     ];
 
     var head = ''
@@ -357,7 +358,7 @@
   function renderPortfolio() {
     var grid = $('#portfolioGrid');
     if (!grid) return;
-    var list = currentFilter === 'all' ? S.work.projects : S.work.projects.filter(function (p) { return p.category === currentFilter; });
+    var list = currentFilter === 'all' ? S.work.projects : S.work.projects.filter(function (p) { return (p.categories || [p.category]).indexOf(currentFilter) !== -1; });
 
     if (!list.length) {
       grid.innerHTML = '<div class="work-note">' + icon('info') + '<span>' + esc(L(S.work.emptyNote || S.work.note)) + '</span></div>';
@@ -372,7 +373,7 @@
       return ''
         + '<article class="work-card reveal-zoom" data-id="' + esc(p.id) + '" role="button" tabindex="0" aria-label="' + esc(L(p.title)) + '">'
         +   '<div class="work-thumb">'
-        +     '<img src="' + esc(p.thumb) + '" alt="' + esc(L(p.title)) + '" loading="lazy">'
+        +     '<img src="' + esc(p.thumb) + '" alt="' + esc(L(p.title)) + '" loading="lazy" decoding="async">'
         +     '<div class="thumb-badges">'
         +       '<span class="badge">' + esc(p.aspectRatio) + '</span>'
         +       '<span class="badge badge--accent">' + esc(p.views) + '</span>'
@@ -566,6 +567,10 @@
       +               '<select class="form-select" id="fType">' + types + '</select></div>'
       +             '<div class="form-field"><label class="form-label" for="fRef">' + esc(L(f.ref_label)) + '</label>'
       +               '<input class="form-input" id="fRef" type="url" placeholder="https://"></div>'
+      +             '<div class="form-field"><label class="form-label" for="fBudget">' + esc(L(f.budget_label)) + '</label>'
+      +               '<input class="form-input" id="fBudget" type="text" inputmode="decimal" placeholder="' + esc(L(f.budget_placeholder)) + '"></div>'
+      +             '<div class="form-field"><label class="form-label" for="fDeadline">' + esc(L(f.deadline_label)) + '</label>'
+      +               '<input class="form-input" id="fDeadline" type="date"></div>'
       +             '<div class="form-field form-field--full"><label class="form-label" for="fMsg">' + esc(L(f.msg_label)) + '</label>'
       +               '<textarea class="form-textarea" id="fMsg" required></textarea></div>'
       +           '</div>'
@@ -653,7 +658,7 @@
     v.setAttribute('webkit-playsinline', '');
     v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback');
     v.setAttribute('disablepictureinpicture', '');
-    v.setAttribute('preload', 'auto');
+    v.setAttribute('preload', 'metadata');
     v.setAttribute('crossorigin', 'anonymous');
     v.poster = poster || '';
     v.dataset.src = src;
@@ -933,6 +938,8 @@
         var contact = $('#fContact').value.trim();
         var type = $('#fType').value;
         var ref = $('#fRef').value.trim();
+        var budget = $('#fBudget') ? $('#fBudget').value.trim() : '';
+        var deadline = $('#fDeadline') ? $('#fDeadline').value : '';
         var msg = $('#fMsg').value.trim();
 
         var text = (currentLang === 'ar' ? 'مشروع جديد من الموقع\n' : 'New project from the website\n')
@@ -940,6 +947,8 @@
           + (currentLang === 'ar' ? 'التواصل: ' : 'Contact: ') + contact + '\n'
           + (currentLang === 'ar' ? 'النوع: ' : 'Type: ') + type + '\n'
           + (ref ? ((currentLang === 'ar' ? 'رابط: ' : 'Link: ') + ref + '\n') : '')
+          + (budget ? ((currentLang === 'ar' ? 'الميزانية التقريبية: ' : 'Approximate budget: ') + budget + '\n') : '')
+          + (deadline ? ((currentLang === 'ar' ? 'موعد التسليم المطلوب: ' : 'Requested deadline: ') + deadline + '\n') : '')
           + (currentLang === 'ar' ? 'التفاصيل: ' : 'Brief: ') + msg;
 
         window.open('https://wa.me/' + S.contact.whatsapp_number + '?text=' + encodeURIComponent(text), '_blank');
@@ -1377,8 +1386,8 @@
       if (!e.target.closest('#palettePop') && !e.target.closest('#paletteBtn')) pop.classList.remove('is-open');
     });
 
-    if (document.readyState === 'complete') setTimeout(hideLoader, 450);
-    else window.addEventListener('load', function () { setTimeout(hideLoader, 450); });
-    setTimeout(hideLoader, 2600);
+    if (document.readyState === 'complete') setTimeout(hideLoader, 150);
+    else window.addEventListener('load', function () { setTimeout(hideLoader, 150); });
+    setTimeout(hideLoader, 1400);
   });
 })();
