@@ -1738,3 +1738,58 @@ html[lang="ar"] .price-feats li { font-size: .98rem; color: #C9C9D1; line-height
   .price-card { transition: none; }
   .price-card:hover { transform: none; }
 }
+
+/* ===== v53: إصلاحات تدقيق ===== */
+html { scroll-padding-top: calc(var(--header-h) + 72px); }
+section[id], #siteFooter { scroll-margin-top: calc(var(--header-h) + 72px); }
+/* كشيدة: عناوين ونصوص عربية من غير تمديد */
+html[lang="ar"] .hero-title, html[lang="ar"] .section-title, html[lang="ar"] .svc-title,
+html[lang="ar"] .work-title, html[lang="ar"] .price-title, html[lang="ar"] .form-note,
+html[lang="ar"] .section-sub, html[lang="ar"] .hero-sub {
+  letter-spacing: 0 !important; word-spacing: normal; text-align: start; text-justify: auto;
+}
+html[lang="ar"] .hero-title .w { word-spacing: normal; }
+.form-note { font-size: .92rem; line-height: 1.8; }
+/* هيرو: بوستر ظاهر فورًا */
+.hero-shot { background: linear-gradient(160deg, #2a0d0d, #141418 55%, #0c0c0e); }
+.hero-shot img { display: block; background: #1a1a1f; }
+/* أسعار: هيكل تحميل لحد ما البلد تتحدد */
+.price-amount--pending { color: transparent !important; position: relative; min-width: 2.2ch; display: inline-block; }
+.price-amount--pending::after { content: ""; position: absolute; inset: 18% 0; border-radius: 8px;
+  background: linear-gradient(90deg, rgba(255,255,255,.07), rgba(255,255,255,.18), rgba(255,255,255,.07));
+  background-size: 200% 100%; animation: priceSkeleton 1.2s linear infinite; }
+@keyframes priceSkeleton { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .price-amount--pending::after { animation: none; } }
+/* أدوات وخطوات: مساحة ميتة أقل وأيقونات أوضح */
+.tool-card { padding: 20px; }
+.tool-top { margin-bottom: 12px; }
+.tool-logo { width: 72px; height: 72px; min-width: 72px; border-radius: 18px; }
+.tool-logo span { font-size: 1.8rem; }
+.tool-logo svg { width: 48px; height: 48px; }
+.arsenal-tools { margin-bottom: 48px; }
+.wf-step { padding: 20px; }
+.wf-num { margin-bottom: 8px; }
+.wf-title { margin-bottom: 6px; }
+/* مودال: بوستر ورا السبينر */
+.modal-loading { background-size: cover; background-position: center; z-index: 2; }
+.modal-loading::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.modal-loading > * { position: relative; z-index: 1; }
+/* أسئلة شائعة */
+.faq-list { max-width: 820px; margin-inline: auto; display: grid; gap: 12px; }
+.faq-item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 4px 20px; }
+.faq-item summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 16px; font-weight: 800; font-size: 1.02rem; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus { color: var(--accent); font-size: 1.4rem; line-height: 1; transition: transform .25s ease; flex-shrink: 0; }
+.faq-item[open] .faq-plus { transform: rotate(45deg); }
+.faq-item p { color: var(--muted); line-height: 1.95; margin: 0 0 18px; font-size: .96rem; }
+html[lang="ar"] .faq-item summary, html[lang="ar"] .faq-item p { font-family: "Cairo", "Panorama Naskh", sans-serif; }
+/* فوتر: روابط وتواصل */
+.footer-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.footer-nav a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: .92rem; transition: color .2s; }
+.footer-nav a:hover { color: var(--accent); }
+.footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.footer-contact a { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+.footer-contact a:hover { color: var(--text); }
+.footer-contact svg { width: 17px; height: 17px; }
+.footer-socials { display: inline-flex; gap: 12px; }
+@media (prefers-reduced-motion: reduce) { .faq-plus { transition: none; } }
