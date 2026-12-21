@@ -87,8 +87,8 @@ const SITE = {
       en: "High-Retention Visual Stories."
     },
     subtitle: {
-      ar: "أنا محمد مصطفى، المعروف بنبهان — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
-      en: "I’m Mohamad Mostafa, known as Nabhan — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
+      ar: "أنا محمد مصطفى (نبهان) — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
+      en: "I’m Mohamad Mostafa (Nabhan) — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
     },
     btn_reel: { ar: "شاهد الشوريل", en: "Watch Showreel" },
     btn_work: { ar: "استكشف الأعمال المختارة", en: "Explore Selected Cuts" },
@@ -391,8 +391,8 @@ const SITE = {
     },
     bio: [
       {
-        ar: "أنا محمد مصطفى، المعروف بنبهان — مونتير فيديو ومصمم موشن جرافيك. شغلي بيبدأ من اللقطات الخام وبيوصل لفيديو جاهز للنشر، قرارات القص فيه مبنية على الإيقاع والمؤثر الصوتي مش على «الشكل» بس.",
-        en: "I’m Mohamad Mostafa, known as Nabhan — a video editor & motion graphics designer. My work starts from raw footage and ends with a publish-ready video, where every cut is driven by rhythm and sound rather than looks alone."
+        ar: "أنا محمد مصطفى (نبهان) — مونتير فيديو ومصمم موشن جرافيك. شغلي بيبدأ من اللقطات الخام وبيوصل لفيديو جاهز للنشر، قرارات القص فيه مبنية على الإيقاع والمؤثر الصوتي مش على «الشكل» بس.",
+        en: "I’m Mohamad Mostafa (Nabhan) — a video editor & motion graphics designer. My work starts from raw footage and ends with a publish-ready video, where every cut is driven by rhythm and sound rather than looks alone."
       },
       {
         ar: "الأعمال اللي هنا: إعلان عيادة أسنان، براند ملابس رياضي، ومحتوى تعليمي — وكل مشروع بيبدأ بفهم الجمهور قبل فتح خط الزمن.",
