@@ -47,7 +47,7 @@
 <body>
 
 <header class="top">
-  <a class="brand" href="./">نبهان <span>|</span> فيديو إيديتور</a>
+  <a class="brand" id="brandLink" href="./">نبهان <span>|</span> فيديو إيديتور</a>
   <span style="display:flex;gap:8px"><button class="back" id="langToggle" type="button" style="cursor:pointer;background:none;font:inherit">English</button><a class="back" id="backLink" href="./">→ العودة للموقع</a></span>
 </header>
 
@@ -126,10 +126,15 @@
   <h2>7. Governing law</h2>
   <p>This policy is governed by the laws and regulations in force in the Arab Republic of Egypt.</p>
 </main>
+<footer class="site" id="siteFooter">
+  © 2026 نبهان — جميع الحقوق محفوظة · <a href="./">الصفحة الرئيسية</a>
+</footer>
+
 <script>
 (function () {
   var ar = document.getElementById('arContent'), en = document.getElementById('enContent');
   var btn = document.getElementById('langToggle'), back = document.getElementById('backLink');
+  var brand = document.getElementById('brandLink'), foot = document.getElementById('siteFooter');
   function setLang(l) {
     var isEn = l === 'en';
     ar.hidden = isEn; en.hidden = !isEn;
@@ -138,6 +143,10 @@
     document.title = isEn ? 'Privacy Policy — Nabhan | Video Editor' : 'سياسة الخصوصية — نبهان | فيديو إيديتور';
     btn.textContent = isEn ? 'العربية' : 'English';
     back.textContent = isEn ? '← Back to site' : '→ العودة للموقع';
+    brand.innerHTML = isEn ? 'Nabhan <span>|</span> Video Editor' : 'نبهان <span>|</span> فيديو إيديتور';
+    foot.innerHTML = isEn
+      ? '© 2026 Nabhan — All rights reserved · <a href="./">Home</a>'
+      : '© 2026 نبهان — جميع الحقوق محفوظة · <a href="./">الصفحة الرئيسية</a>';
     try { localStorage.setItem('nabhan-lang', l); } catch (e) {}
   }
   var saved = null;
@@ -146,9 +155,5 @@
   btn.addEventListener('click', function () { setLang(en.hidden ? 'en' : 'ar'); });
 })();
 </script>
-<footer class="site">
-  © 2026 نبهان — جميع الحقوق محفوظة · <a href="./">الصفحة الرئيسية</a>
-</footer>
-
 </body>
 </html>
