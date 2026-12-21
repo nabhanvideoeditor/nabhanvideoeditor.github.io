@@ -453,7 +453,8 @@ html[lang="ar"] .hero-title { letter-spacing: 0; line-height: 1.35; }
 .filter-btn.is-active { background: var(--accent); color: var(--on-accent); }
 
 .work-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+  /* 2×2 على سطح المكتب: توزيع متوازن للأعمال الأربعة من غير كارت يتيم */
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px;
 }
 
 .work-card {
@@ -1250,3 +1251,30 @@ html[lang="ar"] .form-textarea {
 }
 .palette-btn,
 .palette-pop { display: none !important; }
+
+
+/* -------------------- إصلاحات عيوب (2026-12-21) -------------------- */
+/* سهم كارت التواصل كان من غير حجم محدد فظهر ضخمًا */
+.channel > svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--muted); }
+.btn svg, .menu-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+/* رقم الهاتف والإيميل دايمًا LTR حتى في الواجهة العربية */
+.channel-value { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+/* ملحوظة تحت زر الإرسال: الإرسال يفتح واتساب */
+.form-note { margin: 10px 0 0; font-size: .82rem; color: var(--muted); text-align: center; line-height: 1.6; }
+/* شارة الأداة تتسع لاختصارات من 3 حروف زي Sfx من غير قص */
+.tool-logo { width: auto; min-width: 46px; padding-inline: 10px; white-space: nowrap; }
+/* تخفيف تمديد/كشيدة الحروف العربية في التنقل والأزرار والعناوين لقراءة أوضح،
+   مع بقاء خط الهوية في الشعار وباقي العناصر */
+html[lang="ar"] .main-nav a,
+html[lang="ar"] .mobile-menu a,
+html[lang="ar"] .btn,
+html[lang="ar"] .filter-btn,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .section-title,
+html[lang="ar"] .hero-title {
+  font-family: "Tajawal", "Cairo", sans-serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
