@@ -136,14 +136,14 @@
   }
 
   var sfx = {
-    hover:   function () { tone(2500, .025, 'sine', .012); },
-    click:   function () { tone(1250, .05, 'sine', .045); tone(2500, .03, 'sine', .02); },
-    toggle:  function () { tone(740, .06, 'triangle', .045); tone(1180, .08, 'triangle', .04, .055); tone(1560, .09, 'triangle', .03, .11); },
-    whoosh:  function () { sweep(.3, 260, 2800, .08); tone(180, .12, 'sine', .03, .02); },
-    clack:   function () { noiseBurst(.045, .14, 3200); noiseBurst(.035, .1, 1900); tone(150, .09, 'square', .05, .01); tone(95, .12, 'sine', .05, .02); },
-    cut:     function () { sweep(.14, 2400, 420, .1, 'highpass'); noiseBurst(.035, .09, 3800); },
-    shutter: function () { noiseBurst(.028, .13, 4400); noiseBurst(.028, .11, 2700); tone(85, .1, 'sine', .06, .01); },
-    send:    function () { tone(660, .09, 'sine', .05); tone(990, .1, 'sine', .045, .08); tone(1320, .13, 'sine', .04, .16); sweep(.2, 900, 2400, .03, 'highpass'); }
+    hover:   function () {},
+    click:   function () { noiseBurst(.018, .035, 2100); tone(420, .035, 'sine', .018); },
+    toggle:  function () { tone(520, .07, 'triangle', .028); tone(780, .09, 'triangle', .022, .06); },
+    whoosh:  function () { sweep(.42, 140, 1500, .05); tone(90, .18, 'sine', .02, .03); },
+    clack:   function () { noiseBurst(.04, .07, 2600); noiseBurst(.03, .05, 1500); tone(120, .1, 'sine', .03, .01); },
+    cut:     function () { sweep(.16, 1800, 380, .055, 'highpass'); noiseBurst(.025, .045, 3000); },
+    shutter: function () { noiseBurst(.024, .07, 3600); noiseBurst(.024, .055, 2200); tone(75, .1, 'sine', .032, .01); },
+    send:    function () { tone(587, .12, 'sine', .03); sweep(.22, 700, 1600, .018, 'highpass'); }
   };
 
   /* ------------------------- الهيدر ------------------------- */
