@@ -1547,3 +1547,11 @@ html[lang="ar"] .svc-desc, html[lang="ar"] .tool-desc, html[lang="ar"] .about-p 
 .work-card.is-previewing .work-preview { opacity: 1; }
 .work-card.is-previewing .thumb-play { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .work-preview { display: none; } }
+
+/* عنوان رئيسي بعمق 3D خفيف وفخم */
+.hero-title .w {
+  text-shadow: 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(0,0,0,.55), 0 4px 0 rgba(0,0,0,.38), 0 10px 24px rgba(0,0,0,.55);
+}
+.hero-title .hl-w {
+  filter: drop-shadow(0 2px 0 rgba(90,0,0,.65)) drop-shadow(0 6px 14px rgba(255,45,45,.28));
+}
