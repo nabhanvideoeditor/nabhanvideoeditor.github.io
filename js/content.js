@@ -83,7 +83,7 @@ const SITE = {
       en: "Your footage is already good… "
     },
     highlight: {
-      ar: "ناقصها بس شوية دلع.",
+      ar: "ناقصها بس شوية دلع",
       en: "it just needs a little flair."
     },
     subtitle: {
