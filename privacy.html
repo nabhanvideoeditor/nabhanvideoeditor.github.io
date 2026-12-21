@@ -48,10 +48,10 @@
 
 <header class="top">
   <a class="brand" href="./">نبهان <span>|</span> فيديو إيديتور</a>
-  <a class="back" href="./">→ العودة للموقع</a>
+  <span style="display:flex;gap:8px"><button class="back" id="langToggle" type="button" style="cursor:pointer;background:none;font:inherit">English</button><a class="back" id="backLink" href="./">→ العودة للموقع</a></span>
 </header>
 
-<main>
+<main id="arContent">
   <h1>سياسة الخصوصية</h1>
   <p class="updated">آخر تحديث: 21 ديسمبر 2026</p>
 
@@ -93,6 +93,59 @@
   <p>تخضع هذه السياسة للقوانين واللوائح النافذة في جمهورية مصر العربية.</p>
 </main>
 
+<main id="enContent" hidden dir="ltr" lang="en">
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 21 December 2026</p>
+  <p><strong>Nabhan | Video Editor</strong> (https://nabhanvideoeditor.github.io) is a personal portfolio website showcasing video editing and motion graphics work. The site requires no accounts or sign-in, and any data submitted through its forms is sent directly to the site owner's WhatsApp or email.</p>
+  <h2>1. Data we collect</h2>
+  <ul>
+    <li><strong>Contact form:</strong> the details you enter (name, email or WhatsApp number, project type, footage or reference link, approximate budget and deadline if provided, and project details) are sent in a WhatsApp message opened by the form and are not stored in any site database.</li>
+    <li><strong>Technical data:</strong> the hosting provider (GitHub Pages) records basic operational logs such as IP address, browser type, and visit time for security and operation.</li>
+    <li>There are no user accounts or sign-in systems on this site.</li>
+  </ul>
+  <h2>2. Local browser storage</h2>
+  <p>The site stores your preferences locally in your browser only (preferred language and site sound-effects state). This data is not used to track your activity outside the site and can be deleted anytime from your browser settings.</p>
+  <p>The site currently uses no third-party ads, analytics, or tracking tools. If that changes, this page will be updated before anything is enabled.</p>
+  <h2>3. External links</h2>
+  <p>The site links to external websites and platforms. We are not responsible for their policies or content, and we recommend reviewing their privacy policies before use.</p>
+  <h2>4. Intellectual property</h2>
+  <ul>
+    <li>All videos and images shown are Nabhan's work and carry a "Nabhan" watermark.</li>
+    <li>Downloading, republishing, or using any site content for commercial or personal purposes without prior written permission is prohibited.</li>
+    <li>Unauthorized use may expose the user to legal liability.</li>
+  </ul>
+  <h2>5. Your rights</h2>
+  <ul>
+    <li>Request access to any data relating to you.</li>
+    <li>Request correction or deletion of your data.</li>
+    <li>Object to the processing of your data.</li>
+  </ul>
+  <p>For privacy questions: <a href="mailto:nabhanlvideoeditor@gmail.com">nabhanlvideoeditor@gmail.com</a> or WhatsApp <a href="https://wa.me/201212439985" dir="ltr">+20 121 243 9985</a>.</p>
+  <h2>6. Changes to this policy</h2>
+  <p>This policy may be updated at any time. The last-updated date is shown at the top of the page, and the version published here is the one in force.</p>
+  <h2>7. Governing law</h2>
+  <p>This policy is governed by the laws and regulations in force in the Arab Republic of Egypt.</p>
+</main>
+<script>
+(function () {
+  var ar = document.getElementById('arContent'), en = document.getElementById('enContent');
+  var btn = document.getElementById('langToggle'), back = document.getElementById('backLink');
+  function setLang(l) {
+    var isEn = l === 'en';
+    ar.hidden = isEn; en.hidden = !isEn;
+    document.documentElement.lang = isEn ? 'en' : 'ar';
+    document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+    document.title = isEn ? 'Privacy Policy — Nabhan | Video Editor' : 'سياسة الخصوصية — نبهان | فيديو إيديتور';
+    btn.textContent = isEn ? 'العربية' : 'English';
+    back.textContent = isEn ? '← Back to site' : '→ العودة للموقع';
+    try { localStorage.setItem('nabhan-lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('nabhan-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'ar');
+  btn.addEventListener('click', function () { setLang(en.hidden ? 'en' : 'ar'); });
+})();
+</script>
 <footer class="site">
   © 2026 نبهان — جميع الحقوق محفوظة · <a href="./">الصفحة الرئيسية</a>
 </footer>
