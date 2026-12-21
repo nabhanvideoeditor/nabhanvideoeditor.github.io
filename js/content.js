@@ -63,6 +63,7 @@ const SITE = {
     pricing:   { ar: "الأسعار",             en: "Pricing" },
     arsenal:   { ar: "الأدوات وآلية العمل", en: "Workflow & Gear" },
     about:     { ar: "نبذة",                en: "About" },
+    faq:       { ar: "أسئلة شائعة",          en: "FAQ" },
     contact:   { ar: "تواصل معي",           en: "Contact" },
     cta:       { ar: "احجز مشروعك",         en: "Book an Edit" }
   },
@@ -287,7 +288,7 @@ const SITE = {
         features: [
           { ar: "تحسين خطاف البداية (First 3-Second Hook)", en: "3-Second Visual Hook Optimization" },
           { ar: "نصوص ديناميكية احترافية ولقطات B-Roll",   en: "Custom Dynamic Captions & B-Roll" },
-          { ar: "تسليم سريع خلال 24 إلى 48 ساعة",         en: "24–48 Hour Fast Turnaround" }
+          { ar: "تسليم خلال 48 ساعة من اكتمال الخامات", en: "48-Hour Turnaround from Complete Footage" }
         ]
       },
       {
@@ -578,6 +579,25 @@ const SITE = {
         { ar: "مشروع آخر",         en: "Other" }
       ]
     }
+  },
+
+  /* أسئلة شائعة */
+  faq: {
+    eyebrow: { ar: "// أسئلة شائعة", en: "// FAQ" },
+    title: { ar: "قبل ما نبدأ", en: "Before We Start" },
+    subtitle: { ar: "إجابات سريعة عن الدفع والخامات والتعديلات والتسليم.", en: "Quick answers on payment, footage, revisions, and delivery." },
+    items: [
+      { q: { ar: "الدفع بيكون إزاي؟", en: "How does payment work?" },
+        a: { ar: "50% مقدم قبل بدء الشغل، والباقي عند اعتماد النسخة النهائية وقبل التسليم من غير علامة مائية. وسيلة الدفع بنتفق عليها في المحادثة حسب بلدك.", en: "50% upfront before work starts, and the rest on approval of the final cut, before the clean delivery. The payment method is agreed in chat based on your country." } },
+      { q: { ar: "أبعت الخامات إزاي؟", en: "How do I send my footage?" },
+        a: { ar: "ارفعها على Google Drive أو WeTransfer وابعت الرابط في النموذج أو واتساب. الأفضل تبعتها مرة واحدة منظمة، ومدة التسليم بتبدأ بعد اكتمالها والاتفاق على الفكرة.", en: "Upload it to Google Drive or WeTransfer and send the link in the form or on WhatsApp. Sending everything organized in one go is best; turnaround starts once footage is complete and the idea is agreed." } },
+      { q: { ar: "كام جولة تعديل؟", en: "How many revision rounds?" },
+        a: { ar: "جولتين تعديل مجانًا في كل باقة، بشرط تكون في حدود الاتفاق الأصلي. أي جولة إضافية بسعر يُتفق عليه قبل التنفيذ.", en: "Two free revision rounds in every package, within the original agreed scope. Extra rounds are priced and agreed before work begins." } },
+      { q: { ar: "التسليم بياخد قد إيه؟", en: "How long does delivery take?" },
+        a: { ar: "الريلز خلال 48 ساعة من اكتمال الخامات، والإعلان من 3 إلى 4 أيام. التسليم المستعجل متاح بإضافة 50%.", en: "Reels within 48 hours of complete footage; product ads in 3–4 days. Rush delivery is available at +50%." } },
+      { q: { ar: "أقدر آخد ملفات المشروع المفتوحة؟", en: "Can I get the open project files?" },
+        a: { ar: "أيوه، ملفات المشروع متاحة بإضافة 50% من سعر الشغل، وبتتسلم بعد سداد المبلغ كاملًا.", en: "Yes — open project files are available at +50% of the project price, delivered after full payment." } }
+    ]
   },
 
   /* ------------------------------------------------------------------

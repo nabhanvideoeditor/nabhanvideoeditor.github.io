@@ -81,10 +81,11 @@
   var currentFilter = 'all';
   /* منطقة التسعير الحالية — بتتحدد من بلد الزائر (geo) بس، من غير أي تبديل يدوي */
   var pricingRegion = 'INTL';
+  var pricingResolved = false; /* الأسعار مخفية لحد ما بلد الزائر تتحدد — مفيش عملة غلط تظهر الأول */
   try {
     sessionStorage.removeItem('nabhan-pricing-region'); /* تجاهل أي اختيار يدوي قديم */
     var cachedCountry = sessionStorage.getItem('nabhan-geo-country');
-    if (cachedCountry) pricingRegion = regionForCountry(cachedCountry);
+    if (cachedCountry) { pricingRegion = regionForCountry(cachedCountry); pricingResolved = true; }
   } catch (e) {}
   var soundOn = S.meta.sound === true;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -174,6 +175,7 @@
       { href: '#pricing', label: L(S.nav.pricing) },
       { href: '#arsenal', label: L(S.nav.arsenal) },
       { href: '#about', label: L(S.nav.about) },
+      { href: '#faq', label: L(S.nav.faq) },
       { href: '#contact', label: L(S.nav.contact) }
     ];
 
@@ -280,7 +282,7 @@
       + ' <span class="hero-last"><span class="w hl-w">' + esc(hlLast) + '</span><img class="hero-wink" src="assets/img/mohamed-wink.webp" alt="" aria-hidden="true" loading="eager"></span>';
     var heroShots = (S.work.projects || []).slice(0, 3).map(function (proj, i) {
       return '<a class="hero-shot hero-shot--' + (i + 1) + '" href="#work" aria-label="' + esc(L(proj.title)) + '">'
-        + '<img src="' + esc(proj.thumb) + '" alt="" width="540" height="960" loading="eager" decoding="async">'
+        + '<img src="' + esc(proj.thumb) + '" alt="" width="540" height="960" loading="eager" fetchpriority="high" decoding="sync">'
         + '<span class="hero-shot-tag">' + esc(proj.aspectRatio) + ' · ' + esc(proj.views) + '</span>'
         + '</a>';
     }).join('');
@@ -531,8 +533,8 @@
         +   '<p class="price-unit">' + esc(L(pkg.unit)) + '</p>'
         +   (pkg.audience ? '<p class="price-audience">' + bidi(L(pkg.audience)) + '</p>' : '')
         +   '<p class="price-line"><span class="price-from">' + esc(L(P.from)) + '</span>'
-        +     '<span class="price-amount" data-price-idx="' + i + '">' + fmtPrice(price) + '</span>'
-        +     '<span class="price-currency" data-price-currency>' + esc(curLabel) + '</span></p>'
+        +     '<span class="price-amount' + (pricingResolved ? '' : ' price-amount--pending') + '" data-price-idx="' + i + '" aria-label="' + (pricingResolved ? fmtPrice(price) : (currentLang === 'ar' ? 'جاري تحديد العملة' : 'Detecting currency')) + '">' + (pricingResolved ? fmtPrice(price) : '···') + '</span>'
+        +     '<span class="price-currency" data-price-currency>' + (pricingResolved ? esc(curLabel) : '') + '</span></p>'
         +   '<ul class="svc-feats price-feats">' + feats + '</ul>'
         +   (pkg.meta ? '<p class="price-meta">' + pkg.meta.map(function(m){return '<span>'+bidi(L(m))+'</span>';}).join('') + '</p>' : '')
         +   '<a class="btn ' + (pkg.featured ? 'btn-primary' : 'btn-whatsapp') + ' price-cta" data-price-cta="' + i + '" href="'
@@ -561,8 +563,11 @@
     if (!S.pricing) return;
     var data = pricingData();
     var curLabel = L(S.pricing.currencies[data.currency]) || data.currency;
+    pricingResolved = true;
     $$('[data-price-idx]').forEach(function (el) {
       el.textContent = fmtPrice(data.prices[Number(el.dataset.priceIdx)]);
+      el.classList.remove('price-amount--pending');
+      el.removeAttribute('aria-label');
     });
     $$('[data-price-currency]').forEach(function (el) { el.textContent = curLabel; });
     $$('[data-price-cta]').forEach(function (el) {
@@ -583,7 +588,7 @@
     var cached = null;
     try { cached = sessionStorage.getItem('nabhan-geo-country'); } catch (e) {}
     if (cached) { setPricingRegion(regionForCountry(cached)); return; }
-    if (!window.fetch) return;
+    if (!window.fetch) { updatePricingUI(); return; }
 
     var sources = [
       { url: 'https://ipapi.co/json/', pick: function (d) { return d && d.country_code; } },
@@ -591,7 +596,7 @@
     ];
 
     (function trySource(i) {
-      if (i >= sources.length) return; /* فشل الكل: يفضل الافتراضي INTL بالدولار */
+      if (i >= sources.length) { updatePricingUI(); return; } /* فشل الكل: نظهر الافتراضي INTL بالدولار بعد المحاولات */
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
       fetch(sources[i].url, ctrl ? { signal: ctrl.signal } : undefined)
@@ -711,6 +716,21 @@
       + '</section>';
   }
 
+
+  /* ------------------------- أسئلة شائعة ------------------------- */
+  function renderFaq() {
+    if (!S.faq) return '';
+    var items = S.faq.items.map(function (it) {
+      return '<details class="faq-item reveal"><summary>' + esc(L(it.q)) + '<span class="faq-plus" aria-hidden="true">+</span></summary>'
+        + '<p>' + bidi(L(it.a)) + '</p></details>';
+    }).join('');
+    return '<section class="section" id="faq"><div class="container">'
+      + '<div class="section-head reveal"><p class="eyebrow">' + esc(L(S.faq.eyebrow)) + '</p>'
+      + '<h2 class="section-title">' + esc(L(S.faq.title)) + '</h2>'
+      + '<p class="section-sub">' + esc(L(S.faq.subtitle)) + '</p></div>'
+      + '<div class="faq-list">' + items + '</div></div></section>';
+  }
+
   /* ------------------------- التواصل ------------------------- */
   function renderContact() {
     var f = S.contact.form;
@@ -798,12 +818,25 @@
     var legal = (S.legal && S.legal.privacy)
       ? '<a class="footer-legal" href="' + esc(S.legal.privacy) + '">' + esc(L(S.legal.privacy_label)) + '</a>'
       : '';
+    var footerNav = [
+      { href: '#work', label: L(S.nav.work) }, { href: '#services', label: L(S.nav.services) },
+      { href: '#pricing', label: L(S.nav.pricing) }, { href: '#faq', label: L(S.nav.faq) },
+      { href: '#contact', label: L(S.nav.contact) }
+    ].map(function (l) { return '<a href="' + l.href + '">' + esc(l.label) + '</a>'; }).join('');
+    var footerSocials = (S.contact.socials || []).filter(function (x) { return x && x.url; })
+      .map(function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(x.label) + '">' + icon(x.icon) + '</a>'; }).join('');
     $('#siteFooter').innerHTML = ''
       + '<div class="container footer-inner">'
       +   '<div class="footer-brand">' + esc(brand)
       +     (S.meta.real_name ? '<span class="footer-name">' + esc(S.meta.real_name) + '</span>' : '')
       +     '<span class="footer-sep">|</span>'
       +     '<span class="footer-copy">' + esc(L(S.footer.copy)) + '</span>' + legal + '</div>'
+      +   '<nav class="footer-nav" aria-label="Footer">' + footerNav + '</nav>'
+      +   '<div class="footer-contact">'
+      +     '<a class="footer-wa" href="https://wa.me/' + esc(S.contact.whatsapp_number) + '" target="_blank" rel="noopener noreferrer">' + icon('whatsapp') + '<span dir="ltr">' + esc(S.contact.whatsapp_display) + '</span></a>'
+      +     '<a class="footer-mail" href="mailto:' + esc(S.contact.email) + '">' + icon('mail') + '<span dir="ltr">' + esc(S.contact.email) + '</span></a>'
+      +     '<span class="footer-socials">' + footerSocials + '</span>'
+      +   '</div>'
       +   '<div class="footer-tag">' + esc(L(S.footer.tag)) + '</div>'
       + '</div>';
   }
@@ -847,11 +880,19 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
-    $('#modalStage').addEventListener('timeupdate', function () {
+    var syncModalTc = function () {
       var v = $('#modalStage video');
       var tc = $('#modalTcVal');
-      if (v && tc) tc.textContent = fmtTime(v.currentTime);
+      if (v && tc) tc.textContent = fmtTime(v.currentTime) + (isFinite(v.duration) && v.duration ? ' / ' + fmtTime(v.duration) : '');
+    };
+    ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked', 'play'].forEach(function (ev) {
+      $('#modalStage').addEventListener(ev, syncModalTc, true);
     });
+    (function modalTcLoop() {
+      var v = $('#modalStage video');
+      if (v && !v.paused) syncModalTc();
+      requestAnimationFrame(modalTcLoop);
+    })();
 
     /* منع حفظ الفيديو بالزر الأيمن أو السحب */
     $('#modalStage').addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -1028,7 +1069,7 @@
       if (c.src && p.isEmbed) {
         stage.innerHTML = '<iframe src="' + esc(embedSrc(c.src)) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
       } else if (c.src) {
-        stage.innerHTML = '<div class="modal-loading"><span class="spinner"></span>'
+        stage.innerHTML = '<div class="modal-loading" style="background-image:url(' + esc(c.poster || '') + ')"><span class="spinner"></span>'
           + '<span>' + (currentLang === 'ar' ? 'بيتم تحميل الفيديو…' : 'Loading video…') + '</span></div>';
         var v = makeVideo(c.src, c.poster);
         var hideLoading = function () {
@@ -1071,7 +1112,7 @@
     if (S.showreel.isEmbed && S.showreel.videoUrl) {
       stage.innerHTML = '<iframe src="' + esc(embedSrc(S.showreel.videoUrl)) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     } else if (S.showreel.videoUrl) {
-      stage.innerHTML = '<div class="modal-loading"><span class="spinner"></span>'
+      stage.innerHTML = '<div class="modal-loading" style="background-image:url(' + esc(c.poster || '') + ')"><span class="spinner"></span>'
         + '<span>' + (currentLang === 'ar' ? 'بيتم تحميل الفيديو…' : 'Loading video…') + '</span></div>';
       var sv = makeVideo(S.showreel.videoUrl, S.showreel.poster || '');
       var hideShowreelLoading = function () {
@@ -1391,6 +1432,7 @@
       + renderArsenal()
       + '<div class="edit-timeline-band">' + renderEditTimeline() + '</div>'
       + renderAbout()
+      + renderFaq()
       + (S.ads && S.ads.enabled ? adSlotHtml('infeed') : '')
       + renderContact();
 
