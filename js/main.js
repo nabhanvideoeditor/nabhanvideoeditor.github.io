@@ -17,6 +17,17 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  // عزل المصطلحات اللاتينية/الأرقام داخل النص العربي حتى لا تنعكس علامات الترقيم
+  function bidi(str) {
+    var out = esc(str);
+    if (currentLang !== 'ar') return out;
+    var wrap = function (m) { return '<bdi dir="ltr">' + m + '</bdi>'; };
+    out = out.replace(/\(\s*-?\d+\s*LUFS\s*\)/g, wrap);
+    out = out.replace(/\d+\s*[×x]\s*\d+/g, wrap);
+    out = out.replace(/\b(?:After Effects|Premiere Pro|CapCut|DaVinci Resolve|Graph Editor|Speed Ramps|Motion Tracking|First 3-Second Hook|Risers &amp; Impacts|B-Roll|UI\/HUD|HUD|Nodes|4K\/1080p|3D)\b/g, wrap);
+    return out;
+  }
+
   // نص ثنائي اللغة
   function L(obj) {
     if (obj == null) return '';
@@ -282,7 +293,7 @@
       +       '<div class="pill reveal is-active"><span class="pill-dot"></span>' + esc(L(S.hero.badge)) + '</div>'
       +     '</div>'
       +      '<h1 class="hero-title">' + title + '</h1>'
-      +     '<p class="hero-sub reveal is-active">' + esc(L(S.hero.subtitle)) + '</p>'
+      +     '<p class="hero-sub reveal is-active">' + bidi(L(S.hero.subtitle)) + '</p>'
       +     '<div class="hero-cta reveal is-active">'
       +       (hasReel
                 ? '<button class="btn btn-primary" id="showreelBtn" type="button">'
@@ -404,7 +415,7 @@
         +   '<div class="work-body">'
         +     '<div class="work-tag">' + esc(L(p.tag)) + '</div>'
         +     '<h3 class="work-title">' + esc(L(p.title)) + '</h3>'
-        +     '<p class="work-desc">' + esc(L(p.challenge)) + '</p>'
+        +     '<p class="work-desc">' + bidi(L(p.challenge)) + '</p>'
         +   '</div>'
         +   '<div class="work-foot">'
         +     '<div class="work-tools">' + tools + cam + '</div>'
@@ -434,7 +445,7 @@
   function renderServices() {
     var items = S.services.items.map(function (it) {
       var feats = it.features.map(function (f) {
-        return '<li>' + icon('check') + '<span>' + esc(L(f)) + '</span></li>';
+        return '<li>' + icon('check') + '<span>' + bidi(L(f)) + '</span></li>';
       }).join('');
       return ''
         + '<div class="svc-card reveal' + (it.popular ? ' svc-card--featured' : '') + '">'
@@ -442,7 +453,7 @@
         +   '<div class="svc-icon">' + icon(it.icon) + '</div>'
         +   '<div class="svc-num">' + esc(it.num) + ' / ' + esc(it.ratio) + '</div>'
         +   '<h3 class="svc-title">' + esc(L(it.title)) + '</h3>'
-        +   '<p class="svc-desc">' + esc(L(it.desc)) + '</p>'
+        +   '<p class="svc-desc">' + bidi(L(it.desc)) + '</p>'
         +   '<ul class="svc-feats">' + feats + '</ul>'
         +   '<a href="#contact" class="btn ' + (it.popular ? 'btn-primary' : 'btn-ghost') + '" data-type="' + esc(L(it.title)) + '">' + esc(L(S.services.cta)) + '</a>'
         + '</div>';
@@ -493,7 +504,7 @@
         +     (t.badge ? '<span class="tool-badge">' + esc(t.badge) + '</span>' : '')
         +   '</div>'
         +   '<h3 class="tool-name">' + esc(t.name) + '</h3>'
-        +   '<p class="tool-desc">' + esc(L(t.desc)) + '</p>'
+        +   '<p class="tool-desc">' + bidi(L(t.desc)) + '</p>'
         + '</div>';
     }).join('');
 
@@ -502,7 +513,7 @@
         + '<div class="wf-step reveal">'
         +   '<span class="wf-num">' + esc(st.num) + '</span>'
         +   '<h3 class="wf-title">' + esc(L(st.title)) + '</h3>'
-        +   '<p class="wf-desc">' + esc(L(st.desc)) + '</p>'
+        +   '<p class="wf-desc">' + bidi(L(st.desc)) + '</p>'
         + '</div>';
     }).join('');
 
@@ -537,9 +548,9 @@
   function renderAbout() {
     var a = S.about;
     if (!a) return '';
-    var bio = (a.bio || []).map(function (p) { return '<p class="about-p">' + esc(L(p)) + '</p>'; }).join('');
+    var bio = (a.bio || []).map(function (p) { return '<p class="about-p">' + bidi(L(p)) + '</p>'; }).join('');
     var points = (a.points || []).map(function (p) {
-      return '<li>' + icon('check') + '<span>' + esc(L(p)) + '</span></li>';
+      return '<li>' + icon('check') + '<span>' + bidi(L(p)) + '</span></li>';
     }).join('');
     return ''
       + '<section class="section section--surface" id="about">'
@@ -720,7 +731,9 @@
     v.setAttribute('playsinline', '');
     v.setAttribute('webkit-playsinline', '');
     v.setAttribute('controlslist', 'nodownload noremoteplayback');
-    v.volume = 0.65; /* صوت ابتدائي معتدل — مستقل عن مؤثرات الموقع */
+    v.volume = 0.65;
+    v.muted = !soundOn; /* لا صوت تلقائيًا لو صوت الموقع مقفول — المستخدم يقدر يفتحه من الكنترولز */
+    if (v.muted) v.setAttribute('muted', '');
     v.setAttribute('disablepictureinpicture', '');
     v.setAttribute('preload', 'metadata');
     v.setAttribute('crossorigin', 'anonymous');
@@ -745,6 +758,14 @@
         if (!v._disposed) v.src = src;
       });
     return v;
+  }
+
+  function embedSrc(src) {
+    if (soundOn) return src;
+    var sep = src.indexOf('?') > -1 ? '&' : '?';
+    if (/youtube|youtu\.be/.test(src)) return src + sep + 'mute=1';
+    if (/vimeo/.test(src)) return src + sep + 'muted=1';
+    return src;
   }
 
   function stopModalMedia() {
@@ -853,9 +874,9 @@
       if (bd) {
         bd.style.display = c.breakdown ? '' : 'none';
         if (c.breakdown) {
-          $('#mbChallenge').textContent = L(p.challenge);
-          $('#mbTech').textContent = L(p.technique);
-          $('#mbResult').textContent = L(p.result);
+          $('#mbChallenge').innerHTML = bidi(L(p.challenge));
+          $('#mbTech').innerHTML = bidi(L(p.technique));
+          $('#mbResult').innerHTML = bidi(L(p.result));
         }
       }
 
@@ -864,7 +885,7 @@
       stopModalMedia();
 
       if (c.src && p.isEmbed) {
-        stage.innerHTML = '<iframe src="' + esc(c.src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+        stage.innerHTML = '<iframe src="' + esc(embedSrc(c.src)) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
       } else if (c.src) {
         stage.innerHTML = '<div class="modal-loading"><span class="spinner"></span>'
           + '<span>' + (currentLang === 'ar' ? 'بيتم تحميل الفيديو…' : 'Loading video…') + '</span></div>';
@@ -907,7 +928,7 @@
     stage.classList.toggle('modal-stage--vertical', /9\s*:\s*16/.test(S.showreel.ratio || ''));
 
     if (S.showreel.isEmbed && S.showreel.videoUrl) {
-      stage.innerHTML = '<iframe src="' + esc(S.showreel.videoUrl) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+      stage.innerHTML = '<iframe src="' + esc(embedSrc(S.showreel.videoUrl)) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     } else if (S.showreel.videoUrl) {
       stage.innerHTML = '<div class="modal-loading"><span class="spinner"></span>'
         + '<span>' + (currentLang === 'ar' ? 'بيتم تحميل الفيديو…' : 'Loading video…') + '</span></div>';
@@ -956,6 +977,9 @@
     document.title = L(S.meta.title);
     var desc = $('meta[name="description"]');
     if (desc) desc.setAttribute('content', L(S.meta.description));
+
+    var skip = $('.skip-link');
+    if (skip) skip.textContent = currentLang === 'ar' ? 'تخطي إلى المحتوى' : 'Skip to content';
 
     var label = $('#langLabel');
     if (label) label.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
@@ -1433,7 +1457,7 @@
       + '<div class="style-pop-sep"></div>'
       + '<div class="style-pop-head" style="margin-bottom:8px">' + (currentLang === 'ar' ? 'لون التمييز' : 'ACCENT COLOUR') + '</div>'
       + '<div class="swatch-row">' + PALETTES.map(function (p) {
-          return '<button class="swatch" type="button" data-id="' + p.id + '" style="--sw:' + p.accent + '" title="' + esc(L(p)) + '" aria-label="' + esc(L(p)) + '"></button>';
+          return '<button class="swatch" type="button" data-id="' + p.id + '" style="--sw:' + p.accent + '" title="' + bidi(L(p)) + '" aria-label="' + bidi(L(p)) + '"></button>';
         }).join('') + '</div>';
     paintThemes();
   }
