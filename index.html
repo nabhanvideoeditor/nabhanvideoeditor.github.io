@@ -10,6 +10,9 @@
       try {
         var t = localStorage.getItem('nabhan-theme');
         if (t) document.documentElement.setAttribute('data-theme', t);
+        if (sessionStorage.getItem('nabhan-loader-seen') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('loader-skip');
+        }
       } catch (e) {}
     })();
   </script>
@@ -53,10 +56,11 @@
 
   <link rel="icon" type="image/png" href="assets/img/logo-badge-dark.png?v=19">
   <link rel="apple-touch-icon" href="assets/img/logo-badge-dark-256.png?v=19">
-  <link rel="stylesheet" href="css/style.css?v=44">
+  <link rel="stylesheet" href="css/style.css?v=45">
   <noscript><style>.loader{display:none}</style></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#app">تخطي إلى المحتوى</a>
 
   <!-- شاشة البداية -->
   <div class="loader" id="loader" aria-hidden="true">
@@ -84,7 +88,7 @@
   <header id="siteHeader" class="site-header"></header>
 
   <!-- المحتوى -->
-  <main id="app"></main>
+  <main id="app" tabindex="-1"></main>
 
   <!-- الفوتر -->
   <footer id="siteFooter" class="site-footer"></footer>
@@ -98,7 +102,7 @@
     </div>
   </noscript>
 
-  <script src="js/content.js?v=44"></script>
-  <script src="js/main.js?v=44"></script>
+  <script src="js/content.js?v=45"></script>
+  <script src="js/main.js?v=45"></script>
 </body>
 </html>
