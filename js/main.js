@@ -181,7 +181,7 @@
       +     '<button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">'
       +       icon('globe') + '<span id="langLabel">' + (currentLang === 'ar' ? 'EN' : 'عربي') + '</span>'
       +     '</button>'
-      +     '<button class="sound-toggle" id="soundToggle" type="button" aria-label="Sound effects" aria-pressed="' + (soundOn ? 'true' : 'false') + '">'
+      +     '<button class="sound-toggle" id="soundToggle" type="button" aria-label="' + (currentLang === 'ar' ? 'مؤثرات صوتية للموقع فقط' : 'Site sound effects only') + '" title="' + (currentLang === 'ar' ? 'مؤثرات صوتية للموقع فقط' : 'Site sound effects only') + '" aria-pressed="' + (soundOn ? 'true' : 'false') + '">'
       +       icon(soundOn ? 'volume' : 'volumeOff') + '</button>'
       +     '<button class="palette-btn" id="paletteBtn" type="button" aria-label="Site style / ستايل الموقع">' + icon('palette') + '</button>'
       +     '<div class="palette-pop" id="palettePop"></div>'
@@ -538,7 +538,7 @@
       +             '<span class="channel-main">'
       +               '<span class="channel-icon">' + icon('whatsapp') + '</span>'
       +               '<span><span class="channel-label">' + esc(L(S.contact.whatsapp_label)) + '</span><br>'
-      +               '<span class="channel-value">' + esc(S.contact.whatsapp_display) + '</span></span>'
+      +               '<span class="channel-value" dir="ltr">' + esc(S.contact.whatsapp_display) + '</span></span>'
       +             '</span>'
       +             ' ' + icon('arrowUpRight')
       +           '</a>'
@@ -546,7 +546,7 @@
       +             '<span class="channel-main">'
       +               '<span class="channel-icon channel-icon--mail">' + icon('mail') + '</span>'
       +               '<span><span class="channel-label">' + esc(L(S.contact.email_label)) + '</span><br>'
-      +               '<span class="channel-value" id="emailText">' + esc(S.contact.email) + '</span></span>'
+      +               '<span class="channel-value" id="emailText" dir="ltr">' + esc(S.contact.email) + '</span></span>'
       +             '</span>'
       +             '<span class="copy-btn" id="copyBadge">' + (currentLang === 'ar' ? 'نسخ' : 'COPY') + '</span>'
       +           '</button>'
@@ -574,7 +574,9 @@
       +             '<div class="form-field form-field--full"><label class="form-label" for="fMsg">' + esc(L(f.msg_label)) + '</label>'
       +               '<textarea class="form-textarea" id="fMsg" required></textarea></div>'
       +           '</div>'
-      +           '<div class="form-actions"><button class="btn btn-primary" type="submit">' + esc(L(f.submit)) + '</button></div>'
+      +           '<div class="form-actions"><button class="btn btn-primary" type="submit">' + esc(L(f.submit)) + '</button>'
+      +             (f.submit_note ? '<p class="form-note">' + esc(L(f.submit_note)) + '</p>' : '')
+      +           '</div>'
       +         '</form>'
       +         '<div class="form-success" id="formSuccess" hidden>'
       +           '<div class="form-success-icon">' + icon('checkCircle') + '</div>'
@@ -656,7 +658,8 @@
     v.setAttribute('autoplay', '');
     v.setAttribute('playsinline', '');
     v.setAttribute('webkit-playsinline', '');
-    v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback');
+    v.setAttribute('controlslist', 'nodownload noremoteplayback');
+    v.volume = 0.65; /* صوت ابتدائي معتدل — مستقل عن مؤثرات الموقع */
     v.setAttribute('disablepictureinpicture', '');
     v.setAttribute('preload', 'metadata');
     v.setAttribute('crossorigin', 'anonymous');
@@ -930,8 +933,23 @@
 
     var form = $('#inquiryForm');
     if (form) {
+      /* رسائل تحقق واضحة بلغة الموقع بدل رسائل المتصفح الافتراضية */
+      var fieldMsgs = {
+        fName:    { ar: 'من فضلك اكتب الاسم أو اسم العلامة التجارية.', en: 'Please enter your name or brand.' },
+        fContact: { ar: 'من فضلك اكتب البريد الإلكتروني أو رقم الواتساب.', en: 'Please enter your email or WhatsApp number.' },
+        fRef:     { ar: 'من فضلك اكتب رابطًا صحيحًا يبدأ بـ https:// أو سيب الخانة فاضية.', en: 'Please enter a valid link starting with https:// or leave it empty.' },
+        fMsg:     { ar: 'من فضلك اكتب تفاصيل المشروع.', en: 'Please describe your project.' }
+      };
+      $$('input, textarea, select', form).forEach(function (el) {
+        el.addEventListener('invalid', function () {
+          var m = fieldMsgs[el.id];
+          el.setCustomValidity(m ? (currentLang === 'ar' ? m.ar : m.en) : '');
+        });
+        el.addEventListener('input', function () { el.setCustomValidity(''); });
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        $$('input, textarea, select', form).forEach(function (el) { el.setCustomValidity(''); });
         if (!form.checkValidity()) { form.reportValidity(); return; }
 
         var name = $('#fName').value.trim();
@@ -1054,6 +1072,7 @@
       var raw = valEl.getAttribute('data-value') || '';
       if (!/^[0-9]+$/.test(raw)) return;            // القيم النصية (9:16 مثلاً) تظهر زي ما هي
       var target = parseInt(raw, 10);
+      if (target < 20) return;               // أرقام صغيرة (زي 4) تظهر ثابتة من غير عدّ مضلل
       var start = null;
       function step(ts) {
         if (!start) start = ts;
