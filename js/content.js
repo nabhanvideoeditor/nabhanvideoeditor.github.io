@@ -79,12 +79,12 @@ const SITE = {
       en: "AVAILABLE FOR PROJECTS • VIDEO EDITING & MOTION"
     },
     title1: {
-      ar: "نحوّل اللقطات الخام إلى ",
-      en: "Turning Raw Footage Into "
+      ar: "لقطاتك حلوة… ",
+      en: "Your footage is already good… "
     },
     highlight: {
-      ar: "قصص بصرية تخطف الأنظار.",
-      en: "High-Retention Visual Stories."
+      ar: "ناقصها بس شوية دلع.",
+      en: "it just needs a little flair."
     },
     subtitle: {
       ar: "أنا محمد مصطفى (نبهان) — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
