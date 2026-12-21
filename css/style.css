@@ -1531,3 +1531,6 @@ html[lang="ar"] .footer-brand {
 html[lang="ar"] .hero-title { line-height: 1.5; }
 .hero-title .hl, .hero-title .hl-w { overflow: visible; padding-inline-end: .14em; margin-inline-end: -.14em; }
 .hero-wink { width: .95em; height: auto; border-radius: 0; object-fit: contain; vertical-align: -0.18em; margin-inline-start: .08em; box-shadow: none; filter: drop-shadow(0 6px 14px rgba(255,60,60,.35)); }
+
+.hero-last { white-space: nowrap; }
+.hero-wink { display: inline-block; width: .88em; }
