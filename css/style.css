@@ -1676,25 +1676,7 @@ bdi[dir="ltr"] { unicode-bidi: isolate; white-space: nowrap; }
   .section-title::after { transition:none; width:min(180px,60%); }
 }
 
-/* ===== v50: قسم الأسعار حسب بلد الزائر ===== */
-.currency-switch {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  margin-bottom: 28px;
-}
-.currency-switch-label { color: var(--muted); font-size: .92rem; font-weight: 700; margin-inline-end: 4px; }
-.cur-btn {
-  padding: 8px 16px; border-radius: 999px;
-  background: var(--surface); border: 1px solid var(--line); color: #C9C9D1;
-  font-size: .9rem; font-weight: 700; line-height: 1.4;
-  transition: border-color .25s ease, background .25s ease, color .25s ease;
-}
-.cur-btn:hover { border-color: var(--line-strong); color: var(--text); }
-.cur-btn.is-active {
-  background: var(--accent-soft); color: var(--text);
-  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
-}
-.cur-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
+/* ===== v52: قسم الأسعار حسب بلد الزائر بس (من غير مبدّل يدوي) ===== */
 .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; }
 .price-card {
   position: relative; display: flex; flex-direction: column;
@@ -1710,7 +1692,11 @@ bdi[dir="ltr"] { unicode-bidi: isolate; white-space: nowrap; }
   box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .price-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 4px; }
-.price-unit { color: var(--muted); font-size: .88rem; margin: 0 0 18px; }
+.price-unit { color: var(--muted); font-size: .88rem; margin: 0 0 10px; }
+.price-audience { color: #C9C9D1; font-size: .92rem; line-height: 1.8; margin: 0 0 18px; }
+.price-meta { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 4px; }
+.price-meta span { border:1px solid var(--line); border-radius:999px; padding:4px 10px; color:var(--muted); font-size:.78rem; font-weight:700; }
+.price-addons { margin-top:10px; }
 .price-line {
   display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px;
   margin: 0 0 4px; line-height: 1.2;
@@ -1733,10 +1719,9 @@ bdi[dir="ltr"] { unicode-bidi: isolate; white-space: nowrap; }
 .price-terms svg { color: var(--accent); flex-shrink: 0; width: 17px; height: 17px; margin-top: 6px; }
 
 /* نصوص الأسعار الصغيرة بـCairo زي باقي الواجهة، والعنوان الكبير بانوراما */
-html[lang="ar"] .price-title, html[lang="ar"] .price-unit,
+html[lang="ar"] .price-title, html[lang="ar"] .price-unit, html[lang="ar"] .price-audience, html[lang="ar"] .price-meta span,
 html[lang="ar"] .price-from, html[lang="ar"] .price-currency,
-html[lang="ar"] .price-feats li, html[lang="ar"] .price-terms,
-html[lang="ar"] .currency-switch-label, html[lang="ar"] .cur-btn {
+html[lang="ar"] .price-feats li, html[lang="ar"] .price-terms {
   font-family: "Cairo", "Panorama Naskh", sans-serif;
 }
 html[lang="ar"] .price-title { font-weight: 800; line-height: 1.55; }
@@ -1750,6 +1735,6 @@ html[lang="ar"] .price-feats li { font-size: .98rem; color: #C9C9D1; line-height
   .price-amount { font-size: 1.9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .price-card, .cur-btn { transition: none; }
+  .price-card { transition: none; }
   .price-card:hover { transform: none; }
 }
