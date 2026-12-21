@@ -79,6 +79,19 @@
   /* ------------------------- الحالة ------------------------- */
   var currentLang = S.meta.defaultLang || 'ar';
   var currentFilter = 'all';
+  /* منطقة التسعير الحالية — بتتحدد من اختيار يدوي محفوظ أو بلد الزائر (geo) */
+  var pricingRegion = 'INTL';
+  var pricingManual = false;
+  try {
+    var savedRegion = sessionStorage.getItem('nabhan-pricing-region');
+    if (savedRegion && S.pricing && S.pricing.regions[savedRegion]) {
+      pricingRegion = savedRegion;
+      pricingManual = true;
+    } else {
+      var cachedCountry = sessionStorage.getItem('nabhan-geo-country');
+      if (cachedCountry) pricingRegion = regionForCountry(cachedCountry);
+    }
+  } catch (e) {}
   var soundOn = S.meta.sound === true;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -164,6 +177,7 @@
     var navLinks = [
       { href: '#work', label: L(S.nav.work) },
       { href: '#services', label: L(S.nav.services) },
+      { href: '#pricing', label: L(S.nav.pricing) },
       { href: '#arsenal', label: L(S.nav.arsenal) },
       { href: '#about', label: L(S.nav.about) },
       { href: '#contact', label: L(S.nav.contact) }
@@ -472,6 +486,163 @@
       + '</section>';
   }
 
+
+  /* ------------------------- الأسعار حسب بلد الزائر ------------------------- */
+  /* تحويل كود البلد لمنطقة تسعير */
+  function regionForCountry(cc) {
+    cc = String(cc || '').toUpperCase();
+    if (cc === 'EG') return 'EG';
+    if (cc === 'SA') return 'SA';
+    if (cc === 'AE') return 'AE';
+    if (cc === 'KW' || cc === 'QA') return 'KWQA';
+    var eu = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','NO','CH','IS','LI'];
+    if (eu.indexOf(cc) !== -1) return 'EU';
+    var arab = ['JO','LB','SY','IQ','PS','YE','OM','BH','LY','TN','DZ','MA','MR','SD','SO','DJ','KM'];
+    if (arab.indexOf(cc) !== -1) return 'ARAB';
+    return 'INTL'; /* أمريكا وبريطانيا وأي بلد تاني */
+  }
+
+  /* العملة اليدوية -> منطقة التسعير بتاعتها */
+  var CURRENCY_REGION = { EGP: 'EG', SAR: 'SA', AED: 'AE', EUR: 'EU', USD: 'INTL' };
+
+  function pricingData() {
+    var regions = (S.pricing && S.pricing.regions) || {};
+    return regions[pricingRegion] || regions.INTL || { currency: 'USD', prices: [] };
+  }
+
+  function fmtPrice(n) {
+    return Number(n || 0).toLocaleString('en-US');
+  }
+
+  function pricingWaLink(pkg, price, currencyLabel) {
+    var name = L(pkg.title);
+    var text = currentLang === 'ar'
+      ? 'أهلًا محمد، عايز باقة «' + name + '» (يبدأ من ' + fmtPrice(price) + ' ' + currencyLabel + '). دي تفاصيل المشروع:'
+      : 'Hi Mohamed, I would like the "' + name + '" package (starting from ' + fmtPrice(price) + ' ' + currencyLabel + '). Here are the project details:';
+    return 'https://wa.me/' + S.contact.whatsapp_number + '?text=' + encodeURIComponent(text);
+  }
+
+  function renderPricing() {
+    if (!S.pricing) return '';
+    var P = S.pricing;
+    var data = pricingData();
+    var curLabel = L(P.currencies[data.currency]) || data.currency;
+
+    var switcher = Object.keys(CURRENCY_REGION).map(function (cur) {
+      var active = data.currency === cur && CURRENCY_REGION[cur] === pricingRegion;
+      return '<button type="button" class="cur-btn' + (active ? ' is-active' : '') + '" data-currency="' + cur + '" aria-pressed="' + (active ? 'true' : 'false') + '">'
+        + esc(L(P.currencies[cur]) || cur) + '</button>';
+    }).join('');
+
+    var cards = P.packages.map(function (pkg, i) {
+      var price = data.prices[i];
+      var feats = pkg.features.map(function (f) {
+        return '<li>' + icon('check') + '<span>' + bidi(L(f)) + '</span></li>';
+      }).join('');
+      return ''
+        + '<div class="price-card reveal' + (pkg.featured ? ' price-card--featured' : '') + '">'
+        +   (pkg.featured ? '<span class="svc-flag">' + esc(L(P.popular)) + '</span>' : '')
+        +   '<h3 class="price-title">' + esc(L(pkg.title)) + '</h3>'
+        +   '<p class="price-unit">' + esc(L(pkg.unit)) + '</p>'
+        +   '<p class="price-line"><span class="price-from">' + esc(L(P.from)) + '</span>'
+        +     '<span class="price-amount" data-price-idx="' + i + '">' + fmtPrice(price) + '</span>'
+        +     '<span class="price-currency" data-price-currency>' + esc(curLabel) + '</span></p>'
+        +   '<ul class="svc-feats price-feats">' + feats + '</ul>'
+        +   '<a class="btn ' + (pkg.featured ? 'btn-primary' : 'btn-whatsapp') + ' price-cta" data-price-cta="' + i + '" href="'
+        +     esc(pricingWaLink(pkg, price, curLabel)) + '" target="_blank" rel="noopener noreferrer">'
+        +     icon('whatsapp') + '<span>' + esc(L(P.cta)) + '</span></a>'
+        + '</div>';
+    }).join('');
+
+    return ''
+      + '<section class="section" id="pricing">'
+      +   '<div class="container">'
+      +     '<div class="section-head reveal">'
+      +       '<p class="eyebrow">' + esc(L(P.eyebrow)) + '</p>'
+      +       '<h2 class="section-title">' + esc(L(P.title)) + '</h2>'
+      +       '<p class="section-sub">' + esc(L(P.subtitle)) + '</p>'
+      +     '</div>'
+      +     '<div class="currency-switch reveal" role="group" aria-label="' + esc(L(P.switcher)) + '">'
+      +       '<span class="currency-switch-label">' + esc(L(P.switcher)) + '</span>' + switcher
+      +     '</div>'
+      +     '<div class="price-grid">' + cards + '</div>'
+      +     '<p class="price-terms reveal">' + icon('info') + '<span>' + bidi(L(P.terms)) + '</span></p>'
+      +   '</div>'
+      + '</section>';
+  }
+
+  /* تحديث الأسعار والروابط في مكانها من غير إعادة رندر الصفحة */
+  function updatePricingUI() {
+    if (!S.pricing) return;
+    var data = pricingData();
+    var curLabel = L(S.pricing.currencies[data.currency]) || data.currency;
+    $$('[data-price-idx]').forEach(function (el) {
+      el.textContent = fmtPrice(data.prices[Number(el.dataset.priceIdx)]);
+    });
+    $$('[data-price-currency]').forEach(function (el) { el.textContent = curLabel; });
+    $$('[data-price-cta]').forEach(function (el) {
+      var i = Number(el.dataset.priceCta);
+      el.href = pricingWaLink(S.pricing.packages[i], data.prices[i], curLabel);
+    });
+    $$('.cur-btn').forEach(function (btn) {
+      var active = CURRENCY_REGION[btn.dataset.currency] === pricingRegion;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function setPricingRegion(region, manual) {
+    if (!S.pricing || !S.pricing.regions[region]) return;
+    pricingRegion = region;
+    if (manual) {
+      pricingManual = true;
+      try { sessionStorage.setItem('nabhan-pricing-region', region); } catch (e) {}
+    }
+    updatePricingUI();
+  }
+
+  /* كشف بلد الزائر من الـIP — مهلة قصيرة وفولباك للدولار الافتراضي */
+  function detectGeoPricing() {
+    if (pricingManual || !S.pricing) return;
+    var cached = null;
+    try { cached = sessionStorage.getItem('nabhan-geo-country'); } catch (e) {}
+    if (cached) { setPricingRegion(regionForCountry(cached), false); return; }
+    if (!window.fetch) return;
+
+    var sources = [
+      { url: 'https://ipapi.co/json/', pick: function (d) { return d && d.country_code; } },
+      { url: 'https://ipwho.is/', pick: function (d) { return d && d.success !== false && d.country_code; } }
+    ];
+
+    (function trySource(i) {
+      if (i >= sources.length) return; /* فشل الكل: يفضل الافتراضي INTL بالدولار */
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
+      fetch(sources[i].url, ctrl ? { signal: ctrl.signal } : undefined)
+        .then(function (r) { if (!r.ok) throw new Error('geo'); return r.json(); })
+        .then(function (d) {
+          if (timer) clearTimeout(timer);
+          var cc = sources[i].pick(d);
+          if (!cc) throw new Error('geo');
+          try { sessionStorage.setItem('nabhan-geo-country', String(cc).toUpperCase()); } catch (e) {}
+          if (!pricingManual) setPricingRegion(regionForCountry(cc), false);
+        })
+        .catch(function () {
+          if (timer) clearTimeout(timer);
+          trySource(i + 1);
+        });
+    })(0);
+  }
+
+  function initPricing() {
+    $$('.cur-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setPricingRegion(CURRENCY_REGION[btn.dataset.currency], true);
+        sfx.click();
+      });
+    });
+    detectGeoPricing();
+  }
 
   /* أيقونات تطبيقات مرسومة SVG/CSS بشكل قريب من الأيقونات الحقيقية */
   function toolIcon(t) {
@@ -1246,6 +1417,7 @@
       + '<div class="film-strip" aria-hidden="true"></div>'
       + renderServices()
       + '<div class="film-strip" aria-hidden="true"></div>'
+      + renderPricing()
       + renderArsenal()
       + '<div class="edit-timeline-band">' + renderEditTimeline() + '</div>'
       + renderAbout()
@@ -1258,6 +1430,7 @@
     applyLang();
     renderPortfolio();
     bindFilters();
+    initPricing();
     bindContact();
     bindScroll();
     observeReveals();
@@ -1331,7 +1504,7 @@
   function initTilt() {
     if (reduceMotion) return;
     if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
-    $$('.work-card, .svc-card, .tool-card').forEach(function (card) {
+    $$('.work-card, .svc-card, .tool-card, .price-card').forEach(function (card) {
       if (card.dataset.tiltBound) return;
       card.dataset.tiltBound = '1';
       var strength = card.classList.contains('work-card') ? 1 : 0.45;

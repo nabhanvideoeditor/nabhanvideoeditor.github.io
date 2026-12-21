@@ -60,6 +60,7 @@ const SITE = {
   nav: {
     work:      { ar: "أعمالي",              en: "Work" },
     services:  { ar: "الخدمات",             en: "Services" },
+    pricing:   { ar: "الأسعار",             en: "Pricing" },
     arsenal:   { ar: "الأدوات وآلية العمل", en: "Workflow & Gear" },
     about:     { ar: "نبذة",                en: "About" },
     contact:   { ar: "تواصل معي",           en: "Contact" },
@@ -319,6 +320,95 @@ const SITE = {
           { ar: "تتبع حركة ثلاثي الأبعاد ودمج العناصر البصرية", en: "3D Camera & Planar Tracking Overlays" },
           { ar: "تحريك انسيابي فائق الدقة عبر Graph Editor",   en: "Smooth Graph-Editor Keyframe Curves" },
           { ar: "تسليم ملفات شفافة قابلة لإعادة الاستخدام",    en: "Alpha-Channel Reusable Asset Delivery" }
+        ]
+      }
+    ]
+  },
+
+  /* ------------------------------------------------------------------
+     الأسعار والباقات — العملة بتتحدد حسب بلد الزائر (geo) في main.js
+     الأسعار «يبدأ من» وترتيبها زي ترتيب packages بالظبط:
+     [ريلز أساسي، ريلز احترافي، إعلان منتج، باقة شهرية 12 ريلز]
+     ------------------------------------------------------------------ */
+  pricing: {
+    eyebrow:  { ar: "// الأسعار والباقات", en: "// PRICING" },
+    title:    { ar: "أسعار واضحة من أول رسالة", en: "Clear Pricing, No Surprises" },
+    subtitle: {
+      ar: "الأسعار بتظهر بعملة بلدك تلقائيًا، وتقدر تبدّلها بنفسك. كل باقة سعرها «يبدأ من» حسب صعوبة الشغل ومدة الخامات.",
+      en: "Prices show in your local currency automatically — or switch it yourself. Every package is a starting price, based on scope and raw footage."
+    },
+    from:     { ar: "يبدأ من", en: "Starting from" },
+    popular:  { ar: "الأكثر طلبًا", en: "MOST POPULAR" },
+    cta:      { ar: "اطلب عبر واتساب", en: "Order on WhatsApp" },
+    switcher: { ar: "العملة:", en: "Currency:" },
+    terms: {
+      ar: "جولتين تعديل مجانًا · 50% مقدم قبل بدء الشغل · السعر النهائي بيتأكد بعد مراجعة الخامات",
+      en: "Two free revision rounds · 50% deposit to start · Final price confirmed after reviewing your footage"
+    },
+    currencies: {
+      EGP: { ar: "جنيه", en: "EGP" },
+      SAR: { ar: "ريال", en: "SAR" },
+      AED: { ar: "درهم", en: "AED" },
+      USD: { ar: "دولار", en: "USD" },
+      EUR: { ar: "يورو", en: "EUR" }
+    },
+    /* مناطق التسعير: كل منطقة عملة + 4 أسعار بنفس ترتيب الباقات */
+    regions: {
+      EG:   { currency: "EGP", prices: [450, 750, 1500, 7500] },   // مصر
+      SA:   { currency: "SAR", prices: [200, 350, 700, 2400] },    // السعودية
+      AE:   { currency: "AED", prices: [200, 350, 700, 2400] },    // الإمارات
+      KWQA: { currency: "USD", prices: [60, 100, 200, 900] },      // الكويت وقطر
+      EU:   { currency: "EUR", prices: [40, 75, 150, 700] },       // أوروبا
+      ARAB: { currency: "USD", prices: [25, 45, 90, 400] },        // باقي الدول العربية
+      INTL: { currency: "USD", prices: [40, 75, 150, 700] }        // أمريكا وبريطانيا والافتراضي
+    },
+    packages: [
+      {
+        id: "basic",
+        featured: false,
+        title: { ar: "ريلز أساسي", en: "Basic Reel" },
+        unit:  { ar: "للفيديو حتى 60 ثانية", en: "per video, up to 60s" },
+        features: [
+          { ar: "قص سريع وإيقاع مضبوط", en: "Fast cuts & tight pacing" },
+          { ar: "ترجمة على الشاشة", en: "On-screen captions" },
+          { ar: "موسيقى وتلوين بسيط", en: "Music & clean color grade" },
+          { ar: "تسليم خلال 48 ساعة", en: "48-hour delivery" }
+        ]
+      },
+      {
+        id: "pro",
+        featured: true,
+        title: { ar: "ريلز احترافي", en: "Pro Reel" },
+        unit:  { ar: "للفيديو حتى 60 ثانية", en: "per video, up to 60s" },
+        features: [
+          { ar: "كل الأساسي + موشن وHUD", en: "Everything in Basic + motion & HUD" },
+          { ar: "تتبع حركة وتصميم صوت", en: "Motion tracking & sound design" },
+          { ar: "هوك قوي أول 3 ثواني", en: "Strong first-3-seconds hook" },
+          { ar: "تسليم خلال 48 ساعة", en: "48-hour delivery" }
+        ]
+      },
+      {
+        id: "ad",
+        featured: false,
+        title: { ar: "إعلان منتج", en: "Product Ad" },
+        unit:  { ar: "للفيديو حتى 45 ثانية", en: "per video, up to 45s" },
+        features: [
+          { ar: "للبراندات والعيادات والمحلات", en: "For brands, clinics & stores" },
+          { ar: "موشن وتلوين سينمائي", en: "Motion graphics & cinematic grade" },
+          { ar: "تصميم صوت كامل", en: "Full sound design" },
+          { ar: "تسليم خلال 3-4 أيام", en: "3–4 day delivery" }
+        ]
+      },
+      {
+        id: "monthly",
+        featured: false,
+        title: { ar: "باقة شهرية", en: "Monthly Pack" },
+        unit:  { ar: "12 ريلز احترافي شهريًا", en: "12 pro reels / month" },
+        features: [
+          { ar: "12 ريلز احترافي كل شهر", en: "12 pro reels every month" },
+          { ar: "أولوية في التسليم", en: "Priority delivery" },
+          { ar: "أسلوب بصري ثابت لبراندك", en: "Consistent visual style for your brand" },
+          { ar: "تواصل مباشر على واتساب", en: "Direct WhatsApp line" }
         ]
       }
     ]
