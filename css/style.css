@@ -1812,3 +1812,41 @@ html[lang="ar"] .form-note {
 .timecode, .timecode .tc-val, #modalTcVal {
   direction: ltr; unicode-bidi: isolate;
 }
+
+/* ===== v55: موعد التسليم — اختيارات سريعة + تاريخ محدد ===== */
+.deadline-field { gap: 10px; }
+.deadline-hint { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.7; }
+html[lang="ar"] .deadline-hint, html[lang="ar"] .deadline-chip,
+html[lang="ar"] .deadline-date-label, html[lang="ar"] .deadline-clear {
+  font-family: "Cairo", "Panorama Naskh", sans-serif; letter-spacing: 0; word-spacing: normal;
+}
+.deadline-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.deadline-chip {
+  padding: 10px 18px; border-radius: 999px;
+  background: var(--bg); border: 1px solid var(--line-strong);
+  color: var(--muted); font-weight: 700; font-size: .95rem; line-height: 1.5;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.deadline-chip:hover { color: var(--text); border-color: var(--accent); transform: translateY(-1px); }
+.deadline-chip.is-active {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+  box-shadow: 0 12px 26px -16px var(--accent);
+}
+.deadline-chip:focus-visible, .deadline-clear:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.deadline-date-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.deadline-date-label { font-size: .9rem; font-weight: 700; color: #C9C9D1; }
+.deadline-date { width: auto; flex: 1 1 200px; max-width: 320px; color-scheme: dark; }
+.deadline-clear {
+  padding: 8px 14px; border-radius: 999px;
+  background: transparent; border: 1px solid var(--line-strong);
+  color: var(--muted); font-weight: 700; font-size: .88rem; line-height: 1.5;
+  transition: color .2s ease, border-color .2s ease;
+}
+.deadline-clear:hover { color: var(--text); border-color: var(--accent); }
+.deadline-clear[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .deadline-chip { transition: none; }
+  .deadline-chip:hover { transform: none; }
+}
