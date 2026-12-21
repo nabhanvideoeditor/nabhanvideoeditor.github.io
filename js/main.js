@@ -255,7 +255,10 @@
         + '</div>';
     }).join('');
 
-    var title = words(L(S.hero.title1)) + ' ' + words(L(S.hero.highlight), 'hl-w');
+    var hlParts = String(L(S.hero.highlight)).split(/\s+/).filter(Boolean);
+    var hlLast = hlParts.pop();
+    var title = words(L(S.hero.title1)) + ' ' + words(hlParts.join(' '), 'hl-w')
+      + ' <span class="hero-last"><span class="w hl-w">' + esc(hlLast) + '</span><img class="hero-wink" src="assets/img/mohamed-wink.webp" alt="" aria-hidden="true" loading="eager"></span>';
     var heroShots = (S.work.projects || []).slice(0, 3).map(function (proj, i) {
       return '<a class="hero-shot hero-shot--' + (i + 1) + '" href="#work" aria-label="' + esc(L(proj.title)) + '">'
         + '<img src="' + esc(proj.thumb) + '" alt="" loading="eager" decoding="async">'
@@ -278,7 +281,7 @@
       +     '<div class="hero-top">'
       +       '<div class="pill reveal is-active"><span class="pill-dot"></span>' + esc(L(S.hero.badge)) + '</div>'
       +     '</div>'
-      +      '<h1 class="hero-title">' + title + ' <img class="hero-wink" src="assets/img/mohamed-wink.webp" alt="" aria-hidden="true" loading="eager"></h1>'
+      +      '<h1 class="hero-title">' + title + '</h1>'
       +     '<p class="hero-sub reveal is-active">' + esc(L(S.hero.subtitle)) + '</p>'
       +     '<div class="hero-cta reveal is-active">'
       +       (hasReel
