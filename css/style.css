@@ -1474,3 +1474,17 @@ html[lang="ar"] .footer-brand {
   letter-spacing: 0;
   word-spacing: normal;
 }
+
+
+/* تثبيت خط الشعار وإصلاح فوتر الشاشات الضيقة */
+html[lang="ar"] .brand-name,
+html[lang="ar"] .footer-brand {
+  font-family: "Panorama Naskh", "Zain", sans-serif !important;
+  letter-spacing: 0 !important;
+}
+@media (max-width: 640px) {
+  .footer-inner { align-items: center; gap: 14px; }
+  .footer-brand { justify-content: center; row-gap: 6px; column-gap: 8px; text-align: center; }
+  .footer-copy, .footer-legal { display: inline-block; margin-inline-start: 0; padding-block: 4px; }
+  .footer-sep { display: none; }
+}
