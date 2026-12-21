@@ -1555,3 +1555,10 @@ html[lang="ar"] .svc-desc, html[lang="ar"] .tool-desc, html[lang="ar"] .about-p 
 .hero-title .hl-w {
   filter: drop-shadow(0 2px 0 rgba(90,0,0,.65)) drop-shadow(0 6px 14px rgba(255,45,45,.28));
 }
+
+/* عمق 3D خفيف لكل عناوين بانوراما */
+html[lang="ar"] .section-title, html[lang="ar"] .svc-title, html[lang="ar"] .work-title,
+html[lang="ar"] .tool-name, html[lang="ar"] .brand-name, html[lang="ar"] .footer-brand,
+html[lang="ar"] .modal-title {
+  text-shadow: 0 1px 0 rgba(255,255,255,.12), 0 2px 0 rgba(0,0,0,.5), 0 4px 0 rgba(0,0,0,.32), 0 9px 22px rgba(0,0,0,.5);
+}
