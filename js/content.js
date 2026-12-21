@@ -335,7 +335,7 @@ const SITE = {
     eyebrow: { ar: "// ترسانة البرامج والأدوات", en: "// POST-PRODUCTION STACK" },
     title:   { ar: "أدوات صناعة المحتوى", en: "The Editing Arsenal" },
     subtitle: {
-      ar: "بيئة عمل احترافية مصممة للسرعة، دقة التحريك، وجودة الألوان والصوت السينمائي.",
+      ar: "منظومة عمل احترافية مصممة للسرعة، دقة التحريك، وجودة الألوان والصوت السينمائي.",
       en: "Industry-standard pipeline optimized for speed, precision keyframes, and cinema-grade color & audio."
     },
     items: [
