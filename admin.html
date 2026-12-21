@@ -166,7 +166,8 @@
   /* ------------------------- عناصر جاهزة ------------------------- */
   var CATEGORIES = [
     ['reels', 'ريلز / فيديو قصير'],
-    ['motion', 'موشن جرافيك / HUD']
+    ['motion', 'موشن جرافيك / HUD'],
+    ['commercial', 'إعلانات تجارية / منتجات']
   ];
   var RATIOS = [['16:9', '16:9 أفقي'], ['9:16', '9:16 عمودي']];
   var SVC_ICONS = [['bolt', 'برق (ريلز)'], ['film', 'فيلم (يوتيوب)'], ['bezier', 'منحنى (موشن)']];
@@ -322,6 +323,10 @@
       + '<div class="bi">'
       +   '<label class="fld"><span>فلتر "موشن" (عربي)</span><input type="text" data-path="work.filters.motion.ar" value="' + esc(f.motion.ar) + '"></label>'
       +   '<label class="fld"><span>فلتر "موشن" (English)</span><input type="text" data-path="work.filters.motion.en" value="' + esc(f.motion.en) + '"></label>'
+      + '</div>'
+      + '<div class="bi">'
+      +   '<label class="fld"><span>فلتر "تجاري" (عربي)</span><input type="text" data-path="work.filters.commercial.ar" value="' + esc(f.commercial.ar) + '"></label>'
+      +   '<label class="fld"><span>فلتر "تجاري" (English)</span><input type="text" data-path="work.filters.commercial.en" value="' + esc(f.commercial.en) + '"></label>'
       + '</div>';
 
     return card('05', 'قسم الأعمال', 'نصوص القسم والفلاتر.', note);
@@ -329,6 +334,7 @@
 
   function projectItem(p, i) {
     var tools = (p.tools || []).join(', ');
+    var categories = (p.categories || [p.category]).join(', ');
     return '<div class="item"><div class="item-head"><b>مشروع ' + (i + 1) + '</b>'
       + '<div class="item-tools">'
       +   '<button class="btn btn-xs" data-act="up" data-list="work.projects" data-idx="' + i + '" type="button">أعلى</button>'
@@ -345,6 +351,7 @@
       + '<div class="grid2">'
       +   '<label class="fld"><span>عدد المشاهدات / نوع المشروع</span><input type="text" data-path="work.projects.' + i + '.views" value="' + esc(p.views) + '" placeholder="1.2M Views"></label>'
       +   '<label class="fld"><span>البرامج (افصل بفاصلة)</span><input type="text" data-path="work.projects.' + i + '.tools" value="' + esc(tools) + '" data-parse="tags"></label>'
+      +   '<label class="fld"><span>الفلاتر (reels, motion, commercial)</span><input type="text" data-path="work.projects.' + i + '.categories" value="' + esc(categories) + '" data-parse="tags"></label>'
       + '</div>'
 
       + '<div class="grid2">'
@@ -501,6 +508,9 @@
       + bi('تسمية حقل التواصل (عربي)', 'Contact label (English)', 'contact.form.email_label')
       + bi('تسمية نوع المشروع (عربي)', 'Type label (English)', 'contact.form.type_label')
       + bi('تسمية رابط المرجع (عربي)', 'Reference label (English)', 'contact.form.ref_label')
+      + bi('تسمية الميزانية (عربي)', 'Budget label (English)', 'contact.form.budget_label')
+      + bi('مثال الميزانية (عربي)', 'Budget placeholder (English)', 'contact.form.budget_placeholder')
+      + bi('تسمية موعد التسليم (عربي)', 'Deadline label (English)', 'contact.form.deadline_label')
       + bi('تسمية تفاصيل المشروع (عربي)', 'Brief label (English)', 'contact.form.msg_label')
       + bi('نص زر الإرسال (عربي)', 'Submit label (English)', 'contact.form.submit')
       + bi('عنوان النجاح (عربي)', 'Success title (English)', 'contact.form.ok_title')
@@ -543,7 +553,7 @@
     'hero.stats': function () { return { value: '0', suffix: '+', ar: '', en: '' }; },
     'work.projects': function (i) {
       return {
-        id: 'proj-' + (i + 1), category: 'reels', aspectRatio: '9:16', views: '', tools: ['After Effects'],
+        id: 'proj-' + (i + 1), category: 'reels', categories: ['reels'], aspectRatio: '9:16', views: '', tools: ['After Effects'],
         thumb: 'assets/img/thumb-reel-1.svg', videoUrl: '', isEmbed: false,
         title: { ar: '', en: '' }, tag: { ar: '', en: '' },
         challenge: { ar: '', en: '' }, technique: { ar: '', en: '' }, result: { ar: '', en: '' }
