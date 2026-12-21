@@ -1521,3 +1521,7 @@ html[lang="ar"] .footer-brand {
 
 .tool-logo--img { background: transparent; border-color: rgba(255,255,255,.16); }
 .tool-logo--img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.hero-wink { width: 1.18em; height: 1.18em; border-radius: 50%; object-fit: cover; vertical-align: -0.28em; margin-inline-start: .12em; box-shadow: 0 10px 28px -10px rgba(255,60,60,.55), 0 0 0 2px rgba(255,255,255,.14); animation: winkFloat 3.6s ease-in-out infinite; }
+@keyframes winkFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-.08em) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-wink { animation: none !important; } }
