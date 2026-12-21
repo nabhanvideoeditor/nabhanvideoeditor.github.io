@@ -1445,3 +1445,72 @@ html[lang="ar"] .footer-brand {
   .footer-copy, .footer-legal { display: inline-block; margin-inline-start: 0; padding-block: 4px; }
   .footer-sep { display: none; }
 }
+
+/* -------------------- أيقونات تطبيقات حقيقية الشكل + تأثيرات راقية (v30) -------------------- */
+.tool-card { position: relative; overflow: hidden; transform-style: preserve-3d; will-change: transform; }
+.tool-logo {
+  position: relative; width: 64px; height: 64px; min-width: 64px; padding: 0;
+  border-radius: 16px; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 18px 34px -16px var(--tool-glow, rgba(0,0,0,.8)), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -14px 24px rgba(0,0,0,.28);
+  transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;
+}
+.tool-logo::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.28), transparent 38%, transparent 72%, rgba(255,255,255,.08));
+}
+.tool-logo svg { width: 42px; height: 42px; position: relative; z-index: 1; filter: drop-shadow(0 3px 7px rgba(0,0,0,.45)); }
+.tool-logo span { position: relative; z-index: 1; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.55rem; letter-spacing: -.04em; }
+.tool-logo--ae { --tool-glow: rgba(153,153,255,.75); background: linear-gradient(145deg, #00005b, #000033 72%); color: #9999ff; }
+.tool-logo--pr { --tool-glow: rgba(234,119,255,.7); background: linear-gradient(145deg, #2a004d, #12001f 74%); color: #ea77ff; }
+.tool-logo--capcut { --tool-glow: rgba(255,255,255,.38); background: linear-gradient(145deg, #232323, #000 74%); }
+.tool-logo--davinci { --tool-glow: rgba(56,189,248,.55); background: radial-gradient(circle at 50% 42%, #2b2f36, #0b0d10 72%); }
+.tool-logo--sfx { --tool-glow: rgba(251,191,36,.55); background: linear-gradient(145deg, #2b1d05, #100a02 74%); }
+.tool-card:hover .tool-logo { transform: translateY(-4px) rotate(-2deg) scale(1.05); }
+
+/* توهج يتبع المؤشر على الكروت */
+.work-card, .svc-card, .tool-card { --mx: 50%; --my: 50%; }
+.svc-card, .tool-card { position: relative; }
+.work-card::before, .svc-card::before, .tool-card::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 15%, transparent), transparent 46%);
+  transition: opacity .35s ease;
+}
+.work-card:hover::before, .svc-card:hover::before, .tool-card:hover::before { opacity: 1; }
+.svc-card > *, .tool-card > * { position: relative; z-index: 1; }
+
+/* شريط تقدم كرأس تشغيل في التايملاين */
+.scroll-progress {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent), #ff7a59);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.scroll-progress::after {
+  content: ""; position: absolute; top: 50%; inset-inline-end: -5px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--accent);
+  transform: translateY(-50%);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+/* لمعة هادئة تحت عناوين الأقسام وعمق إضافي للهيرو */
+.section-head .eyebrow { position: relative; }
+.section-head .eyebrow::after {
+  content: ""; position: absolute; inset-inline-start: 0; bottom: -7px;
+  width: 44px; height: 2px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.hero-visual::before {
+  content: ""; position: absolute; inset: 7% 9%; border-radius: 50%;
+  border: 1px dashed rgba(255,255,255,.13);
+  background: radial-gradient(circle, transparent 58%, rgba(255,255,255,.025) 59%, transparent 72%);
+  animation: heroRing 26s linear infinite; pointer-events: none;
+}
+@keyframes heroRing { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual::before { animation: none !important; }
+  .tool-logo, .work-card::before, .svc-card::before, .tool-card::before { transition: none !important; }
+  .tool-card:hover .tool-logo { transform: none; }
+}
