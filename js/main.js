@@ -305,14 +305,11 @@
       +      '<h1 class="hero-title">' + title + '</h1>'
       +     '<p class="hero-sub reveal is-active">' + bidi(L(S.hero.subtitle)) + '</p>'
       +     '<div class="hero-cta reveal is-active">'
-      +       (hasReel
-                ? '<button class="btn btn-primary" id="showreelBtn" type="button">'
-                    + '<span class="play-badge">' + icon('play') + '</span>' + esc(L(S.hero.btn_reel))
-                  + '</button>'
-                : '')
-      +       '<a class="btn ' + (hasReel ? 'btn-ghost' : 'btn-primary') + '" href="#work">' + esc(L(S.hero.btn_work)) + ' ' + icon('arrowDown') + '</a>'
-      +       '<a class="btn btn-whatsapp" href="https://wa.me/' + esc(S.contact.whatsapp_number) + '?text=' + encodeURIComponent(currentLang === 'ar' ? 'أهلًا محمد، عايز أبدأ مشروع مونتاج. دي تفاصيله:' : 'Hi Mohamed, I would like to start a video editing project. Here are the details:') + '" target="_blank" rel="noopener noreferrer">' + icon('whatsapp') + '<span>' + (currentLang === 'ar' ? 'كلمني واتساب' : 'Chat on WhatsApp') + '</span></a>'
+      +       '<a class="btn btn-whatsapp btn-hero-primary" href="https://wa.me/' + esc(S.contact.whatsapp_number) + '?text=' + encodeURIComponent(currentLang === 'ar' ? 'أهلًا محمد، عايز أبدأ مشروع مونتاج. دي تفاصيله:' : 'Hi Mohamed, I would like to start a video editing project. Here are the details:') + '" target="_blank" rel="noopener noreferrer">' + icon('whatsapp') + '<span>' + (currentLang === 'ar' ? 'ابدأ مشروعك على واتساب' : 'Start your project on WhatsApp') + '</span></a>'
+      +       '<a class="btn btn-ghost" href="#work">' + esc(L(S.hero.btn_work)) + ' ' + icon('arrowDown') + '</a>'
+      +       (hasReel ? '<button class="btn btn-ghost" id="showreelBtn" type="button"><span class="play-badge">' + icon('play') + '</span>' + esc(L(S.hero.btn_reel)) + '</button>' : '')
       +     '</div>'
+      +     '<p class="hero-anchor reveal is-active">' + esc(L(S.hero.anchor)) + ' <strong data-hero-price>' + (pricingResolved ? fmtPrice(pricingData().prices[1]) + ' ' + esc(L(S.pricing.currencies[pricingData().currency])) : '···') + '</strong> · ' + esc(L(S.hero.anchor_delivery)) + '</p>'
       +     '<div class="hero-audio reveal is-active">'
       +       '<div class="waveform">' + waveformBars(26) + '</div>'
       +       '<span class="wave-label">' + (currentLang === 'ar' ? 'هندسة صوتية · SFX' : 'SOUND DESIGN · SFX') + '</span>'
@@ -535,6 +532,7 @@
         +   '<p class="price-line"><span class="price-from">' + esc(L(P.from)) + '</span>'
         +     '<span class="price-amount' + (pricingResolved ? '' : ' price-amount--pending') + '" data-price-idx="' + i + '" aria-label="' + (pricingResolved ? fmtPrice(price) : (currentLang === 'ar' ? 'جاري تحديد العملة' : 'Detecting currency')) + '">' + (pricingResolved ? fmtPrice(price) : '···') + '</span>'
         +     '<span class="price-currency" data-price-currency>' + (pricingResolved ? esc(curLabel) : '') + '</span></p>'
+        +   (pkg.id === 'monthly' ? '<p class="price-monthly-note" data-monthly-note></p>' : '')
         +   '<ul class="svc-feats price-feats">' + feats + '</ul>'
         +   (pkg.meta ? '<p class="price-meta">' + pkg.meta.map(function(m){return '<span>'+bidi(L(m))+'</span>';}).join('') + '</p>' : '')
         +   '<a class="btn ' + (pkg.featured ? 'btn-primary' : 'btn-whatsapp') + ' price-cta" data-price-cta="' + i + '" href="'
@@ -552,6 +550,7 @@
       +       '<p class="section-sub">' + esc(L(P.subtitle)) + '</p>'
       +     '</div>'
       +     '<div class="price-grid">' + cards + '</div>'
+      +     (P.raises ? '<div class="price-raises reveal"><h3>' + esc(L(P.raises_title)) + '</h3><ul>' + P.raises.map(function(r){return '<li>'+icon('check')+'<span>'+bidi(L(r))+'</span></li>';}).join('') + '</ul></div>' : '')
       +     '<p class="price-terms reveal">' + icon('info') + '<span>' + bidi(L(P.terms)) + '</span></p>'
       +     (P.addons ? '<p class="price-terms price-addons reveal">' + icon('info') + '<span>' + bidi(L(P.addons)) + '</span></p>' : '')
       +   '</div>'
@@ -573,6 +572,12 @@
     $$('[data-price-cta]').forEach(function (el) {
       var i = Number(el.dataset.priceCta);
       el.href = pricingWaLink(S.pricing.packages[i], data.prices[i], curLabel);
+    });
+    $$('[data-hero-price]').forEach(function (el) { el.textContent = fmtPrice(data.prices[1]) + ' ' + curLabel; });
+    $$('[data-monthly-note]').forEach(function (el) {
+      var per = Math.round(data.prices[3] / 12);
+      var save = Math.round((1 - per / data.prices[1]) * 100);
+      el.textContent = L(S.pricing.monthly_note).replace('{per}', fmtPrice(per)).replace('{currency}', curLabel).replace('{pro}', fmtPrice(data.prices[1])).replace('{save}', save);
     });
   }
 
@@ -1331,6 +1336,10 @@
           var match = opts.filter(function (o) { return o.value === activeChip.getAttribute('data-deadline'); })[0];
           deadline = match ? L(match) : activeChip.textContent.trim();
         }
+        var goal = $('#fGoal') ? $('#fGoal').value.trim() : '';
+        var clips = $('#fClips') ? $('#fClips').value.trim() : '';
+        var caption = $('#fCaption') ? $('#fCaption').value : '';
+        var ratio = $('#fRatio') ? $('#fRatio').value : '';
         var msg = $('#fMsg').value.trim();
 
         var text = (currentLang === 'ar' ? 'مشروع جديد من الموقع\n' : 'New project from the website\n')
@@ -1339,6 +1348,10 @@
           + (currentLang === 'ar' ? 'النوع: ' : 'Type: ') + type + '\n'
           + (ref ? ((currentLang === 'ar' ? 'رابط: ' : 'Link: ') + ref + '\n') : '')
           + (budget ? ((currentLang === 'ar' ? 'الميزانية التقريبية: ' : 'Approximate budget: ') + budget + '\n') : '')
+          + (goal ? ((currentLang === 'ar' ? 'الهدف والمنصة: ' : 'Goal & platform: ') + goal + '\n') : '')
+          + (clips ? ((currentLang === 'ar' ? 'الكليبات والخامات: ' : 'Clips & raw length: ') + clips + '\n') : '')
+          + (caption ? ((currentLang === 'ar' ? 'لغة الكابشن: ' : 'Caption language: ') + caption + '\n') : '')
+          + (ratio ? ((currentLang === 'ar' ? 'المقاس: ' : 'Aspect ratio: ') + ratio + '\n') : '')
           + (deadline ? ((currentLang === 'ar' ? 'موعد التسليم المطلوب: ' : 'Requested deadline: ') + deadline + '\n') : '')
           + (currentLang === 'ar' ? 'التفاصيل: ' : 'Brief: ') + msg;
 
@@ -1361,6 +1374,13 @@
       });
     }
 
+    $$('[data-package]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var sel = $('#fType');
+        if (sel) { var want = a.getAttribute('data-package');
+          Array.prototype.forEach.call(sel.options, function (o) { if (o.text === want) sel.value = o.value; }); }
+      });
+    });
     $$('[data-type]').forEach(function (a) {
       a.addEventListener('click', function () {
         var sel = $('#fType');

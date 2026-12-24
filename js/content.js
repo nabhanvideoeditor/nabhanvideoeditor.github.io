@@ -89,11 +89,13 @@ const SITE = {
       en: "I’m Mohamad Mostafa (Nabhan) — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
     },
     btn_reel: { ar: "شاهد الشوريل", en: "Watch Showreel" },
-    btn_work: { ar: "استكشف الأعمال المختارة", en: "Explore Selected Cuts" },
+    btn_work: { ar: "شوف الأعمال", en: "See the work" },
+    anchor: { ar: "ريلز احترافي يبدأ من", en: "Pro Reel starting from" },
+    anchor_delivery: { ar: "تسليم خلال 48 ساعة من اكتمال الخامات · جولتا تعديل", en: "48-hour delivery from complete footage · 2 revision rounds" },
 
     // حقائق بسيطة عن الشغل — أرقام حقيقية بس، من غير مبالغة
     stats: [
-      { value: "4",       suffix: "", en: "Selected projects in the archive", ar: "مشاريع مختارة في الأرشيف" },
+      { value: "48h",     suffix: "", en: "Reel delivery from complete footage", ar: "تسليم الريلز من اكتمال الخامات" },
       { value: "9:16",    suffix: "", en: "Vertical-first reels & shorts",     ar: "فيديوهات عمودية للريلز والشورتس" },
       { value: "AE · PR", suffix: "", en: "Premiere · After Effects · CapCut · DaVinci", ar: "أدوات الشغل: Premiere · After Effects · CapCut · DaVinci" }
     ]
@@ -349,6 +351,14 @@ const SITE = {
       ar: "إضافات اختيارية: تسليم مستعجل +50% · جولة تعديل إضافية بسعر يُتفق عليه قبل التنفيذ · ملفات المشروع المفتوحة +50% · مقاس إضافي أو لغة ترجمة إضافية بسعر منفصل",
       en: "Optional add-ons: rush delivery +50% · extra revision round quoted before work · open project/source files +50% · extra format or caption language quoted separately"
     },
+    raises_title: { ar: "إيه اللي ممكن يرفع السعر؟", en: "What can raise the price?" },
+    raises: [
+      { ar: "خامات أطول من الحد المكتوب في الباقة أو عدد كليبات كبير محتاج فرز طويل", en: "Raw footage beyond the package limit or many clips needing long sorting" },
+      { ar: "موشن/HUD معقد أو تتبع حركة صعب أو إعادة بناء مشهد كامل", en: "Complex motion/HUD, difficult tracking, or rebuilding a full scene" },
+      { ar: "مقاسات أو لغات كابشن إضافية، أو تسليم مستعجل", en: "Extra formats or caption languages, or rush delivery" }
+    ],
+    monthly_note: { ar: "يعني {per} {currency} للريلز الواحد بدل {pro} — توفير {save}%", en: "That is {per} {currency} per reel instead of {pro} — save {save}%" },
+    form_link: { ar: "أو املأ نموذج المشروع", en: "Or fill the project form" },
     currencies: {
       EGP: { ar: "جنيه", en: "EGP" },
       SAR: { ar: "ريال", en: "SAR" },
@@ -572,6 +582,21 @@ const SITE = {
       ],
       deadline_date_label: { ar: "أو تاريخ محدد (اختياري)", en: "Or a specific date (optional)" },
       deadline_clear: { ar: "مسح الاختيار", en: "Clear" },
+      package_label: { ar: "الباقة المطلوبة", en: "Package" },
+      goal_label: { ar: "هدف الفيديو والمنصة", en: "Goal & platform" },
+      goal_placeholder: { ar: "مثال: مبيعات على إنستجرام / متابعين على تيك توك", en: "e.g. sales on Instagram / followers on TikTok" },
+      clips_label: { ar: "عدد الكليبات ومدة الخامات تقريبًا", en: "Clip count & raw length" },
+      clips_placeholder: { ar: "مثال: 10 كليبات، 20 دقيقة إجمالًا", en: "e.g. 10 clips, 20 minutes total" },
+      caption_label: { ar: "لغة الكابشن", en: "Caption language" },
+      caption_options: [
+        { ar: "عربي", en: "Arabic" }, { ar: "إنجليزي", en: "English" },
+        { ar: "عربي + إنجليزي", en: "Arabic + English" }, { ar: "من غير كابشن", en: "No captions" }
+      ],
+      ratio_label: { ar: "المقاس المطلوب", en: "Aspect ratio" },
+      ratio_options: [
+        { ar: "عمودي 9:16", en: "Vertical 9:16" }, { ar: "مربع 1:1", en: "Square 1:1" },
+        { ar: "أفقي 16:9", en: "Horizontal 16:9" }, { ar: "أكثر من مقاس", en: "Multiple formats" }
+      ],
       msg_label:   { ar: "تفاصيل المشروع *", en: "Project Brief *" },
       submit:      { ar: "إرسال عبر واتساب", en: "Send via WhatsApp" },
       submit_note: { ar: "بالضغط على إرسال هيفتح واتساب برسالة جاهزة — راجعها واضغط إرسال هناك.", en: "Submitting opens WhatsApp with a ready-made message — review it and press send there." },
@@ -581,9 +606,11 @@ const SITE = {
       reset:       { ar: "إرسال مشروع آخر", en: "Send Another Brief" },
       // الاختيارات اللي هتظهر في قائمة "نوع المشروع"
       types: [
-        { ar: "فيديو قصير / ريلز", en: "Short-Form Reels" },
+        { ar: "ريلز أساسي", en: "Basic Reel" },
+        { ar: "ريلز احترافي", en: "Pro Reel" },
+        { ar: "إعلان منتج", en: "Product Ad" },
+        { ar: "باقة شهرية", en: "Monthly Pack" },
         { ar: "يوتيوب / فيديو طويل", en: "YouTube / Long-Form" },
-        { ar: "موشن جرافيك / إعلان", en: "Motion Graphics / Commercial" },
         { ar: "مشروع آخر",         en: "Other" }
       ]
     }
