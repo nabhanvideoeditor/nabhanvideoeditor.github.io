@@ -27,7 +27,7 @@ const SITE = {
     real_name: "Mohamad Mostafa",      // الاسم الحقيقي — بيظهر كسطر صغير جنب اسم البراند
     title: { ar: "نبهان | فيديو إيديتور", en: "Nabhan | Video Editor" },
     description: {
-      ar: "نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، جرافيك HUD، وهندسة صوتية احترافية.",
+      ar: "نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، جرافيك HUD ، وهندسة صوتية احترافية.",
       en: "Nabhan — Video Editor & Motion Designer crafting fast-paced short-form reels, custom HUD overlays, and precision sound design."
     },
     defaultLang: "ar",                 // اللغة الافتراضية عند أول زيارة: "ar" أو "en"
@@ -61,10 +61,10 @@ const SITE = {
     work:      { ar: "أعمالي",              en: "Work" },
     services:  { ar: "الخدمات",             en: "Services" },
     pricing:   { ar: "الأسعار",             en: "Pricing" },
-    arsenal:   { ar: "الأدوات وآلية العمل", en: "Workflow & Gear" },
+    arsenal:   { ar: "الأدوات", en: "Gear" },
     about:     { ar: "نبذة",                en: "About" },
-    faq:       { ar: "أسئلة شائعة",          en: "FAQ" },
-    contact:   { ar: "تواصل معي",           en: "Contact" },
+    faq:       { ar: "الأسئلة",          en: "FAQ" },
+    contact:   { ar: "تواصل",           en: "Contact" },
     cta:       { ar: "احجز مشروعك",         en: "Book an Edit" }
   },
 
@@ -85,7 +85,7 @@ const SITE = {
       en: "it just needs a little flair."
     },
     subtitle: {
-      ar: "أنا محمد مصطفى (نبهان) — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
+      ar: "أنا محمد مصطفى (نبهان) — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD ، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
       en: "I’m Mohamad Mostafa (Nabhan) — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
     },
     btn_reel: { ar: "شاهد الشوريل", en: "Watch Showreel" },
@@ -199,7 +199,7 @@ const SITE = {
         short: { ar: "عرض منتج — Phoenix Sport", en: "Phoenix Sport Product Cut" },
         challenge: {
           ar: "تقديم الطقم الرياضي في فيديو عمودي قصير يبرز المنتج بسرعة ويناسب النشر على منصات التواصل.",
-          en: "Present the tracksuit in a short vertical cut that puts the product front and centre for social platforms."
+          en: "Present the tracksuit in a short vertical cut that puts the product front and center for social platforms."
         },
         technique: {
           ar: "قصّ إيقاعي سريع ولقطات مركزة على تفاصيل المنتج، مع الحفاظ على هوية رياضية واضحة طوال الفيديو.",
@@ -238,16 +238,16 @@ const SITE = {
       {
         id: "work-fashion",
         category: "motion",
-        categories: ["motion"],
+        categories: ["motion", "reels"],
         aspectRatio: "9:16",
         views: "31 sec",
         tools: ["Premiere Pro", "After Effects"],
         thumb: "assets/img/work-fashion.jpg",
         videoUrl: "assets/videos/montage-fashion.mp4",
         isEmbed: false,
-        title: { ar: "براند ملابس — خلف الكواليس", en: "Fashion Brand — Behind The Scenes" },
-        tag: { ar: "براند / أزياء", en: "Brand / Fashion" },
-        short: { ar: "خلف الكواليس", en: "Behind The Scenes" },
+        title: { ar: "براند ملابس — خلف الكواليس", en: "Fashion Brand — Behind the Scenes" },
+        tag: { ar: "موشن · HUD / براند أزياء", en: "Motion · HUD / Fashion Brand" },
+        short: { ar: "خلف الكواليس", en: "Behind the Scenes" },
         challenge: {
           ar: "تحويل لقطات خلف الكواليس إلى محتوى يحمل هوية البراند ويشدّ المتابع في أول ثواني.",
           en: "Turn raw behind-the-scenes footage into content that carries the brand’s identity and holds attention from the first seconds."
@@ -316,7 +316,7 @@ const SITE = {
         popular: false,
         title: { ar: "الموشن جرافيك وواجهات HUD", en: "Motion Graphics & HUDs" },
         desc: {
-          ar: "تصميم وتحريك واجهات UI/HUD، تتبع الحركة (Motion Tracking)، إظهار الشعارات، وفيديوهات إطلاق المنتجات والتطبيقات.",
+          ar: "تصميم وتحريك واجهات UI/HUD ، تتبع الحركة (Motion Tracking)، إظهار الشعارات، وفيديوهات إطلاق المنتجات والتطبيقات.",
           en: "Bespoke UI/HUD animations, planar motion tracking, 3D object callouts, logo reveals, and commercial SaaS product promo sequences."
         },
         features: [
@@ -406,7 +406,7 @@ const SITE = {
         features: [
           { ar: "كل الأساسي + بناء احتفاظ بالمشاهد لحد آخر ثانية", en: "Everything in Basic + retention-first structure" },
           { ar: "كابشن حركي بهوية بصرية ثابتة لبراندك", en: "Kinetic captions in your brand style" },
-          { ar: "موشن جرافيك وHUD يشرح الفكرة بصريًا", en: "Motion graphics & HUD that visualize the idea" },
+          { ar: "موشن جرافيك و HUD يشرح الفكرة بصريًا", en: "Motion graphics & HUD that visualize the idea" },
           { ar: "تتبع حركة ودمج عناصر ولقطات داعمة B-Roll", en: "Motion tracking, overlays & supporting B-roll" },
           { ar: "تصميم صوت ومؤثرات على كل قصّة مهمة", en: "Sound design & SFX on every key cut" },
           { ar: "تلوين سينمائي وصورة غلاف مصممة للضغط عليها", en: "Cinematic grade & click-worthy cover frame" }
@@ -444,7 +444,7 @@ const SITE = {
         unit:  { ar: "12 ريلز احترافي شهريًا", en: "12 pro reels / month" },
         audience: { ar: "للي بينشر باستمرار وعايز مونتير ثابت فاهم صوته وشكله من غير شرح كل مرة.", en: "For consistent publishers who want one editor who knows their voice and look." },
         features: [
-          { ar: "12 ريلز احترافي بكل مميزات باقة Pro", en: "12 pro reels with everything in the Pro package" },
+          { ar: "12 ريلز احترافي بكل مميزات باقة ريلز احترافي", en: "12 pro reels with everything in the Pro Reel package" },
           { ar: "أسلوب بصري وكابشن ثابت يميز حسابك", en: "Locked visual & caption style for your account" },
           { ar: "صور غلاف لكل فيديو جاهزة للنشر", en: "Cover frame for every video" },
           { ar: "أولوية في قائمة الشغل وتسليم منظم", en: "Priority queue & organized delivery" },
@@ -472,7 +472,7 @@ const SITE = {
     },
     items: [
       { abbr: "Ae", name: "Adobe After Effects", badge: "PRIMARY", color: "#9999FF",
-        desc: { ar: "تحريك احترافي عبر Graph Editor، تتبع كاميرا 3D، جرافيك HUD، وأنظمة النصوص الحركية.",
+        desc: { ar: "تحريك احترافي عبر Graph Editor ، تتبع كاميرا 3D، جرافيك HUD ، وأنظمة النصوص الحركية.",
                 en: "Custom Graph Editor curves, 3D camera tracking, HUD/AR callouts, and kinetic motion systems." } },
       { abbr: "Pr", name: "Adobe Premiere Pro", badge: "", color: "#EA77FF",
         desc: { ar: "مونتاج متعدد الكاميرات، قص إيقاعي سريع، وإدارة المشاريع الضخمة بسلاسة تامة.",
@@ -503,11 +503,11 @@ const SITE = {
         desc: { ar: "بناء القصة، حذف الفراغات، وضبط خطاف البداية والإيقاع العام للفيديو.",
                 en: "Structuring the story arc, trimming dead air, and locking the hook & narrative rhythm." } },
       { num: "03", title: { ar: "الموشن جرافيك والصوت", en: "Motion Graphics & SFX" },
-        desc: { ar: "إضافة تحريكات After Effects، جرافيك HUD، لقطات B-Roll، والمؤثرات الصوتية.",
+        desc: { ar: "إضافة تحريكات After Effects، جرافيك HUD ، لقطات B-Roll ، والمؤثرات الصوتية.",
                 en: "Injecting custom After Effects animations, HUD overlays, B-roll, and immersive sound design." } },
       { num: "04", title: { ar: "التلوين والتسليم النهائي", en: "Final Polish & Delivery" },
-        desc: { ar: "التلوين السينمائي، تنفيذ التعديلات بدقة، والتصدير بأعلى جودة 4K/1080p.",
-                en: "Color grading, fast frame-accurate revisions, and final 4K/1080p high-bitrate export." } }
+        desc: { ar: "التلوين السينمائي، تنفيذ التعديلات بدقة، والتصدير بجودة 1080p (و 4K عند الطلب).",
+                en: "Color grading, fast frame-accurate revisions, and final 1080p export (4K on request)." } }
     ]
   },
 
@@ -527,13 +527,13 @@ const SITE = {
         en: "I’m Mohamad Mostafa (Nabhan) — a video editor & motion graphics designer. My work starts from raw footage and ends with a publish-ready video, where every cut is driven by rhythm and sound rather than looks alone."
       },
       {
-        ar: "الأعمال اللي هنا: إعلان عيادة أسنان، براند ملابس رياضي، ومحتوى تعليمي — وكل مشروع بيبدأ بفهم الجمهور قبل فتح خط الزمن.",
-        en: "The work here: a dental clinic ad, a sportswear brand, and educational content — and every project starts with understanding the audience before opening the timeline."
+        ar: "الأعمال اللي هنا: إعلان عيادة أسنان، براند ملابس رياضي، محتوى تعليمي، وكواليس براند ملابس بموشن HUD — وكل مشروع بيبدأ بفهم الجمهور قبل فتح خط الزمن.",
+        en: "The work here: a dental clinic ad, a sportswear brand, educational content, and fashion-brand BTS with HUD motion — and every project starts with understanding the audience before opening the timeline."
       }
     ],
     points: [
       { ar: "متخصص في الريلز عالية الاحتفاظ بالمشاهد", en: "Short-form built for retention" },
-      { ar: "نماذج شغل في: قطاع طبي، ملابس رياضية، ومحتوى تعليمي", en: "Sample work across healthcare, sportswear & educational content" },
+      { ar: "نماذج شغل في: قطاع طبي، ملابس رياضية، محتوى تعليمي، وأزياء", en: "Sample work across healthcare, sportswear, educational content & fashion" },
       { ar: "نسخة أولى سريعة وتسليم منضبط بالمواعيد", en: "Fast first cut, reliable deadlines" },
       { ar: "تواصل مباشر على واتساب طوال مدة التنفيذ", en: "Direct WhatsApp line throughout the project" }
     ],

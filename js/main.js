@@ -281,7 +281,7 @@
     var title = words(L(S.hero.title1)) + ' ' + words(hlParts.join(' '), 'hl-w')
       + ' <span class="hero-last"><span class="w hl-w">' + esc(hlLast) + '</span><img class="hero-wink" src="assets/img/mohamed-wink.webp" alt="" aria-hidden="true" loading="eager"></span>';
     var heroShots = (S.work.projects || []).slice(0, 3).map(function (proj, i) {
-      return '<a class="hero-shot hero-shot--' + (i + 1) + '" href="#work" aria-label="' + esc(L(proj.title)) + '">'
+      return '<a class="hero-shot hero-shot--' + (i + 1) + '" href="#work" data-project="' + esc(proj.id) + '" aria-label="' + esc(L(proj.title)) + '">'
         + '<img src="' + esc(proj.thumb) + '" alt="" width="540" height="960" loading="eager" fetchpriority="high" decoding="sync">'
         + '<span class="hero-shot-tag">' + esc(proj.aspectRatio) + ' · ' + esc(proj.views) + '</span>'
         + '</a>';
@@ -804,14 +804,18 @@
       +         '<form id="inquiryForm" novalidate>'
       +           '<div class="form-grid">'
       +             '<div class="form-field"><label class="form-label" for="fName">' + esc(L(f.name_label)) + '</label>'
-      +               '<input class="form-input" id="fName" type="text" required></div>'
+      +               '<input class="form-input" id="fName" type="text" required placeholder="' + (currentLang === 'ar' ? 'مثال: براند ملابس / عيادة أسنان' : 'e.g. Fashion brand / Dental clinic') + '"></div>'
       +             '<div class="form-field"><label class="form-label" for="fContact">' + esc(L(f.email_label)) + '</label>'
-      +               '<input class="form-input" id="fContact" type="text" required></div>'
+      +               '<input class="form-input" id="fContact" type="text" required dir="ltr" placeholder="name@email.com / +20 1xx xxx xxxx"><p class="form-error" id="fContactError" hidden></p></div>'
       +             '<div class="form-field"><label class="form-label" for="fType">' + esc(L(f.type_label)) + '</label>'
       +               '<select class="form-select" id="fType">' + types + '</select></div>'
       +             '<div class="form-field"><label class="form-label" for="fRef">' + esc(L(f.ref_label)) + '</label>'
-      +               '<input class="form-input" id="fRef" type="url" placeholder="https://"></div>'
-      +             '<div class="form-field form-field--full"><label class="form-label" for="fBudget">' + esc(L(f.budget_label)) + '</label>'
+      +               '<input class="form-input" id="fRef" type="url" dir="ltr" placeholder="https://drive.google.com/..."></div>'
+      +             '<div class="form-field"><label class="form-label" for="fGoal">' + esc(L(f.goal_label)) + '</label><input class="form-input" id="fGoal" type="text" placeholder="' + esc(L(f.goal_placeholder)) + '"></div>'
++             '<div class="form-field"><label class="form-label" for="fClips">' + esc(L(f.clips_label)) + '</label><input class="form-input" id="fClips" type="text" placeholder="' + esc(L(f.clips_placeholder)) + '"></div>'
++             '<div class="form-field"><label class="form-label" for="fCaption">' + esc(L(f.caption_label)) + '</label><select class="form-select" id="fCaption">' + (f.caption_options||[]).map(function(o){return '<option value="'+esc(L(o))+'">'+esc(L(o))+'</option>';}).join('') + '</select></div>'
++             '<div class="form-field"><label class="form-label" for="fRatio">' + esc(L(f.ratio_label)) + '</label><select class="form-select" id="fRatio">' + (f.ratio_options||[]).map(function(o){return '<option value="'+esc(L(o))+'">'+esc(L(o))+'</option>';}).join('') + '</select></div>'
++             '<div class="form-field form-field--full"><label class="form-label" for="fBudget">' + esc(L(f.budget_label)) + '</label>'
       +               '<input class="form-input" id="fBudget" type="text" inputmode="decimal" placeholder="' + esc(L(f.budget_placeholder)) + '"></div>'
       +             '<div class="form-field form-field--full deadline-field">'
       +               '<span class="form-label" id="fDeadlineLabel">' + esc(L(f.deadline_label)) + '</span>'
@@ -824,7 +828,7 @@
       +               '</div>'
       +             '</div>'
       +             '<div class="form-field form-field--full"><label class="form-label" for="fMsg">' + esc(L(f.msg_label)) + '</label>'
-      +               '<textarea class="form-textarea" id="fMsg" required></textarea></div>'
+      +               '<textarea class="form-textarea" id="fMsg" required placeholder="' + (currentLang === 'ar' ? 'اكتب فكرة الفيديو، الستايل اللي عايزه، وأي ريفرانس قريب من ذوقك…' : 'Describe the idea, style you want, and any reference…') + '"></textarea></div>'
       +           '</div>'
       +           '<div class="form-actions"><button class="btn btn-primary" type="submit">' + esc(L(f.submit)) + '</button>'
       +             (f.submit_note ? '<p class="form-note">' + esc(L(f.submit_note)) + '</p>' : '')
@@ -1312,6 +1316,15 @@
             ? 'من فضلك اختار تاريخ تسليم من النهارده أو بعده، أو سيب الخانة فاضية.'
             : 'Please choose a deadline from today onward, or leave it empty.');
         }
+        var contactEl = $('#fContact'), contactVal = contactEl.value.trim();
+        var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactVal);
+        var isPhone = /^\+?[\d\s()\-]{8,18}$/.test(contactVal) && (contactVal.replace(/\D/g,'').length >= 8);
+        var errEl = $('#fContactError');
+        if (contactVal && !isEmail && !isPhone) {
+          var em = currentLang === 'ar' ? 'اكتب بريدًا إلكترونيًا صحيحًا أو رقم واتساب صحيحًا.' : 'Enter a valid email or WhatsApp number.';
+          contactEl.setCustomValidity(em);
+          if (errEl) { errEl.textContent = em; errEl.hidden = false; }
+        } else if (errEl) { errEl.hidden = true; }
         if (!form.checkValidity()) { form.reportValidity(); return; }
 
         var name = $('#fName').value.trim();
@@ -1390,6 +1403,14 @@
             if (o.text === want) sel.value = o.value;
           });
         }
+      });
+    });
+    $$('.hero-shot[data-project]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openProjectModal(a.getAttribute('data-project')); });
+    });
+    $$('.faq-item').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open) $$('.faq-item').forEach(function (o) { if (o !== d) o.open = false; });
       });
     });
   }
