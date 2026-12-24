@@ -283,7 +283,7 @@
     var heroShots = (S.work.projects || []).slice(0, 3).map(function (proj, i) {
       return '<a class="hero-shot hero-shot--' + (i + 1) + '" href="#work" data-project="' + esc(proj.id) + '" aria-label="' + esc(L(proj.title)) + '">'
         + '<img src="' + esc(proj.thumb) + '" alt="" width="540" height="960" loading="eager" fetchpriority="high" decoding="sync">'
-        + '<span class="hero-shot-tag">' + esc(proj.aspectRatio) + ' · ' + esc(proj.views) + '</span>'
+        + '<span class="hero-shot-tag" dir="ltr"><bdi dir="ltr">' + esc(proj.aspectRatio) + ' · ' + esc(proj.views) + '</bdi></span>'
         + '</a>';
     }).join('');
     var heroVisual = '<div class="hero-visual reveal is-active" aria-label="' + (currentLang === 'ar' ? 'نماذج من الأعمال' : 'Selected work preview') + '">'
@@ -414,8 +414,8 @@
         +     '<img src="' + esc(p.thumb) + '" alt="' + esc(L(p.title)) + '" width="1280" height="720" loading="lazy" decoding="async">'
         +     (p.videoUrl ? '<video class="work-preview" src="' + esc(p.videoUrl) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' : '')
         +     '<div class="thumb-badges">'
-        +       '<span class="badge">' + esc(p.aspectRatio) + '</span>'
-        +       '<span class="badge badge--accent">' + esc(p.views) + '</span>'
+        +       '<span class="badge" dir="ltr"><bdi dir="ltr">' + esc(p.aspectRatio) + '</bdi></span>'
+        +       '<span class="badge badge--accent" dir="ltr"><bdi dir="ltr">' + esc(p.views) + '</bdi></span>'
         +     '</div>'
         +     '<div class="thumb-play"><span>' + icon('play') + '</span></div>'
         +   '</div>'
@@ -811,12 +811,13 @@
       +               '<select class="form-select" id="fType">' + types + '</select></div>'
       +             '<div class="form-field"><label class="form-label" for="fRef">' + esc(L(f.ref_label)) + '</label>'
       +               '<input class="form-input" id="fRef" type="url" dir="ltr" placeholder="https://drive.google.com/..."></div>'
-      +             '<div class="form-field"><label class="form-label" for="fGoal">' + esc(L(f.goal_label)) + '</label><input class="form-input" id="fGoal" type="text" placeholder="' + esc(L(f.goal_placeholder)) + '"></div>'
+      +             '<details class="form-optional form-field--full"><summary>' + (currentLang === 'ar' ? 'تفاصيل إضافية (اختياري)' : 'More details (optional)') + '</summary><div class="form-optional-grid">'
++             '<div class="form-field"><label class="form-label" for="fGoal">' + esc(L(f.goal_label)) + '</label><input class="form-input" id="fGoal" type="text" placeholder="' + esc(L(f.goal_placeholder)) + '"></div>'
 +             '<div class="form-field"><label class="form-label" for="fClips">' + esc(L(f.clips_label)) + '</label><input class="form-input" id="fClips" type="text" placeholder="' + esc(L(f.clips_placeholder)) + '"></div>'
 +             '<div class="form-field"><label class="form-label" for="fCaption">' + esc(L(f.caption_label)) + '</label><select class="form-select" id="fCaption">' + (f.caption_options||[]).map(function(o){return '<option value="'+esc(L(o))+'">'+esc(L(o))+'</option>';}).join('') + '</select></div>'
 +             '<div class="form-field"><label class="form-label" for="fRatio">' + esc(L(f.ratio_label)) + '</label><select class="form-select" id="fRatio">' + (f.ratio_options||[]).map(function(o){return '<option value="'+esc(L(o))+'">'+esc(L(o))+'</option>';}).join('') + '</select></div>'
-+             '<div class="form-field form-field--full"><label class="form-label" for="fBudget">' + esc(L(f.budget_label)) + '</label>'
-      +               '<input class="form-input" id="fBudget" type="text" inputmode="decimal" placeholder="' + esc(L(f.budget_placeholder)) + '"></div>'
++             '<div class="form-field"><label class="form-label" for="fBudget">' + esc(L(f.budget_label)) + '</label>'
+      +               '<input class="form-input" id="fBudget" type="text" inputmode="decimal" placeholder="' + esc(L(f.budget_placeholder)) + '"></div></div></details>'
       +             '<div class="form-field form-field--full deadline-field">'
       +               '<span class="form-label" id="fDeadlineLabel">' + esc(L(f.deadline_label)) + '</span>'
       +               '<p class="deadline-hint" id="fDeadlineHint">' + esc(deadlineHint) + '</p>'
@@ -946,7 +947,8 @@
     v.setAttribute('autoplay', '');
     v.setAttribute('playsinline', '');
     v.setAttribute('webkit-playsinline', '');
-    v.setAttribute('controlslist', 'nodownload noremoteplayback');
+    v.setAttribute('controlslist', 'nodownload');
+    v.controls = true;
     v.volume = 0.65;
     v.muted = !soundOn; /* لا صوت تلقائيًا لو صوت الموقع مقفول — المستخدم يقدر يفتحه من الكنترولز */
     if (v.muted) v.setAttribute('muted', '');

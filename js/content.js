@@ -27,7 +27,7 @@ const SITE = {
     real_name: "Mohamad Mostafa",      // الاسم الحقيقي — بيظهر كسطر صغير جنب اسم البراند
     title: { ar: "نبهان | فيديو إيديتور", en: "Nabhan | Video Editor" },
     description: {
-      ar: "نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، جرافيك HUD ، وهندسة صوتية احترافية.",
+      ar: "نبهان — فيديو إيديتور ومصمم موشن جرافيك: ريلز بإيقاع سريع، جرافيك HUD، وهندسة صوتية احترافية.",
       en: "Nabhan — Video Editor & Motion Designer crafting fast-paced short-form reels, custom HUD overlays, and precision sound design."
     },
     defaultLang: "ar",                 // اللغة الافتراضية عند أول زيارة: "ar" أو "en"
@@ -85,7 +85,7 @@ const SITE = {
       en: "it just needs a little flair."
     },
     subtitle: {
-      ar: "أنا محمد مصطفى (نبهان) — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD ، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
+      ar: "أنا محمد مصطفى (نبهان) — مونتير ومصمم موشن جرافيك متخصص في فيديوهات الريلز سريعة الإيقاع، جرافيك HUD، والهندسة الصوتية الاحترافية عبر After Effects · Premiere Pro.",
       en: "I’m Mohamad Mostafa (Nabhan) — a Video Editor & Motion Graphics Designer crafting fast-paced short-form Reels, custom HUD/AR overlays, and precision sound design in After Effects & Premiere Pro."
     },
     btn_reel: { ar: "شاهد الشوريل", en: "Watch Showreel" },
@@ -172,7 +172,7 @@ const SITE = {
         title: { ar: "إعلان عيادة أسنان — مونتاج سينمائي", en: "Dental Clinic Promo — Cinematic Cut" },
         tag: { ar: "إعلان / قطاع طبي", en: "Commercial / Healthcare" },
         challenge: {
-          ar: "توصيل إحساس الاحتراف والراحة في ٣٢ ثانية، من غير أي نص طويل أو شرح مباشر.",
+          ar: "توصيل إحساس الاحتراف والراحة في 32 ثانية، من غير أي نص طويل أو شرح مباشر.",
           en: "Communicate professionalism and calm within 32 seconds — with no long voiceover or direct explanation."
         },
         technique: {
@@ -223,7 +223,7 @@ const SITE = {
         title: { ar: "ريلز تعليمي — «في عالم كل ثانية فيه محسوبة»", en: "Educational Reel — “Every Second Counts”" },
         tag: { ar: "ريلز / محتوى تعليمي", en: "Short-Form / Educational" },
         challenge: {
-          ar: "تحويل شرح تحليلي إلى ريلز عمودي من ١٨ ثانية يشدّ المشاهد من أول إطار من غير ما يحس إنه محتوى طويل.",
+          ar: "تحويل شرح تحليلي إلى ريلز عمودي من 18 ثانية يشدّ المشاهد من أول إطار من غير ما يحس إنه محتوى طويل.",
           en: "Turn an analytical explainer into an 18-second vertical reel that hooks viewers from the first frame without ever feeling rushed."
         },
         technique: {
@@ -316,7 +316,7 @@ const SITE = {
         popular: false,
         title: { ar: "الموشن جرافيك وواجهات HUD", en: "Motion Graphics & HUDs" },
         desc: {
-          ar: "تصميم وتحريك واجهات UI/HUD ، تتبع الحركة (Motion Tracking)، إظهار الشعارات، وفيديوهات إطلاق المنتجات والتطبيقات.",
+          ar: "تصميم وتحريك واجهات UI/HUD، تتبع الحركة (Motion Tracking)، إظهار الشعارات، وفيديوهات إطلاق المنتجات والتطبيقات.",
           en: "Bespoke UI/HUD animations, planar motion tracking, 3D object callouts, logo reveals, and commercial SaaS product promo sequences."
         },
         features: [
@@ -354,7 +354,7 @@ const SITE = {
     raises_title: { ar: "إيه اللي ممكن يرفع السعر؟", en: "What can raise the price?" },
     raises: [
       { ar: "خامات أطول من الحد المكتوب في الباقة أو عدد كليبات كبير محتاج فرز طويل", en: "Raw footage beyond the package limit or many clips needing long sorting" },
-      { ar: "موشن/HUD معقد أو تتبع حركة صعب أو إعادة بناء مشهد كامل", en: "Complex motion/HUD, difficult tracking, or rebuilding a full scene" },
+      { ar: "موشن / HUD معقد أو تتبع حركة صعب أو إعادة بناء مشهد كامل", en: "Complex motion/HUD, difficult tracking, or rebuilding a full scene" },
       { ar: "مقاسات أو لغات كابشن إضافية، أو تسليم مستعجل", en: "Extra formats or caption languages, or rush delivery" }
     ],
     monthly_note: { ar: "يعني {per} {currency} للريلز الواحد بدل {pro} — توفير {save}%", en: "That is {per} {currency} per reel instead of {pro} — save {save}%" },
@@ -472,7 +472,7 @@ const SITE = {
     },
     items: [
       { abbr: "Ae", name: "Adobe After Effects", badge: "PRIMARY", color: "#9999FF",
-        desc: { ar: "تحريك احترافي عبر Graph Editor ، تتبع كاميرا 3D، جرافيك HUD ، وأنظمة النصوص الحركية.",
+        desc: { ar: "تحريك احترافي عبر Graph Editor ، تتبع كاميرا 3D، جرافيك HUD، وأنظمة النصوص الحركية.",
                 en: "Custom Graph Editor curves, 3D camera tracking, HUD/AR callouts, and kinetic motion systems." } },
       { abbr: "Pr", name: "Adobe Premiere Pro", badge: "", color: "#EA77FF",
         desc: { ar: "مونتاج متعدد الكاميرات، قص إيقاعي سريع، وإدارة المشاريع الضخمة بسلاسة تامة.",
@@ -503,7 +503,7 @@ const SITE = {
         desc: { ar: "بناء القصة، حذف الفراغات، وضبط خطاف البداية والإيقاع العام للفيديو.",
                 en: "Structuring the story arc, trimming dead air, and locking the hook & narrative rhythm." } },
       { num: "03", title: { ar: "الموشن جرافيك والصوت", en: "Motion Graphics & SFX" },
-        desc: { ar: "إضافة تحريكات After Effects، جرافيك HUD ، لقطات B-Roll ، والمؤثرات الصوتية.",
+        desc: { ar: "إضافة تحريكات After Effects، جرافيك HUD، لقطات B-Roll ، والمؤثرات الصوتية.",
                 en: "Injecting custom After Effects animations, HUD overlays, B-roll, and immersive sound design." } },
       { num: "04", title: { ar: "التلوين والتسليم النهائي", en: "Final Polish & Delivery" },
         desc: { ar: "التلوين السينمائي، تنفيذ التعديلات بدقة، والتصدير بجودة 1080p (و 4K عند الطلب).",
