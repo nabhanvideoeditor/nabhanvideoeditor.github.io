@@ -1850,3 +1850,17 @@ html[lang="ar"] .deadline-date-label, html[lang="ar"] .deadline-clear {
   .deadline-chip { transition: none; }
   .deadline-chip:hover { transform: none; }
 }
+
+/* v56 conversion fixes */
+.hero-anchor{margin-top:14px;color:var(--muted,#a1a1aa);font-size:.95rem}
+.hero-anchor strong{color:#fff}
+.price-monthly-note{color:#4ade80;font-weight:700;margin:.5rem 0}
+.price-form-link{display:block;text-align:center;margin-top:10px;color:var(--muted,#a1a1aa);font-size:.9rem;text-decoration:underline}
+.price-raises{margin-top:28px;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}
+.price-raises ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.price-raises li{display:flex;gap:8px;align-items:flex-start}
+.sticky-wa{display:none}
+@media (max-width:768px){
+ .sticky-wa{display:flex;position:fixed;inset-inline:12px;bottom:12px;z-index:999;justify-content:center;padding:14px;border-radius:999px;background:#25d366;color:#06281a;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+ body{padding-bottom:76px}
+}
