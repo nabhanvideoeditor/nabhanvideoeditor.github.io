@@ -1059,6 +1059,7 @@
     var p = S.work.projects.find(function (x) { return x.id === id; });
     if (!p) return;
     currentProjectId = id;
+    try { history.replaceState(null, '', '#v=' + id); } catch (e) {}
 
     var stage = $('#modalStage');
     var chipsWrap = $('#modalClips');
@@ -1183,6 +1184,8 @@
     var wasOpen = modal && modal.classList.contains('is-open');
     if (modal) modal.classList.remove('is-open');
     document.body.style.overflow = '';
+    currentProjectId = null;
+    try { if (location.hash.indexOf('#v=') === 0) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     if (wasOpen && lastFocusedEl && lastFocusedEl.isConnected && lastFocusedEl.focus) lastFocusedEl.focus();
     sfx.cut();
   }
@@ -1866,6 +1869,8 @@
     applyPalette(savedPalette());
     renderAll();
     bindGlobalSounds();
+    var vm = location.hash.match(/^#v=([\w-]+)$/);
+    if (vm) openProjectModal(vm[1]);
 
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
