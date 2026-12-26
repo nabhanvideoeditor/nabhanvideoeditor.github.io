@@ -160,6 +160,31 @@ const SITE = {
        ---------------------------------------------------------------- */
     projects: [
       {
+        id: "work-viral",
+        category: "reels",
+        categories: ["reels", "motion"],
+        aspectRatio: "9:16",
+        views: "19 sec",
+        tools: ["Premiere Pro", "After Effects"],
+        thumb: "assets/img/work-viral.jpg",
+        videoUrl: "assets/videos/montage-viral.mp4",
+        isEmbed: false,
+        title: { ar: "ريلز بيزنس — «أقوى أداة تسويق»", en: "Business Reel — “The Most Powerful Tool”" },
+        tag: { ar: "ريلز / محتوى بيزنس", en: "Short-Form / Business Content" },
+        challenge: {
+          ar: "تحويل كلام مباشر للكاميرا إلى ريلز بيزنس يشد المشاهد من أول ثانية ويوصل الفكرة في 19 ثانية.",
+          en: "Turn a direct-to-camera talk into a business reel that hooks viewers from the first second and lands the idea in 19 seconds."
+        },
+        technique: {
+          ar: "كابشن إنجليزي متحرك يظهر ببلور، وكلمات مفتاحية خضراء مضيئة، وعداد دولارات متحرك، وعناصر موشن على لحظات التأثير.",
+          en: "Animated English captions with blur-in reveals, glowing green keywords, an animated dollar counter, and motion elements on the impact beats."
+        },
+        result: {
+          ar: "ريلز عمودي 9:16 جاهز للنشر على إنستجرام وتيك توك ويوتيوب شورتس.",
+          en: "A 9:16 vertical reel ready to publish across Instagram Reels, TikTok and YouTube Shorts."
+        }
+      },
+      {
         id: "work-medical",
         category: "commercial",
         categories: ["commercial"],
