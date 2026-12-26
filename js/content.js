@@ -394,8 +394,8 @@ const SITE = {
     /* مناطق التسعير: كل منطقة عملة + 4 أسعار بنفس ترتيب الباقات */
     regions: {
       EG:   { currency: "EGP", prices: [450, 750, 1500, 7500] },   // مصر
-      SA:   { currency: "SAR", prices: [200, 350, 700, 2400] },    // السعودية
-      AE:   { currency: "AED", prices: [200, 350, 700, 2400] },    // الإمارات
+      SA:   { currency: "SAR", prices: [120, 220, 450, 1800] },    // السعودية
+      AE:   { currency: "AED", prices: [120, 220, 450, 1800] },    // الإمارات
       KWQA: { currency: "USD", prices: [60, 100, 200, 900] },      // الكويت وقطر
       EU:   { currency: "EUR", prices: [40, 75, 150, 700] },       // أوروبا
       ARAB: { currency: "USD", prices: [25, 45, 90, 400] },        // باقي الدول العربية
