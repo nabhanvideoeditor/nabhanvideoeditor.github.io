@@ -28,10 +28,76 @@
     return out;
   }
 
+
+  /* ------------------------- اللهجات حسب بلد الزائر -------------------------
+     مصر: مصري (النص الأصلي في content.js) · الخليج: خليجي ·
+     باقي الدول العربية: فصحى مبسطة · باقي العالم: إنجليزي.
+     النصوص العربية المحايدة أصلًا بتفضل زي ما هي في الخليجي والفصحى،
+     والجدول ده بيبدّل بس العبارات العامية المصرية. */
+  var DIALECT_OVERRIDES = {
+    'لقطاتك حلوة… ': ['لقطاتك حلوة… ', 'لقطاتك جميلة… '],
+    'ناقصها بس شوية دلع': ['بس ناقصها شوية لمسة', 'ينقصها فقط بعض اللمسات'],
+    'شوف الأعمال': ['شوف الأعمال', 'شاهد الأعمال'],
+    'شاهد الشوريل': ['شوف الشوريل', 'شاهد الشوريل'],
+    'مفيش أعمال مضافة للتصنيف ده لسه.': ['ما فيه أعمال مضافة لهالتصنيف للحين.', 'لا توجد أعمال مضافة لهذا التصنيف بعد.'],
+    'الأسعار بتظهر بعملة بلدك تلقائيًا. كل باقة سعرها «يبدأ من» حسب صعوبة الشغل ومدة الخامات.': ['الأسعار تظهر بعملة بلدك تلقائيًا. كل باقة سعرها «يبدأ من» حسب صعوبة الشغل ومدة الخامات.', 'تظهر الأسعار بعملة بلدك تلقائيًا. سعر كل باقة «يبدأ من» حسب صعوبة العمل ومدة المواد الخام.'],
+    '50% مقدم قبل بدء الشغل · مدة التسليم تبدأ بعد استلام الخامات كاملة والاتفاق على الفكرة · السعر النهائي بيتأكد بعد مراجعة الخامات ومدتها': ['50% مقدم قبل بدء الشغل · مدة التسليم تبدأ بعد استلام الخامات كاملة والاتفاق على الفكرة · السعر النهائي يتأكد بعد مراجعة الخامات ومدتها', '50% مقدمًا قبل بدء العمل · تبدأ مدة التسليم بعد استلام المواد كاملة والاتفاق على الفكرة · يُؤكَّد السعر النهائي بعد مراجعة المواد ومدتها'],
+    'إيه اللي ممكن يرفع السعر؟': ['وش اللي ممكن يرفع السعر؟', 'ما الذي قد يرفع السعر؟'],
+    'لصناع المحتوى اللي عايزين نشر منتظم بجودة نظيفة من غير تعقيد.': ['لصنّاع المحتوى اللي يبغون نشر منتظم بجودة نظيفة بدون تعقيد.', 'لصنّاع المحتوى الذين يريدون نشرًا منتظمًا بجودة نظيفة دون تعقيد.'],
+    'لصناع المحتوى والبراندات اللي هدفهم المشاهد يكمل ويتفاعل، مش يتفرج ويمشي.': ['لصنّاع المحتوى والبراندات اللي هدفهم المشاهد يكمّل ويتفاعل، مو يتفرج ويمشي.', 'لصنّاع المحتوى والعلامات التجارية الذين يريدون أن يُكمل المشاهد ويتفاعل، لا أن يشاهد ثم يغادر.'],
+    'كل الأساسي + بناء احتفاظ بالمشاهد لحد آخر ثانية': ['كل الأساسي + بناء احتفاظ بالمشاهد لين آخر ثانية', 'كل ما في الأساسي + بنية تُبقي المشاهد حتى آخر ثانية'],
+    'للبراندات والعيادات والمحلات اللي عايزة إعلان يبيع، مش فيديو حلو وخلاص.': ['للبراندات والعيادات والمحلات اللي تبغى إعلان يبيع، مو فيديو حلو وبس.', 'للعلامات التجارية والعيادات والمتاجر التي تريد إعلانًا يبيع، لا فيديو جميلًا فقط.'],
+    'نسخة من غير كابشن للإعلانات الممولة عند الطلب': ['نسخة بدون كابشن للإعلانات الممولة عند الطلب', 'نسخة دون ترجمة نصية للإعلانات الممولة عند الطلب'],
+    'للي بينشر باستمرار وعايز مونتير ثابت فاهم صوته وشكله من غير شرح كل مرة.': ['للي ينشر باستمرار ويبغى مونتير ثابت فاهم صوته وشكله بدون شرح كل مرة.', 'لمن ينشر باستمرار ويريد مونتيرًا ثابتًا يفهم صوته وأسلوبه دون شرح في كل مرة.'],
+    'مراجعة شهرية: إيه اشتغل وإيه يتظبط': ['مراجعة شهرية: وش اشتغل ووش يحتاج تعديل', 'مراجعة شهرية: ما الذي نجح وما الذي يحتاج إلى تحسين'],
+    'مونتير بيشتغل كأنه شريك في مشروعك': ['مونتير يشتغل كأنه شريك في مشروعك', 'مونتير يعمل كأنه شريك في مشروعك'],
+    'مش بس بقص لقطات — ببني إيقاع بصري خلاصته إن المشاهد يكمّل للآخر.': ['مو بس أقص لقطات — أبني إيقاع بصري يخلي المشاهد يكمّل للآخر.', 'لا أكتفي بقصّ اللقطات — أبني إيقاعًا بصريًا يجعل المشاهد يُكمل حتى النهاية.'],
+    'أنا محمد مصطفى (نبهان) — مونتير فيديو ومصمم موشن جرافيك. شغلي بيبدأ من اللقطات الخام وبيوصل لفيديو جاهز للنشر، قرارات القص فيه مبنية على الإيقاع والمؤثر الصوتي مش على «الشكل» بس.': ['أنا محمد مصطفى (نبهان) — مونتير فيديو ومصمم موشن جرافيك. شغلي يبدأ من اللقطات الخام ويوصل لفيديو جاهز للنشر، وقرارات القص فيه مبنية على الإيقاع والمؤثر الصوتي مو على «الشكل» بس.', 'أنا محمد مصطفى (نبهان) — مونتير فيديو ومصمم موشن جرافيك. يبدأ عملي من اللقطات الخام وينتهي بفيديو جاهز للنشر، وقرارات القصّ فيه مبنية على الإيقاع والمؤثر الصوتي لا على «الشكل» فقط.'],
+    'الأعمال اللي هنا: إعلان عيادة أسنان، براند ملابس رياضي، محتوى تعليمي، وكواليس براند ملابس بموشن HUD — وكل مشروع بيبدأ بفهم الجمهور قبل فتح خط الزمن.': ['الأعمال اللي هنا: إعلان عيادة أسنان، براند ملابس رياضي، محتوى تعليمي، وكواليس براند ملابس بموشن HUD — وكل مشروع يبدأ بفهم الجمهور قبل فتح خط الزمن.', 'الأعمال المعروضة هنا: إعلان عيادة أسنان، وعلامة ملابس رياضية، ومحتوى تعليمي، وكواليس علامة ملابس بموشن HUD — وكل مشروع يبدأ بفهم الجمهور قبل فتح خط الزمن.'],
+    'اختار الأقرب لاحتياجك، أو حدّد تاريخًا معينًا لو عندك موعد ثابت.': ['اختر الأقرب لاحتياجك، أو حدّد تاريخ معين لو عندك موعد ثابت.', 'اختر الأقرب إلى احتياجك، أو حدّد تاريخًا معينًا إن كان لديك موعد ثابت.'],
+    'مرن — مش مستعجل': ['مرن — مو مستعجل', 'مرن — غير مستعجل'],
+    'من غير كابشن': ['بدون كابشن', 'دون ترجمة نصية'],
+    'بالضغط على إرسال هيفتح واتساب برسالة جاهزة — راجعها واضغط إرسال هناك.': ['بالضغط على إرسال بيفتح واتساب برسالة جاهزة — راجعها واضغط إرسال هناك.', 'بالضغط على إرسال سيُفتح واتساب برسالة جاهزة — راجعها ثم اضغط إرسال هناك.'],
+    'اتفتح واتساب — كمّل الإرسال هناك': ['انفتح واتساب — كمّل الإرسال هناك', 'فُتح واتساب — أكمل الإرسال هناك'],
+    'راجع الرسالة الجاهزة في واتساب واضغط إرسال، وهيوصلك الرد هناك.': ['راجع الرسالة الجاهزة في واتساب واضغط إرسال، وبيوصلك الرد هناك.', 'راجع الرسالة الجاهزة في واتساب واضغط إرسال، وسيصلك الرد هناك.'],
+    'الدفع بيكون إزاي؟': ['الدفع كيف يكون؟', 'كيف يكون الدفع؟'],
+    '50% مقدم قبل بدء الشغل، والباقي عند اعتماد النسخة النهائية وقبل التسليم من غير علامة مائية. وسيلة الدفع بنتفق عليها في المحادثة حسب بلدك.': ['50% مقدم قبل بدء الشغل، والباقي عند اعتماد النسخة النهائية وقبل التسليم بدون علامة مائية. وسيلة الدفع نتفق عليها في المحادثة حسب بلدك.', '50% مقدمًا قبل بدء العمل، والباقي عند اعتماد النسخة النهائية وقبل التسليم دون علامة مائية. نتفق على وسيلة الدفع في المحادثة حسب بلدك.'],
+    'أبعت الخامات إزاي؟': ['كيف أرسل الخامات؟', 'كيف أرسل المواد الخام؟'],
+    'ارفعها على Google Drive أو WeTransfer وابعت الرابط في النموذج أو واتساب. الأفضل تبعتها مرة واحدة منظمة، ومدة التسليم بتبدأ بعد اكتمالها والاتفاق على الفكرة.': ['ارفعها على Google Drive أو WeTransfer وارسِل الرابط في النموذج أو واتساب. الأفضل ترسلها مرة وحدة منظمة، ومدة التسليم تبدأ بعد اكتمالها والاتفاق على الفكرة.', 'ارفعها على Google Drive أو WeTransfer وأرسل الرابط في النموذج أو عبر واتساب. الأفضل إرسالها مرة واحدة منظمة، وتبدأ مدة التسليم بعد اكتمالها والاتفاق على الفكرة.'],
+    'كام جولة تعديل؟': ['كم جولة تعديل؟', 'كم جولة تعديل؟'],
+    'جولتين تعديل مجانًا في كل باقة، بشرط تكون في حدود الاتفاق الأصلي. أي جولة إضافية بسعر يُتفق عليه قبل التنفيذ.': ['جولتين تعديل مجانًا في كل باقة، بشرط تكون ضمن الاتفاق الأصلي. أي جولة إضافية بسعر يُتفق عليه قبل التنفيذ.', 'جولتا تعديل مجانًا في كل باقة، بشرط أن تكونا ضمن الاتفاق الأصلي. وأي جولة إضافية بسعر يُتفق عليه قبل التنفيذ.'],
+    'التسليم بياخد قد إيه؟': ['التسليم كم ياخذ؟', 'كم يستغرق التسليم؟'],
+    'الريلز خلال 48 ساعة من اكتمال الخامات، والإعلان من 3 إلى 4 أيام. التسليم المستعجل متاح بإضافة 50%.': ['الريلز خلال 48 ساعة من اكتمال الخامات، والإعلان من 3 إلى 4 أيام. التسليم المستعجل متاح بإضافة 50%.', 'الريلز خلال 48 ساعة من اكتمال المواد، والإعلان من 3 إلى 4 أيام. والتسليم المستعجل متاح بإضافة 50%.'],
+    'أقدر آخد ملفات المشروع المفتوحة؟': ['أقدر آخذ ملفات المشروع المفتوحة؟', 'هل يمكنني الحصول على ملفات المشروع المفتوحة؟'],
+    'أيوه، ملفات المشروع متاحة بإضافة 50% من سعر الشغل، وبتتسلم بعد سداد المبلغ كاملًا.': ['إيه، ملفات المشروع متاحة بإضافة 50% من سعر الشغل، وتتسلم بعد سداد المبلغ كاملًا.', 'نعم، ملفات المشروع متاحة بإضافة 50% من سعر العمل، وتُسلَّم بعد سداد المبلغ كاملًا.'],
+    'من فضلك اكتب رابطًا صحيحًا يبدأ بـ https:// أو سيب الخانة فاضية.': ['فضلًا اكتب رابط صحيح يبدأ بـ https:// أو خلّ الخانة فاضية.', 'من فضلك اكتب رابطًا صحيحًا يبدأ بـ https:// أو اترك الخانة فارغة.'],
+    'من فضلك اختار تاريخ تسليم من النهارده أو بعده، أو سيب الخانة فاضية.': ['فضلًا اختر تاريخ تسليم من اليوم أو بعده، أو خلّ الخانة فاضية.', 'من فضلك اختر تاريخ تسليم من اليوم أو بعده، أو اترك الخانة فارغة.'],
+    'أو املأ نموذج المشروع': ['أو عبّ نموذج المشروع', 'أو املأ نموذج المشروع'],
+    'يعني {per} {currency} للريلز الواحد بدل {pro} — توفير {save}%': ['يعني {per} {currency} للريلز الواحد بدل {pro} — توفير {save}%', 'أي {per} {currency} للريلز الواحد بدلًا من {pro} — توفير {save}%'],
+    'نبهان — الشوريل الرسمي': ['نبهان — الشوريل الرسمي', 'نبهان — العرض الرسمي']
+  };
+
+  function dialectText(arText) {
+    if (currentLang !== 'ar' || currentDialect === 'eg') return arText;
+    var o = DIALECT_OVERRIDES[arText];
+    if (!o) return arText;
+    return currentDialect === 'gulf' ? o[0] : o[1];
+  }
+
+  /* نص عربي بثلاث لهجات: مصري / خليجي / فصحى مبسطة */
+  function A(eg, gulf, fusha) {
+    if (currentDialect === 'gulf') return gulf;
+    if (currentDialect === 'fusha') return fusha;
+    return eg;
+  }
+
   // نص ثنائي اللغة
   function L(obj) {
     if (obj == null) return '';
-    if (typeof obj === 'object') return obj[currentLang] != null ? obj[currentLang] : (obj.en != null ? obj.en : '');
+    if (typeof obj === 'object') {
+      if (currentLang === 'ar' && obj.ar != null) return dialectText(obj.ar);
+      return obj[currentLang] != null ? obj[currentLang] : (obj.en != null ? obj.en : '');
+    }
     return obj;
   }
 
@@ -78,6 +144,9 @@
 
   /* ------------------------- الحالة ------------------------- */
   var currentLang = S.meta.defaultLang || 'ar';
+  var currentDialect = 'eg'; /* eg مصري · gulf خليجي · fusha فصحى مبسطة */
+  var geoCountry = null;
+  var langManual = false; /* الزائر بدّل اللغة بنفسه — اختياره يفضل على الـgeo */
   var currentFilter = 'all';
   /* منطقة التسعير الحالية — بتتحدد من بلد الزائر (geo) بس، من غير أي تبديل يدوي */
   var pricingRegion = 'INTL';
@@ -85,14 +154,23 @@
   try {
     sessionStorage.removeItem('nabhan-pricing-region'); /* تجاهل أي اختيار يدوي قديم */
     var cachedCountry = sessionStorage.getItem('nabhan-geo-country');
-    if (cachedCountry) { pricingRegion = regionForCountry(cachedCountry); pricingResolved = true; }
+    if (cachedCountry) {
+      geoCountry = String(cachedCountry).toUpperCase();
+      pricingRegion = regionForCountry(geoCountry); pricingResolved = true;
+      var cachedLoc = localeForCountry(geoCountry);
+      currentLang = cachedLoc.lang;
+      if (cachedLoc.lang === 'ar') currentDialect = cachedLoc.dialect;
+    }
   } catch (e) {}
   var soundOn = S.meta.sound === true;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   try {
     var savedLang = localStorage.getItem('nabhan-lang');
-    if (savedLang === 'ar' || savedLang === 'en') currentLang = savedLang;
+    if (localStorage.getItem('nabhan-lang-manual') === '1' && (savedLang === 'ar' || savedLang === 'en')) {
+      currentLang = savedLang;
+      langManual = true;
+    }
     var savedSound = localStorage.getItem('nabhan-sound-v2');
     if (savedSound === '0' || savedSound === '1') soundOn = savedSound === '1';
   } catch (e) {}
@@ -305,7 +383,7 @@
       +      '<h1 class="hero-title">' + title + '</h1>'
       +     '<p class="hero-sub reveal is-active">' + bidi(L(S.hero.subtitle)) + '</p>'
       +     '<div class="hero-cta reveal is-active">'
-      +       '<a class="btn btn-whatsapp btn-hero-primary" href="https://wa.me/' + esc(S.contact.whatsapp_number) + '?text=' + encodeURIComponent(currentLang === 'ar' ? 'أهلًا محمد، عايز أبدأ مشروع مونتاج. دي تفاصيله:' : 'Hi Mohamed, I would like to start a video editing project. Here are the details:') + '" target="_blank" rel="noopener noreferrer">' + icon('whatsapp') + '<span>' + (currentLang === 'ar' ? 'ابدأ مشروعك على واتساب' : 'Start your project on WhatsApp') + '</span></a>'
+      +       '<a class="btn btn-whatsapp btn-hero-primary" href="https://wa.me/' + esc(S.contact.whatsapp_number) + '?text=' + encodeURIComponent(currentLang === 'ar' ? A('أهلًا محمد، عايز أبدأ مشروع مونتاج. دي تفاصيله:', 'هلا محمد، أبغى أبدأ مشروع مونتاج. هذي تفاصيله:', 'مرحبًا محمد، أريد بدء مشروع مونتاج. هذه تفاصيله:') : 'Hi Mohamed, I would like to start a video editing project. Here are the details:') + '" target="_blank" rel="noopener noreferrer">' + icon('whatsapp') + '<span>' + (currentLang === 'ar' ? 'ابدأ مشروعك على واتساب' : 'Start your project on WhatsApp') + '</span></a>'
       +       '<a class="btn btn-ghost" href="#work">' + esc(L(S.hero.btn_work)) + ' ' + icon('arrowDown') + '</a>'
       +       (hasReel ? '<button class="btn btn-ghost" id="showreelBtn" type="button"><span class="play-badge">' + icon('play') + '</span>' + esc(L(S.hero.btn_reel)) + '</button>' : '')
       +     '</div>'
@@ -481,6 +559,49 @@
 
 
   /* ------------------------- الأسعار حسب بلد الزائر ------------------------- */
+
+  /* لغة ولهجة الزائر حسب بلده */
+  function localeForCountry(cc) {
+    cc = String(cc || '').toUpperCase();
+    if (cc === 'EG') return { lang: 'ar', dialect: 'eg' };
+    var gulf = ['SA', 'AE', 'KW', 'QA', 'OM', 'BH'];
+    if (gulf.indexOf(cc) !== -1) return { lang: 'ar', dialect: 'gulf' };
+    var arab = ['JO', 'LB', 'SY', 'IQ', 'PS', 'YE', 'LY', 'TN', 'DZ', 'MA', 'MR', 'SD', 'SO', 'DJ', 'KM'];
+    if (arab.indexOf(cc) !== -1) return { lang: 'ar', dialect: 'fusha' };
+    return { lang: 'en', dialect: 'eg' };
+  }
+
+  /* فولباك لو كشف البلد فشل: لغة المتصفح */
+  function localeForBrowserLang() {
+    var bl = String((navigator && navigator.language) || '').toLowerCase();
+    if (bl.indexOf('ar') !== 0) return { lang: 'en', dialect: 'eg' };
+    if (bl === 'ar-eg') return { lang: 'ar', dialect: 'eg' };
+    var gulfLangs = ['ar-sa', 'ar-ae', 'ar-kw', 'ar-qa', 'ar-om', 'ar-bh'];
+    if (gulfLangs.indexOf(bl) !== -1) return { lang: 'ar', dialect: 'gulf' };
+    return { lang: 'ar', dialect: 'fusha' };
+  }
+
+  function rerenderForLang() {
+    var y = window.scrollY || 0;
+    renderAll();
+    window.scrollTo(0, y);
+    var vm = location.hash.match(/^#v=([\w-]+)$/);
+    if (vm && $('#videoModal') && !$('#videoModal').classList.contains('is-open')) openProjectModal(vm[1]);
+    buildStylePop();
+  }
+
+  /* تطبيق لغة/لهجة البلد — اختيار الزائر اليدوي يفضل دايمًا */
+  function applyLocale(loc, rerender) {
+    if (langManual) {
+      if (currentLang === 'ar' && loc.lang === 'ar') currentDialect = loc.dialect;
+      return;
+    }
+    var changed = currentLang !== loc.lang || (loc.lang === 'ar' && currentDialect !== loc.dialect);
+    currentLang = loc.lang;
+    if (loc.lang === 'ar') currentDialect = loc.dialect;
+    if (changed && rerender) rerenderForLang();
+  }
+
   /* تحويل كود البلد لمنطقة تسعير */
   function regionForCountry(cc) {
     cc = String(cc || '').toUpperCase();
@@ -507,7 +628,7 @@
   function pricingWaLink(pkg, price, currencyLabel) {
     var name = L(pkg.title);
     var text = currentLang === 'ar'
-      ? 'أهلًا محمد، عايز باقة «' + name + '» (يبدأ من ' + fmtPrice(price) + ' ' + currencyLabel + '). دي تفاصيل المشروع:'
+      ? A('أهلًا محمد، عايز باقة «', 'هلا محمد، أبغى باقة «', 'مرحبًا محمد، أريد باقة «') + name + '» (يبدأ من ' + fmtPrice(price) + ' ' + currencyLabel + '). ' + A('دي تفاصيل المشروع:', 'هذي تفاصيل المشروع:', 'هذه تفاصيل المشروع:')
       : 'Hi Mohamed, I would like the "' + name + '" package (starting from ' + fmtPrice(price) + ' ' + currencyLabel + '). Here are the project details:';
     return 'https://wa.me/' + S.contact.whatsapp_number + '?text=' + encodeURIComponent(text);
   }
@@ -592,8 +713,8 @@
     if (!S.pricing) return;
     var cached = null;
     try { cached = sessionStorage.getItem('nabhan-geo-country'); } catch (e) {}
-    if (cached) { setPricingRegion(regionForCountry(cached)); return; }
-    if (!window.fetch) { updatePricingUI(); return; }
+    if (cached) { geoCountry = String(cached).toUpperCase(); setPricingRegion(regionForCountry(geoCountry)); return; }
+    if (!window.fetch) { updatePricingUI(); applyLocale(localeForBrowserLang(), true); return; }
 
     var sources = [
       { url: 'https://ipapi.co/json/', pick: function (d) { return d && d.country_code; } },
@@ -601,7 +722,7 @@
     ];
 
     (function trySource(i) {
-      if (i >= sources.length) { updatePricingUI(); return; } /* فشل الكل: نظهر الافتراضي INTL بالدولار بعد المحاولات */
+      if (i >= sources.length) { updatePricingUI(); applyLocale(localeForBrowserLang(), true); return; } /* فشل الكل: أسعار INTL بالدولار ولغة من المتصفح */
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
       fetch(sources[i].url, ctrl ? { signal: ctrl.signal } : undefined)
@@ -610,8 +731,10 @@
           if (timer) clearTimeout(timer);
           var cc = sources[i].pick(d);
           if (!cc) throw new Error('geo');
-          try { sessionStorage.setItem('nabhan-geo-country', String(cc).toUpperCase()); } catch (e) {}
-          setPricingRegion(regionForCountry(cc));
+          geoCountry = String(cc).toUpperCase();
+          try { sessionStorage.setItem('nabhan-geo-country', geoCountry); } catch (e) {}
+          setPricingRegion(regionForCountry(geoCountry));
+          applyLocale(localeForCountry(geoCountry), true);
         })
         .catch(function () {
           if (timer) clearTimeout(timer);
@@ -829,7 +952,7 @@
       +               '</div>'
       +             '</div>'
       +             '<div class="form-field form-field--full"><label class="form-label" for="fMsg">' + esc(L(f.msg_label)) + '</label>'
-      +               '<textarea class="form-textarea" id="fMsg" required placeholder="' + (currentLang === 'ar' ? 'اكتب فكرة الفيديو، الستايل اللي عايزه، وأي ريفرانس قريب من ذوقك…' : 'Describe the idea, style you want, and any reference…') + '"></textarea></div>'
+      +               '<textarea class="form-textarea" id="fMsg" required placeholder="' + (currentLang === 'ar' ? A('اكتب فكرة الفيديو، الستايل اللي عايزه، وأي ريفرانس قريب من ذوقك…', 'اكتب فكرة الفيديو، الستايل اللي تبغاه، وأي ريفرانس قريب من ذوقك…', 'اكتب فكرة الفيديو، والأسلوب الذي تريده، وأي مرجع قريب من ذوقك…') : 'Describe the idea, style you want, and any reference…') + '"></textarea></div>'
       +           '</div>'
       +           '<div class="form-actions"><button class="btn btn-primary" type="submit">' + esc(L(f.submit)) + '</button>'
       +             (f.submit_note ? '<p class="form-note">' + esc(L(f.submit_note)) + '</p>' : '')
@@ -1011,7 +1134,7 @@
     stopModalMedia();
     stage.innerHTML = '<div class="modal-empty">' + icon('info') + '<span>'
       + (currentLang === 'ar'
-        ? (isShowreel ? 'الشوريل غير متاح حاليًا — ابعتلي لو عايز تضيف فيديو جديد.' : 'الفيديو غير متاح حاليًا — جرّب مرة تانية بعد شوية.')
+        ? (isShowreel ? A('الشوريل غير متاح حاليًا — ابعتلي لو عايز تضيف فيديو جديد.', 'الشوريل غير متاح حاليًا — ارسِل لي لو تبغى تضيف فيديو جديد.', 'العرض غير متاح حاليًا — راسلني إن أردت إضافة فيديو جديد.') : A('الفيديو غير متاح حاليًا — جرّب مرة تانية بعد شوية.', 'الفيديو غير متاح حاليًا — جرّب مرة ثانية بعد شوي.', 'الفيديو غير متاح حاليًا — حاول مرة أخرى بعد قليل.'))
         : (isShowreel ? 'The showreel is not available right now.' : 'This video is not available right now.'))
       + '</span></div>';
   }
@@ -1024,10 +1147,10 @@
     var t = $('#modalWaText');
     if (!a || !t) return;
     var msg = currentLang === 'ar'
-      ? 'أهلًا محمد، شفت مشروع «' + title + '» وعايز أعمل مشروع شبهه. دي التفاصيل:'
+      ? A('أهلًا محمد، شفت مشروع «', 'هلا محمد، شفت مشروع «', 'مرحبًا محمد، شاهدت مشروع «') + title + A('» وعايز أعمل مشروع شبهه. دي التفاصيل:', '» وأبغى أسوي مشروع مثله. هذي التفاصيل:', '» وأريد تنفيذ مشروع مشابه. هذه التفاصيل:')
       : 'Hi Mohamed, I saw the "' + title + '" project and would like something similar. Here are the details:';
     a.href = 'https://wa.me/' + S.contact.whatsapp_number + '?text=' + encodeURIComponent(msg);
-    t.textContent = currentLang === 'ar' ? 'عايز مشروع شبه ده؟ كلمني واتساب' : 'Want a similar project? Chat on WhatsApp';
+    t.textContent = currentLang === 'ar' ? A('عايز مشروع شبه ده؟ كلمني واتساب', 'تبغى مشروع مثل هذا؟ كلمني واتساب', 'هل تريد مشروعًا مشابهًا؟ راسلني على واتساب') : 'Want a similar project? Chat on WhatsApp';
   }
 
   /* كل مشروع ممكن يكون فيه أكتر من فيديو (الفيديو الأساسي + extra) */
@@ -1107,7 +1230,7 @@
         stage.innerHTML = '<iframe src="' + esc(embedSrc(c.src)) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
       } else if (c.src) {
         stage.innerHTML = '<div class="modal-loading" style="background-image:url(' + esc(c.poster || '') + ')"><span class="spinner"></span>'
-          + '<span>' + (currentLang === 'ar' ? 'بيتم تحميل الفيديو…' : 'Loading video…') + '</span></div>';
+          + '<span>' + (currentLang === 'ar' ? A('بيتم تحميل الفيديو…', 'جاري تحميل الفيديو…', 'جارٍ تحميل الفيديو…') : 'Loading video…') + '</span></div>';
         var v = makeVideo(c.src, c.poster);
         var hideLoading = function () {
           var l = stage.querySelector('.modal-loading');
@@ -1119,7 +1242,7 @@
         stage.appendChild(v);
       } else {
         stage.innerHTML = '<div class="modal-empty">' + icon('video') + '<span>'
-          + (currentLang === 'ar' ? 'مفيش فيديو مرفوع لهذا المشروع بعد' : 'No video attached to this project yet')
+          + (currentLang === 'ar' ? A('مفيش فيديو مرفوع لهذا المشروع بعد', 'ما فيه فيديو مرفوع لهالمشروع للحين', 'لا يوجد فيديو مرفوع لهذا المشروع بعد') : 'No video attached to this project yet')
           + '</span></div>';
       }
 
@@ -1136,7 +1259,7 @@
   }
 
   function openShowreel() {
-    $('#modalTitle').textContent = currentLang === 'ar' ? S.showreel.title_ar : S.showreel.title_en;
+    $('#modalTitle').textContent = currentLang === 'ar' ? dialectText(S.showreel.title_ar) : S.showreel.title_en;
     setModalWhatsApp($('#modalTitle').textContent);
     $('#modalRatio').textContent = S.showreel.ratio || '9:16 • 1080p';
     $('#modalBreakdown').style.display = 'none';
@@ -1150,7 +1273,7 @@
       stage.innerHTML = '<iframe src="' + esc(embedSrc(S.showreel.videoUrl)) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     } else if (S.showreel.videoUrl) {
       stage.innerHTML = '<div class="modal-loading" style="background-image:url(' + esc(c.poster || '') + ')"><span class="spinner"></span>'
-        + '<span>' + (currentLang === 'ar' ? 'بيتم تحميل الفيديو…' : 'Loading video…') + '</span></div>';
+        + '<span>' + (currentLang === 'ar' ? A('بيتم تحميل الفيديو…', 'جاري تحميل الفيديو…', 'جارٍ تحميل الفيديو…') : 'Loading video…') + '</span></div>';
       var sv = makeVideo(S.showreel.videoUrl, S.showreel.poster || '');
       var hideShowreelLoading = function () {
         var l = stage.querySelector('.modal-loading');
@@ -1193,7 +1316,9 @@
   /* ------------------------- اللغة ------------------------- */
   function applyLang() {
     var html = document.documentElement;
-    html.setAttribute('lang', currentLang);
+    html.setAttribute('lang', currentLang === 'ar'
+      ? (currentDialect === 'eg' ? 'ar-EG' : (currentDialect === 'gulf' ? 'ar-SA' : 'ar'))
+      : 'en');
     html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
     document.title = L(S.meta.title);
     var desc = $('meta[name="description"]');
@@ -1213,7 +1338,15 @@
 
   function toggleLang() {
     currentLang = currentLang === 'ar' ? 'en' : 'ar';
-    try { localStorage.setItem('nabhan-lang', currentLang); } catch (e) {}
+    langManual = true;
+    if (currentLang === 'ar' && geoCountry) {
+      var loc = localeForCountry(geoCountry);
+      if (loc.lang === 'ar') currentDialect = loc.dialect;
+    }
+    try {
+      localStorage.setItem('nabhan-lang', currentLang);
+      localStorage.setItem('nabhan-lang-manual', '1');
+    } catch (e) {}
     clockStart = Date.now();
     sfx.toggle();
     cutFlash();
@@ -1797,7 +1930,7 @@
     var pop = $('#palettePop');
     if (!pop) return;
     pop.innerHTML =
-      '<div class="style-pop-head">' + (currentLang === 'ar' ? 'ستايل الموقع' : 'SITE STYLE') + '</div>'
+      '<div class="style-pop-head">' + (currentLang === 'ar' ? A('ستايل الموقع', 'ستايل الموقع', 'نمط الموقع') : 'SITE STYLE') + '</div>'
       + '<div class="theme-grid">' + THEMES.map(function (t) {
           return '<button type="button" class="theme-card" data-id="' + t.id + '" title="' + esc(L(t)) + '" aria-label="' + esc(L(t)) + '">'
             + '<span class="theme-preview" style="background:' + t.bg + '">'
