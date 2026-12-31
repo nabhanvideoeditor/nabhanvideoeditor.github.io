@@ -1978,3 +1978,8 @@ section[id]{scroll-margin-top:0}
 .work-foot{margin-top:auto!important}
 .price-line{flex-wrap:nowrap!important}
 .hero::before{opacity:.35!important}
+
+html[dir="rtl"]{--font-body:"Cairo","Tajawal",sans-serif;--font-display:"Cairo","Tajawal",sans-serif}
+html[dir="rtl"] body,html[dir="rtl"] body *{font-family:"Cairo","Tajawal",sans-serif!important;letter-spacing:0!important}
+
+
