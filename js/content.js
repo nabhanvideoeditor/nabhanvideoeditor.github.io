@@ -162,7 +162,7 @@ const SITE = {
       {
         id: "work-viral",
         category: "reels",
-        categories: ["reels", "motion"],
+        categories: ["reels"],
         aspectRatio: "9:16",
         views: "19 sec",
         tools: ["Premiere Pro", "After Effects"],
