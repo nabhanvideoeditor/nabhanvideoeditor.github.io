@@ -1937,3 +1937,36 @@ html[dir="ltr"] .form-select{padding-right:44px;padding-left:16px;background-pos
 .brand-logo-anim .logo-layer{display:none}
 .loader-logo{border-radius:22%;background:url('../assets/img/browser-download-20261231T023047.554301642Z-0-Gemini_Generated_Image_671ae015e0a67d14.jpeg') center/106% 106% no-repeat}
 .loader-logo::after{border-radius:22%}
+
+/* ===== v63: review fixes ===== */
+html[lang="ar"]{--font-body:"Cairo","Tajawal",sans-serif;--font-display:"Cairo","Tajawal",sans-serif}
+html[lang="ar"] body,html[lang="ar"] body *{font-family:"Cairo","Tajawal",sans-serif!important;letter-spacing:0!important;font-stretch:normal!important}
+html{scroll-padding-top:calc(var(--header-h) + 6px)}
+section[id]{scroll-margin-top:0}
+.section{padding-block:64px}
+.section-head{margin-bottom:28px}
+.hero{padding-block:48px 56px}
+.hero-visual::before{opacity:.16!important}
+.hero-shot{max-height:520px}
+.hero-shot img{object-fit:cover!important;object-position:center 18%!important}
+.brand-logo-wrap{width:56px;height:56px;flex:0 0 56px}
+.work-grid{align-items:start}
+.work-card{min-height:0!important;height:auto!important}
+.work-thumb{aspect-ratio:16/10!important;max-height:260px}
+.work-body{padding:16px 18px!important}
+.work-title{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important;max-height:none!important;line-height:1.45}
+.work-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.price-amount{white-space:nowrap!important;font-size:clamp(1.45rem,2.1vw,1.95rem)!important;line-height:1.15}
+.price-per{white-space:nowrap!important}
+.about-grid{gap:32px!important}
+.faq-list{gap:8px!important}
+.faq-item summary{padding-block:12px!important}
+.tool-card{padding:16px!important}
+.tool-logo{width:56px!important;height:56px!important;min-width:56px!important}
+.form-card{padding:22px!important}
+.form-grid{gap:12px!important}
+.form-field{gap:5px!important}
+.form-input,.form-select{padding-block:10px!important}
+.form-textarea{min-height:76px!important}
+.form-actions{margin-top:14px!important}
+@media(max-width:768px){.section{padding-block:48px}.brand-logo-wrap{width:48px;height:48px;flex-basis:48px}}
