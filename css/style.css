@@ -1930,3 +1930,10 @@ html[dir="ltr"] .form-select{padding-right:44px;padding-left:16px;background-pos
 .brand-logo-anim{display:none}
 .loader-logo{border-radius:20px;background:url('../assets/img/browser-download-20261231T023047.554301642Z-0-Gemini_Generated_Image_671ae015e0a67d14.jpeg') center/cover no-repeat}
 .loader-logo .logo-layer{display:none}.loader-logo{width:88px;height:88px}
+
+/* ===== v62: new logo cropped like the old one, same effects ===== */
+.brand-logo-wrap{background:none;border-radius:0;overflow:visible}
+.brand-logo-anim{display:block;border-radius:22%;overflow:hidden;background:url('../assets/img/browser-download-20261231T023047.554301642Z-0-Gemini_Generated_Image_671ae015e0a67d14.jpeg') center/106% 106% no-repeat}
+.brand-logo-anim .logo-layer{display:none}
+.loader-logo{border-radius:22%;background:url('../assets/img/browser-download-20261231T023047.554301642Z-0-Gemini_Generated_Image_671ae015e0a67d14.jpeg') center/106% 106% no-repeat}
+.loader-logo::after{border-radius:22%}
