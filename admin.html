@@ -307,7 +307,6 @@
   function secWork() {
     var f = draft.work.filters;
     var note = ''
-      + bi('العنوان الصغير العلوي (عربي)', 'Eyebrow (English)', 'work.eyebrow')
       + bi('عنوان القسم (عربي)', 'Section title (English)', 'work.title')
       + bi('نص زر المعاينة (عربي)', 'Card button (English)', 'work.card_watch')
       + biArea('ملاحظة أسفل القسم (عربي)', 'Note under grid (English)', 'work.note')
@@ -406,7 +405,6 @@
     }).join('');
 
     return card('07', 'الخدمات', 'كروت الخدمات الثلاثة ومميزاتها.', ''
-      + bi('العنوان الصغير (عربي)', 'Eyebrow (English)', 'services.eyebrow')
       + bi('عنوان القسم (عربي)', 'Section title (English)', 'services.title')
       + biArea('وصف القسم (عربي)', 'Section subtitle (English)', 'services.subtitle')
       + '<div class="bi">'
@@ -441,7 +439,6 @@
     }).join('');
 
     return card('08', 'الأسعار والباقات', 'كل زائر بيشوف أسعار بلده بس حسب موقعه. عدّل الأرقام هنا وهتتحدث في الموقع بعد تنزيل content.js.', ''
-      + bi('العنوان الصغير (عربي)', 'Eyebrow (English)', 'pricing.eyebrow')
       + bi('عنوان القسم (عربي)', 'Section title (English)', 'pricing.title')
       + biArea('وصف القسم (عربي)', 'Section subtitle (English)', 'pricing.subtitle')
       + regions
@@ -469,7 +466,6 @@
     }).join('');
 
     return card('09', 'الأدوات', 'ترسانة البرامج.', ''
-      + bi('العنوان الصغير (عربي)', 'Eyebrow (English)', 'tools.eyebrow')
       + bi('عنوان القسم (عربي)', 'Section title (English)', 'tools.title')
       + biArea('وصف القسم (عربي)', 'Section subtitle (English)', 'tools.subtitle')
       + items
@@ -492,7 +488,6 @@
     }).join('');
 
     return card('10', 'خطوات العمل', 'المراحل الأربعة.', ''
-      + bi('العنوان الصغير (عربي)', 'Eyebrow (English)', 'workflow.eyebrow')
       + bi('عنوان القسم (عربي)', 'Section title (English)', 'workflow.title')
       + items
       + '<div class="add-row"><button class="btn btn-xs" data-act="add" data-list="workflow.steps" type="button">+ إضافة خطوة</button></div>'
@@ -517,7 +512,6 @@
     var types = c.form.types.map(function (t) { return t.ar + ' | ' + t.en; }).join('\n');
 
     return card('11', 'التواصل والفورم', 'واتساب وبريد وروابط اجتماعية ونماذج الفورم.', ''
-      + bi('العنوان الصغير (عربي)', 'Eyebrow (English)', 'contact.eyebrow')
       + bi('عنوان القسم (عربي)', 'Section title (English)', 'contact.title')
       + biArea('وصف القسم (عربي)', 'Section subtitle (English)', 'contact.subtitle')
       + '<div class="grid3">'

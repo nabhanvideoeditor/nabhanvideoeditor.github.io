@@ -68,7 +68,6 @@ html[lang="en"] body { font-family: var(--font-en); }
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41;
 }
 
-html[lang="ar"] .eyebrow,
 html[lang="ar"] .pill,
 html[lang="ar"] .stat-label,
 html[lang="ar"] .filter-btn,
@@ -128,14 +127,6 @@ input, textarea, select { font: inherit; }
 .section--tight { padding-block: 72px; }
 .section--surface { background: rgba(255, 255, 255, 0.018); border-block: 1px solid var(--line); }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 14px;
-}
 
 .section-title {
   font-size: clamp(1.9rem, 4vw, 3rem);
@@ -935,9 +926,6 @@ html[lang="ar"] .form-success h3 { font-weight: 600; }
 .work-thumb::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.1) 50%, transparent 58%); transform: translateX(-130%); transition: transform .9s ease; pointer-events: none; }
 .work-card:hover .work-thumb::before { transform: translateX(130%); }
 
-/* خط قبل عناوين الأقسام */
-.eyebrow { display: flex; align-items: center; gap: 12px; }
-.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); flex-shrink: 0; }
 
 /* أنواع ظهور */
 .reveal-left { opacity: 0; transform: translateX(40px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
@@ -1306,7 +1294,7 @@ html[lang="ar"] .section-title { line-height: 1.5; font-weight: 500; }
 html[lang="ar"] .main-nav a { font-size: 1.02rem; }
 html[lang="ar"] .btn, html[lang="ar"] .filter-btn { font-size: 1rem; line-height: 1.5; }
 /* الليبلات الصغيرة جدًا تفضل Cairo Label لقراءة أسرع */
-html[lang="ar"] .eyebrow, html[lang="ar"] .pill, html[lang="ar"] .stat-label,
+html[lang="ar"] .pill, html[lang="ar"] .stat-label,
 html[lang="ar"] .work-tag, html[lang="ar"] .form-label { font-family: "Cairo Label", sans-serif; letter-spacing: 0; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
@@ -1495,12 +1483,6 @@ html[lang="ar"] .footer-brand {
 }
 
 /* لمعة هادئة تحت عناوين الأقسام وعمق إضافي للهيرو */
-.section-head .eyebrow { position: relative; }
-.section-head .eyebrow::after {
-  content: ""; position: absolute; inset-inline-start: 0; bottom: -7px;
-  width: 44px; height: 2px; border-radius: 99px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-}
 .hero-visual::before {
   content: ""; position: absolute; inset: 7% 9%; border-radius: 50%;
   border: 1px dashed rgba(255,255,255,.13);
@@ -1610,8 +1592,7 @@ html[lang="ar"] .btn { font-weight: 800; }
 .footer-copy, .footer-legal { font-size: .94rem; color: #C9C9D1; }
 .footer-tag { font-size: .8rem; }
 .modal-breakdown p { font-size: .98rem; color: #C9C9D1; line-height: 1.9; }
-.eyebrow, .pill, .wave-label, .stat-label { color: #D4D4D8; }
-html[lang="ar"] .eyebrow { color: #F87171; font-size: .86rem; }
+.pill, .wave-label, .stat-label { color: #D4D4D8; }
 
 /* زر واتساب */
 .btn-whatsapp {
@@ -1666,14 +1647,10 @@ bdi[dir="ltr"] { unicode-bidi: isolate; white-space: nowrap; }
 .work-card:hover .work-thumb img { transform: scale(1.09); }
 .work-thumb::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%); transform:translateX(-120%); transition:transform .8s ease; pointer-events:none; }
 .work-card:hover .work-thumb::before { transform:translateX(120%); }
-.section-title { position:relative; display:inline-block; padding-bottom:10px; }
-.section-title::after { content:""; position:absolute; bottom:0; inset-inline-start:0; height:3px; width:0; border-radius:99px; background:linear-gradient(90deg,var(--accent),transparent); transition:width 1s cubic-bezier(.16,1,.3,1) .15s; }
-.section-head.is-active .section-title::after { width:min(180px,60%); }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation:none !important; }
   .btn::after, .work-thumb::before { display:none; }
   .hero-shot--1,.hero-shot--2,.hero-shot--3 { transform:none; }
-  .section-title::after { transition:none; width:min(180px,60%); }
 }
 
 /* ===== v52: قسم الأسعار حسب بلد الزائر بس (من غير مبدّل يدوي) ===== */
@@ -1983,4 +1960,4 @@ html[dir="rtl"]{--font-body:"Cairo","Tajawal",sans-serif;--font-display:"Cairo",
 html[dir="rtl"] body,html[dir="rtl"] body *{font-family:"Cairo","Tajawal",sans-serif!important;letter-spacing:0!important}
 
 
-/* v66 Arabic font fix: Cairo Label (single 600, tall/narrow) was forced everywhere, headings looked thin/stretched. Body IBM Plex Sans Arabic, headings Noto Kufi Arabic, logo lockup unchanged. */ html[lang="ar"] { --font-body: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif; --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif; --font-en: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif; } html[dir="rtl"] body, html[dir="rtl"] body * { font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important; letter-spacing: 0 !important; } html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] .section-title, html[dir="rtl"] .hero-title, html[dir="rtl"] .card-title, html[dir="rtl"] .price-name { font-family: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif !important; font-weight: 700; line-height: 1.5; } html[dir="rtl"] .hero-title { font-weight: 800; line-height: 1.45; } html[dir="rtl"] body { font-weight: 400; } html[dir="rtl"] p, html[dir="rtl"] li { line-height: 1.9; } html[dir="rtl"] .eyebrow, html[dir="rtl"] .section-label, html[dir="rtl"] .hero-kicker, html[dir="rtl"] .btn, html[dir="rtl"] .nav-links a { font-weight: 600; } html[dir="rtl"] .timecode, html[dir="rtl"] .badge, html[dir="rtl"] .hud-chip, html[dir="rtl"] .loader-title { font-family: "JetBrains Mono", monospace !important; } html[dir="rtl"] .price-amount { font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif !important; } html[dir="rtl"] .brand-name, html[dir="rtl"] .footer-brand { font-family: "Cairo Label", "Cairo", sans-serif !important; }
+/* v66 Arabic font fix: Cairo Label (single 600, tall/narrow) was forced everywhere, headings looked thin/stretched. Body IBM Plex Sans Arabic, headings Noto Kufi Arabic, logo lockup unchanged. */ html[lang="ar"] { --font-body: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif; --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif; --font-en: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif; } html[dir="rtl"] body, html[dir="rtl"] body * { font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important; letter-spacing: 0 !important; } html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] .section-title, html[dir="rtl"] .hero-title, html[dir="rtl"] .card-title, html[dir="rtl"] .price-name { font-family: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif !important; font-weight: 700; line-height: 1.5; } html[dir="rtl"] .hero-title { font-weight: 800; line-height: 1.45; } html[dir="rtl"] body { font-weight: 400; } html[dir="rtl"] p, html[dir="rtl"] li { line-height: 1.9; } html[dir="rtl"] .section-label, html[dir="rtl"] .hero-kicker, html[dir="rtl"] .btn, html[dir="rtl"] .nav-links a { font-weight: 600; } html[dir="rtl"] .timecode, html[dir="rtl"] .badge, html[dir="rtl"] .hud-chip, html[dir="rtl"] .loader-title { font-family: "JetBrains Mono", monospace !important; } html[dir="rtl"] .price-amount { font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif !important; } html[dir="rtl"] .brand-name, html[dir="rtl"] .footer-brand { font-family: "Cairo Label", "Cairo", sans-serif !important; }
