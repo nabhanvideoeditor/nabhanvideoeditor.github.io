@@ -1983,3 +1983,4 @@ html[dir="rtl"]{--font-body:"Cairo","Tajawal",sans-serif;--font-display:"Cairo",
 html[dir="rtl"] body,html[dir="rtl"] body *{font-family:"Cairo","Tajawal",sans-serif!important;letter-spacing:0!important}
 
 
+html[dir="rtl"] body *{font-family:"Cairo Label","Cairo","Tajawal",sans-serif!important}
