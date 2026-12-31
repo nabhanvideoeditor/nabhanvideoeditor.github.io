@@ -1926,3 +1926,7 @@ html[dir="ltr"] .form-select{padding-right:44px;padding-left:16px;background-pos
 .logo-wrap .logo-layer{display:none}
 .loader-logo{width:min(210px,58vw);height:auto;aspect-ratio:1;border-radius:26px;background:url('../assets/img/browser-download-20261231T023047.554301642Z-0-Gemini_Generated_Image_671ae015e0a67d14.jpeg') center/cover no-repeat}
 .loader-logo .logo-layer{display:none}
+.brand-logo-wrap{border-radius:11px;overflow:hidden;background:url('../assets/img/browser-download-20261231T023047.554301642Z-0-Gemini_Generated_Image_671ae015e0a67d14.jpeg') center/cover no-repeat}
+.brand-logo-anim{display:none}
+.loader-logo{border-radius:20px;background:url('../assets/img/browser-download-20261231T023047.554301642Z-0-Gemini_Generated_Image_671ae015e0a67d14.jpeg') center/cover no-repeat}
+.loader-logo .logo-layer{display:none}.loader-logo{width:88px;height:88px}
