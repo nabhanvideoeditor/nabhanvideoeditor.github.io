@@ -1970,3 +1970,11 @@ section[id]{scroll-margin-top:0}
 .form-textarea{min-height:76px!important}
 .form-actions{margin-top:14px!important}
 @media(max-width:768px){.section{padding-block:48px}.brand-logo-wrap{width:48px;height:48px;flex-basis:48px}}
+
+.hero{padding-block:calc(var(--header-h) + 36px) 56px}
+.work-card{min-height:330px!important}
+.work-thumb{aspect-ratio:auto!important;min-height:330px!important;max-height:none!important}
+.work-body{justify-content:flex-start!important;gap:10px!important}
+.work-foot{margin-top:auto!important}
+.price-line{flex-wrap:nowrap!important}
+.hero::before{opacity:.35!important}
